@@ -1,0 +1,104 @@
+{{/*
+    specbox.html — renders a page's front matter as a literal specification table,
+    the way a datasheet opens with an absolute-maximum-ratings box.
+
+    Context: the page.
+
+    Standard rows are derived automatically (status, date, section, tags).
+    Anything else goes in a `spec` array of [key, value] pairs, which keeps
+    the order you wrote them in — a TOML table would be re-sorted by key:
+
+        +++
+        title  = "spacetetris: A Power of 10 Audit"
+        status = "In refactor"
+        spec = [
+          ["Language",    "C99, freestanding"],
+          ["Target",      "POSIX terminal / Flipper Zero"],
+          ["Allocation",  "Static only — no malloc"],
+          ["Standard",    "MISRA C:2012 + JPL Power of 10"],
+        ]
+        +++
+
+    The box is titled "Specification" unless the page sets `specTitle` — the
+    home page uses that to call its own box OPERATING ENVELOPE.
+
+    Row *labels* are translated; row *contents* come from the content file, so
+    each language's file writes its own. Dates stay ISO in every language:
+    2026-08-15 is unambiguous, needs no locale logic, and is what engineering
+    documents actually print.
+*/}}
+{{/* A box with no rows is a titled empty rectangle, which is what /resume/
+     printed when hideDocRows suppressed the only three rows it had. Work out
+     whether anything will render before opening the box.
+
+     Use `hideSpec = true` to suppress it deliberately; this guard is for the
+     case where the rules simply produce nothing. */}}
+{{- $hasDocRows := and (not .IsHome) (not .Params.hideDocRows) -}}
+{{- $hasOwnRows := or .Params.status .Params.spec .Params.tags -}}
+{{- if or $hasDocRows $hasOwnRows -}}
+<div class="specbox">
+    <div class="specbox-title">{{ with .Params.specTitle }}{{ . }}{{ else }}{{ i18n "specTitle" }}{{ end }}</div>
+    <dl>
+        {{/* First row, and a page may rename it: /status/ sets
+             statusLabel = "currentFocus" so the same row reads CURRENT FOCUS
+             there. The value is still `status`, so the dot and the ordering are
+             unchanged. */}}
+        {{ with .Params.status }}
+        <dt>{{ with $.Params.statusLabel }}{{ i18n (printf "spec%s" (title .)) | default . }}{{ else }}{{ i18n "specStatus" }}{{ end }}</dt>
+        <dd><span class="status-dot" aria-hidden="true"></span>{{ . }}</dd>
+        {{ end }}
+
+        {{/* Excluded on the home page only, where Hugo invents a date from the
+             newest content beneath it. Everywhere else the date is real and the
+             row is honest, now that it is labelled ISSUE DATE rather than
+             DATE: on /hardware/ and /status/ it dates the file, which is
+             exactly what "issue date" claims.
+
+             / and /about/ set hideDocRows = true, which suppresses this row and
+             the two below it. Their box is the OPERATING ENVELOPE: it describes
+             a person, not a document, so a file date and a sheet language are
+             the wrong facts to print in it, and the two boxes have to stay
+             identical to each other. */}}
+        {{ if and (and (not .Lastmod.IsZero) (not .IsHome)) (not .Params.hideDocRows) }}
+        <dt>{{ i18n "specDate" }}</dt>
+        <dd><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time></dd>
+        {{ end }}
+
+        {{/* A standing page belongs to no section, so it is its own: /status/
+             prints "Status" rather than dropping the row. Sectioned pages print
+             the translated navigation label for their section. */}}
+        {{ if and (not .IsHome) (not .Params.hideDocRows) }}
+        <dt>{{ i18n "specSection" }}</dt>
+        <dd>{{ with .Section }}{{ i18n (printf "nav%s" (replace (title .) "-" "")) | default (title .) }}{{ else }}{{ $.Title }}{{ end }}</dd>
+        {{ end }}
+
+        {{/* Which language this sheet is issued in. Suppressed on / and /about/,
+             where it would sit beside "Languages, spoken" and read as part of
+             that answer rather than as document control. */}}
+        {{ if and (not .IsHome) (not .Params.hideDocRows) }}
+        <dt>{{ i18n "specLanguage" }}</dt>
+        <dd>{{ site.Language.LanguageName }}</dd>
+        {{ end }}
+
+        {{/* Values render as HTML so a row can carry a link — the Origin row
+             on the home page is one. The content files are yours, and markdown
+             here already runs with unsafe = true, so this grants nothing new. */}}
+        {{ range .Params.spec }}
+            {{ if and (reflect.IsSlice .) (ge (len .) 2) }}
+        <dt>{{ index . 0 }}</dt>
+        <dd>{{ index . 1 | safeHTML }}</dd>
+            {{ end }}
+        {{ end }}
+
+        {{ with .Params.tags }}
+        <dt>{{ i18n "specTags" }}</dt>
+        <dd>
+            <span class="tags">
+                {{ range . }}<a class="tag" href="{{ (printf "tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>{{ end }}
+            </span>
+        </dd>
+        {{ end }}
+
+    </dl>
+</div>
+{{- end -}}

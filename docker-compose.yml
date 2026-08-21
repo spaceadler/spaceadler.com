@@ -1,0 +1,67 @@
+# Two services, and the split is the point.
+#
+#   build  the Hugo toolchain. One-shot: writes ./public and exits.
+#   web    nginx, serving ./public read-only on 1234.
+#
+# The old arrangement compiled the site *into* an nginx image, which meant every
+# content edit rebuilt an image, and the contact email had to travel as a build
+# arg — where `docker history` can read it back out. Splitting them means the
+# email is ordinary container environment that exists for one hugo run, and a
+# rebuild is a file change nginx picks up on the next request with no restart.
+services:
+  build:
+    build: .
+    # Kept out of `docker compose up`, which would start it as a service and
+    # watch it exit immediately. It is a command, not a daemon:
+    #   docker compose run --rm build
+    profiles: ["tools"]
+    # Source in, public/ out. Nothing is copied into the image.
+    volumes:
+      - .:/site
+    # Hugo runs as root by default and would leave root-owned files in ./public.
+    # 1000:1000 is the usual first user on the host; change it to yours.
+    user: "1000:1000"
+    environment:
+      HUGO_PARAMS_SOCIAL_EMAIL: "${SPACEADLER_EMAIL:-}"
+
+  web:
+    image: nginx:alpine
+    container_name: spaceadler-web
+    restart: unless-stopped
+    ports:
+      - "1234:80"
+    volumes:
+      # Read-only: the web server has no business writing into build output.
+      - ./public:/usr/share/nginx/html:ro
+      # The only nginx config in this repo, and it does exactly two things.
+      # See nginx/static.conf.
+      - ./nginx/static.conf:/etc/nginx/conf.d/default.conf:ro
+
+  # The public route to spaceadler.com. Outbound only: cloudflared dials
+  # Cloudflare, so there is no inbound port, no port forward, and no A record
+  # pointing at this house. It works behind CGNAT and survives a dynamic IP.
+  #
+  # It reaches the site as `web:80` because both live on this compose network.
+  # NPM is on a different one and is not involved: the tunnel exposes exactly
+  # the hostnames listed in its own ingress rules and nothing else, so the rest
+  # of the homelab stays where it belongs, on Tailscale.
+  #
+  # Behind a profile, so `docker compose up -d` does not start it before the
+  # token exists — without one it would restart-loop. Once TOKEN is in .env:
+  #
+  #   docker compose --profile publish up -d
+  #
+  # Get the token from Cloudflare: Zero Trust → Networks → Tunnels → your
+  # tunnel → Docker tab. Copy ONLY the eyJ... string out of the command it
+  # shows; do not run that command.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: spaceadler-tunnel
+    profiles: ["publish"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Plain default, not `:?`. Compose interpolates the whole file before it
+      # looks at profiles, so a required-variable marker here fails `up -d` for
+      # the site as well, not just for this service.
+      TUNNEL_TOKEN: "${CLOUDFLARE_TUNNEL_TOKEN:-}"

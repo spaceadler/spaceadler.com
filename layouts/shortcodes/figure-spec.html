@@ -1,0 +1,24 @@
+{{/*
+    figure-spec.html — a figure with a standard technical caption.
+
+    Call it from a content file as (angle brackets, no spaces):
+
+        {{ < figure-spec
+              src="/img/uart-fsm.png"
+              alt="Four-state UART transmitter FSM"
+              number="1.2"
+              caption="Transmitter state machine. Reset arm omitted." > }}
+
+    `number` is optional; without it figures are numbered in the order they
+    appear on the page.
+*/}}
+{{- $src     := .Get "src" -}}
+{{- $alt     := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $number  := .Get "number" | default (printf "%d" (add .Ordinal 1)) -}}
+<figure class="spec-figure">
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+    <figcaption>
+        <span class="figure-number">{{ i18n "figureLabel" }} {{ $number }}:</span> {{ $caption }}
+    </figcaption>
+</figure>

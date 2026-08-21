@@ -1,0 +1,100 @@
+# ---------------------------------------------------------------------------
+# de.toml — deutsche Oberflächentexte. Key-für-Key identisch mit en.toml.
+#
+# Fehlt ein Key, fällt Hugo stillschweigend auf die Standardsprache zurück —
+# genau die Art Lücke, die monatelang unbemerkt bleibt.
+# ---------------------------------------------------------------------------
+
+# Navigation
+navHome           = "Start"
+navMissions       = "Missionen"
+navTelemetry      = "Telemetrie"
+navHardware       = "Hardware"
+navStatus         = "Status"
+navAbout          = "Über mich"
+
+navPrimaryLabel  = "Hauptnavigation"
+navLanguageLabel = "Sprache"
+
+# COMM-Schalter
+commOff  = "[Funk: Aus]"
+commLive = "[Funk: Aktiv]"
+themeLight       = "Hell"
+themeDark        = "Dunkel"
+themeToggleLabel = "Farbschema"
+progressDone     = "{{ . }} % geschafft"
+langSwitchTo     = "Zu {{ . }} wechseln"
+
+# Dokumentenkopf / -fuß
+docDocument = "Dokument"
+docSheet    = "Blatt"
+docIssued   = "Build-Datum"
+docOrigin   = "Ursprung"
+docSheetIndex = "Index"
+
+# Spezifikationskasten
+specTitle   = "Spezifikation"
+specStatus  = "Status"
+specCurrentFocus = "Aktueller Schwerpunkt"
+specDate    = "Ausgabedatum"
+specSection = "Abschnitt"
+specLanguage = "Sprache"
+specTags    = "Schlagwörter"
+specReading = "Lesezeit"
+specExtent  = "{{ .words }} Wörter · {{ .minutes }} Min."
+
+# Seitenelemente
+eyebrowIndex    = "Index"
+eyebrowDocument = "Dokument"
+latestTelemetry = "Neueste Telemetrie"
+
+emptySection   = "Dieser Abschnitt hat keine Dokumente."
+emptyMissions  = "Dieser Abschnitt hat keine Missionen."
+emptyTelemetry = "Dieser Abschnitt hat keine Einträge."
+
+# Ein Dokument, das nur in einer Sprache existiert, steht in beiden Indizes,
+# ist markiert und verlinkt auf die vorhandene Fassung. Ausblenden hieße, den
+# Besucher vor ein leeres Verzeichnis zu setzen.
+translationOnly      = "nur {{ . }}"
+translationOnlyTitle = "Dieses Dokument ist nicht übersetzt. Der Link öffnet die Fassung auf {{ . }}."
+
+# Lebenslauf
+resumeLabel        = "Lebenslauf"
+resumeTablistLabel = "Sprache des Lebenslaufs"
+resumeDownload     = "PDF herunterladen ↓"
+resumeNoInline     = "Dieser Browser stellt PDFs nicht eingebettet dar."
+resumeOpen         = "Lebenslauf ({{ . }}) öffnen →"
+resumeMissing      = "Lebenslauf ({{ . }}) noch nicht veröffentlicht."
+resumeMissingHint  = "Die Datei unter {{ . }} ablegen. Dann die Seite neu bauen."
+
+# Kontakt
+contactTitle   = "Kontakt"
+contactPending = "Die Adresse ist jetzt nicht verfügbar."
+contactUnset   = "Nicht gesetzt. {{ . }} ergänzen."
+
+# Abbildungen
+figureLabel = "Abbildung"
+
+# Intro-Sequenz. Das Zitat bleibt in jeder Sprache englisch.
+introQuote       = "That's one small step for [a] man, one giant leap for mankind."
+introAttribution = "Neil A. Armstrong, Apollo 11, 20. Juli 1969"
+introDialogLabel = "Intro-Sequenz"
+introStart       = "Intro-Sequenz abspielen"
+introArm         = "[ Übertragung starten ]"
+introSkip        = "Überspringen ››"
+
+notFoundCode     = "Fehler 404"
+notFoundTitle    = "Signal verloren"
+notFoundLede     = "Dieses Blatt ist nicht im Dokumentensatz."
+
+navTags          = "Schlagwörter"
+termsLede        = "Alle Schlagwörter im Dokumentensatz, das häufigste zuerst."
+termCount        = "{{ .count }} Blatt{{ if ne .count 1 }}\u00a0(er){{ end }}"
+termLede         = "{{ .count }} Dokument{{ if ne .count 1 }}e{{ end }} mit {{ .term }}."
+
+codeCopy         = "Kopieren"
+codeCopied       = "Kopiert"
+
+searchLabel      = "Suche"
+searchPlaceholder = "Titel, Schlagwort oder Text"
+searchEmpty      = "Kein Blatt passt."

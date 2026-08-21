@@ -1,0 +1,45 @@
+{{- /*
+    alias.html — overrides Hugo's built-in alias template.
+
+    Hugo's internal version builds its redirect from `.Permalink`, which is
+    derived from `baseURL`. That is wrong for this site: `defaultContentLanguage-
+    InSubdir` makes Hugo generate an alias at `/` pointing to the default
+    language, so the built-in template turned every visit to the root into a jump
+    to the canonical *domain* — `<host>:1234` bounced you to
+    `https://spaceadler.com/en/`, off the box entirely, whether or not the domain
+    resolved.
+
+    A redirect between two pages of the same build has no business naming a host.
+    Everything below is origin-relative, so the root lands on `/en/` of whatever
+    host you actually typed: a hostname, an IP, or the live domain.
+
+    This file deliberately contains **no absolute URL at all** — not even a
+    `rel=canonical`, which the built-in template emits and which is pointless on
+    a `noindex` bounce page. That is a diagnostic guarantee: if this page ever
+    sends you to spaceadler.com again, the domain is not coming from here, and
+    the cause is a cached copy in the browser (nginx sends no `Cache-Control`, so
+    browsers may reuse HTML without revalidating). Check with a private window
+    before touching this file.
+
+    `baseURL` stays set to the real domain and is still used where an absolute
+    URL is genuinely required and cannot navigate a browser: sitemap.xml, the RSS
+    feeds, and the hreflang alternates.
+*/ -}}
+{{- $target := .Page.RelPermalink | default .Permalink -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default site.Language.Lang }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>{{ $target }}</title>
+    <meta http-equiv="refresh" content="0; url={{ $target }}">
+    {{- /* Belt and braces. `meta refresh` is the one that works with JS off;
+           this fires first when JS is on, and `replace` keeps the bounce page
+           out of the history stack so Back does not land you on it. Resolving
+           against `location.href` pins the jump to the current origin. */}}
+    <script>location.replace(new URL({{ $target }}, location.href).href)</script>
+</head>
+<body>
+    <p><a href="{{ $target }}">{{ $target }}</a></p>
+</body>
+</html>

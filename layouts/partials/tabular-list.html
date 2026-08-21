@@ -1,0 +1,67 @@
+{{/*
+    tabular-list.html — the parts-list index rows, shared by the home page, the
+    section indexes and the payload manifest. Those three were near-identical
+    copies before the second language made every fix a three-place edit.
+
+    Call with a dict:
+
+        {{ partial "tabular-list.html" (dict
+              "ctx"    .
+              "pages"  $pages
+              "mode"   "date"          date | status
+              "prefix" ""              row label prefix, e.g. "MSN-"
+              "limit"  5               optional
+              "empty"  (i18n "emptyTelemetry")) }}
+
+    `mode` picks what the metadata column carries: the issue date for a log,
+    the mission status for the manifest.
+
+    A page whose language is not the page being rendered is a document with no
+    translation yet. It gets a language badge and links to the version that
+    exists — see crosslang-pages.html for why it is listed at all.
+*/}}
+
+{{- $ctx    := .ctx -}}
+{{- $pages  := .pages -}}
+{{- $mode   := .mode   | default "date" -}}
+{{- $prefix := .prefix | default "" -}}
+{{- $empty  := .empty  | default (i18n "emptySection") -}}
+{{- with .limit }}{{ $pages = first . $pages }}{{ end -}}
+
+<div class="tabular-list">
+    {{- range $i, $p := $pages }}
+    {{- $foreign := ne $p.Language.Lang $ctx.Language.Lang }}
+    {{- $code := upper $p.Language.Lang }}
+    <div class="tabular-row">
+        <div class="tabular-meta">
+            <span class="tabular-index">{{ $prefix }}{{ printf "%02d" (add $i 1) }}</span>
+            {{- if eq $mode "status" }}
+                {{- with $p.Params.status }}<span class="tabular-status">{{ . }}</span>{{ end }}
+            {{- else }}
+                {{- if not $p.Date.IsZero }}
+            <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
+                {{- end }}
+            {{- end }}
+            {{- with $p.Params.tags }}
+            <span class="tags">
+                {{- range . }}<a class="tag" href="{{ (printf "tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>{{ end }}
+            </span>
+            {{- end }}
+        </div>
+        <div class="tabular-content">
+            <h3>
+                <a href="{{ $p.RelPermalink }}"{{ if $foreign }} hreflang="{{ $p.Language.Lang }}" title="{{ i18n "translationOnlyTitle" $code }}"{{ end }}>{{ $p.Title }}</a>
+                {{- if $foreign }}
+                <span class="lang-badge" aria-label="{{ i18n "translationOnlyTitle" $code }}">{{ i18n "translationOnly" $code }}</span>
+                {{- end }}
+            </h3>
+            <p>{{ with $p.Params.summary }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 190 }}{{ end }}</p>
+        </div>
+    </div>
+    {{- else }}
+    <div class="tabular-row">
+        <div class="tabular-meta"><span class="tabular-index">{{ if $prefix }}{{ $prefix }}--{{ else }}--{{ end }}</span></div>
+        <div class="tabular-content"><p>{{ $empty }}</p></div>
+    </div>
+    {{- end }}
+</div>

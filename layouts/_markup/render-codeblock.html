@@ -1,0 +1,32 @@
+{{/*
+    render-codeblock.html — wraps every fenced block so it reads as a code
+    listing on a datasheet: a header strip naming the language or the file, and a
+    copy control.
+
+    A fence may name its file, which is what makes a listing citable:
+
+        ```c {file="tetris.h"}
+        ```
+
+    Without `file` the strip prints the language instead. transform.Highlight is
+    called explicitly here, so the options in [markup.highlight] still apply and
+    the Chroma classes in style.css still do the colouring.
+*/}}
+{{- $lang := .Type | default "text" -}}
+{{- $file := .Attributes.file -}}
+{{- $label := $file | default $lang -}}
+<figure class="listing">
+    <figcaption class="listing-head">
+        <span class="listing-name">{{ $label }}</span>
+        {{/* Hidden until the script claims it: without JavaScript, or without a
+             clipboard API, it would be a button that does nothing. */}}
+        <button type="button" class="listing-copy" hidden
+                data-label-copy="{{ i18n "codeCopy" }}"
+                data-label-done="{{ i18n "codeCopied" }}">{{ i18n "codeCopy" }}</button>
+    </figcaption>
+    {{/* noClasses is forced off here. transform.Highlight does not inherit it
+         from [markup.highlight] the way a plain fence does, so without this the
+         hook silently reverts to Monokai written inline — and inline styles
+         outrank the stylesheet, so the listing comes out dark on paper. */}}
+    {{ transform.Highlight (trim .Inner "\n") $lang (merge .Options (dict "noClasses" false)) }}
+</figure>

@@ -1,0 +1,49 @@
+{{/*
+    crosslang-pages.html — the page list for a section, across every language.
+
+    Call with a dict:
+
+        {{ $pages := partial "crosslang-pages.html" (dict "ctx" . "section" "telemetry") }}
+
+    Returns a date-descending slice of pages. Pages in the current language are
+    included as themselves. A document that has *no* version in the current
+    language is included in the language it does exist in, so it still shows up
+    in the index — the renderer marks it and links to that version.
+
+    The alternative policies were both worse. Hiding untranslated documents
+    leaves a German visitor looking at an empty /de/missions/ while the work
+    plainly exists. Falling back to English content under a German heading just
+    looks broken. Listing it, marked, is the honest option.
+
+    Matching is by TranslationKey, which for these files is the base filename
+    without the language suffix — spacetetris.en.md and spacetetris.de.md are
+    one document.
+*/}}
+
+{{- $ctx     := .ctx -}}
+{{- $section := .section -}}
+{{- $curLang := $ctx.Language.Lang -}}
+
+{{- $pages := slice -}}
+{{- $keys  := slice -}}
+
+{{- range where $ctx.Site.RegularPages "Section" $section -}}
+    {{- $keys  = $keys  | append .TranslationKey -}}
+    {{- $pages = $pages | append . -}}
+{{- end -}}
+
+{{- range hugo.Sites -}}
+    {{- if ne .Language.Lang $curLang -}}
+        {{- range where .RegularPages "Section" $section -}}
+            {{- if not (in $keys .TranslationKey) -}}
+                {{- /* Guard the second foreign language too: with three
+                       languages a document missing from the current one could
+                       otherwise be listed once per language it does exist in. */ -}}
+                {{- $keys  = $keys  | append .TranslationKey -}}
+                {{- $pages = $pages | append . -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- return (sort $pages "Date" "desc") -}}

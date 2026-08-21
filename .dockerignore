@@ -1,0 +1,16 @@
+# Kept out of the build context. `public/` matters most: a stale local build
+# must never reach the image, or nginx serves yesterday's routes.
+public/
+.hugo_build.lock
+resources/_gen/
+
+# .env holds the real contact details. They reach the build as build args via
+# docker-compose, not by being copied into the image.
+.env
+
+# .git is deliberately NOT excluded: hugo.toml's enableGitInfo needs it to read
+# each file's last commit date. It costs build-context size and nothing else.
+.gitignore
+.stfolder/
+.stversions/
+*.swp

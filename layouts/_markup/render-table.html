@@ -1,0 +1,39 @@
+{{/*
+    render-table.html — wraps every markdown table in a scroll container.
+
+    The table itself used to carry `display: block; overflow-x: auto` so a wide
+    table could scroll instead of breaking the grid. That works, but `display:
+    block` stops it being a table: the rows lay out at content width while the
+    box stretches to 100%, so the rules and the zebra fill ended short of the
+    border. Scrolling belongs to a wrapper; the table stays a table.
+
+    A header row that is entirely empty is dropped. Markdown needs the `| | |`
+    line to make a table at all, but rendering it produces a black strip with no
+    labels in it — furniture with nothing on it.
+*/}}
+{{- $hasHead := false -}}
+{{- range .THead }}{{ range . }}{{ if trim (.Text | plainify) " " }}{{ $hasHead = true }}{{ end }}{{ end }}{{ end -}}
+<div class="table-scroll">
+    <table>
+        {{- if $hasHead }}
+        <thead>
+            {{- range .THead }}
+            <tr>
+                {{- range . }}
+                <th{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</th>
+                {{- end }}
+            </tr>
+            {{- end }}
+        </thead>
+        {{- end }}
+        <tbody>
+            {{- range .TBody }}
+            <tr>
+                {{- range . }}
+                <td{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</td>
+                {{- end }}
+            </tr>
+            {{- end }}
+        </tbody>
+    </table>
+</div>

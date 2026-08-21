@@ -1,0 +1,56 @@
+{{/*
+    contact.html — the contact block, styled as a datasheet ordering-information
+    table. Values come from [params.social] in hugo.toml.
+
+        {{ < contact > }}
+
+    A row may carry more than one address, via several keys. The GIT row used
+    that to list the GitHub mirror and the self-hosted Gitea origin side by
+    side; it now lists GitHub alone. The mechanism is still here, so adding a
+    second address back is one key in the slice below.
+
+    A row is never silently dropped. An empty value renders one of two things:
+
+      - "pending", if <key>Pending = true in the config. That is a deliberate
+        gap — the address exists in intent but not yet in fact.
+      - "not set — add params.social.<key>", otherwise. That is missing config,
+        and it names the key so the fix is obvious.
+
+    Same principle as the resume shortcode: a gap you can see is a gap you fix.
+*/}}
+
+{{- $s := site.Params.social -}}
+{{- $rows := slice
+    (dict "label" "Git"      "keys" (slice "github") "kind" "url")
+    (dict "label" "Email"    "keys" (slice "email") "kind" "mail")
+-}}
+
+<div class="contact">
+    <div class="contact-title">{{ i18n "contactTitle" }}</div>
+    <dl>
+        {{- range $rows }}
+        {{- $kind := .kind }}
+        <dt>{{ .label }}</dt>
+        <dd>
+            {{- range $i, $key := .keys }}
+            {{- $value   := index $s $key | default "" }}
+            {{- $pending := index $s (printf "%sPending" $key) | default false }}
+            {{- if $i }}<span class="contact-sep" aria-hidden="true"> · </span>{{ end }}
+            {{- if $value -}}
+                {{- if eq $kind "mail" -}}
+                    <a href="mailto:{{ $value }}">{{ $value }}</a>
+                {{- else -}}
+                    {{- /* Show the bare address: the scheme and a `www.` are
+                           noise in a table like this. The link keeps both. */ -}}
+                    <a href="{{ $value }}" rel="me noopener">{{ replaceRE `^https?://(www\.)?` "" $value }}</a>
+                {{- end -}}
+            {{- else if $pending -}}
+                <span class="contact-pending">{{ i18n "contactPending" }}</span>
+            {{- else -}}
+                <span class="contact-unset">{{ i18n "contactUnset" (printf "<code>params.social.%s</code>" $key) | safeHTML }}</span>
+            {{- end -}}
+            {{- end }}
+        </dd>
+        {{- end }}
+    </dl>
+</div>

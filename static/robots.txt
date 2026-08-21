@@ -1,0 +1,8 @@
+# The CVs are served for people, not for indexes. They are truncated on purpose,
+# but a PDF in a search cache outlives any decision to change it, so keep them
+# out of the index rather than relying on nobody looking.
+User-agent: *
+Disallow: /files/
+Allow: /
+
+Sitemap: https://spaceadler.com/sitemap.xml

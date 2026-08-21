@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{/* Section names are URL slugs and stay English across languages; the label
+     above the title should not. Map the slug onto the navigation string, and
+     fall back to the generic "Document" for a page with no section. */}}
+{{- $eyebrow := i18n "eyebrowDocument" -}}
+{{- with .Params.eyebrow -}}
+    {{- $eyebrow = . -}}
+{{- else -}}
+    {{- with .Section -}}
+        {{- $eyebrow = (i18n (printf "nav%s" (replace (title .) "-" "")) | default (title .)) -}}
+    {{- end -}}
+{{- end -}}
+<article class="doc">
+    <header class="doc-head">
+        {{/* A page may point its eyebrow somewhere with `eyebrowLink`, the way
+             a term page points back at the tag index. /resume/ uses it to lead
+             back to /about/, which is more use to a reader than the word
+             DOCUMENT. */}}
+        <p class="eyebrow">{{ with .Params.eyebrowLink }}<a href="{{ . | relLangURL }}">{{ $eyebrow }}</a>{{ else }}{{ $eyebrow }}{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    </header>
+
+    {{/* A page can opt out of the specification box with `hideSpec = true` —
+         /status/ and /hardware/ do, because a datasheet header over a
+         list of what you own is furniture, not information.
+
+         The rail goes, but the column it occupied does not: the prose still
+         starts on the second column so it lines up with every other page. Let
+         it span the full width instead and the text begins 250px further left
+         than it does on /about/, which reads as a different layout rather than
+         the same page without a box. */}}
+    {{ if .Params.hideSpec }}
+    <div class="doc-body doc-body-norail content">
+        {{ .Content }}
+    </div>
+    {{ else }}
+    <aside class="doc-rail">
+        {{ partial "specbox.html" . }}
+    </aside>
+
+    <div class="doc-body content">
+        {{ .Content }}
+    </div>
+    {{ end }}
+</article>
+{{ end }}

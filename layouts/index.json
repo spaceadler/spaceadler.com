@@ -1,0 +1,22 @@
+{{- /*
+    index.json — the search index, one per language. Built from RegularPages, so
+    it carries the documents and standing pages and not the listings, which have
+    nothing of their own to find.
+
+    Fields are one letter because this file is downloaded, not read: t title,
+    u url, s summary, g tags, c content. `c` is truncated — a search over a
+    portfolio is looking for a subject, not grepping a corpus, and the whole
+    index has to stay small enough to fetch on first keystroke.
+*/ -}}
+{{- $docs := slice -}}
+{{- range site.RegularPages -}}
+    {{- $sum := .Params.summary | default (.Summary | plainify) -}}
+    {{- $docs = $docs | append (dict
+        "t" .Title
+        "u" .RelPermalink
+        "s" ($sum | plainify | truncate 170)
+        "g" (.Params.tags | default slice)
+        "c" (.Plain | plainify | truncate 1400)
+    ) -}}
+{{- end -}}
+{{- $docs | jsonify -}}

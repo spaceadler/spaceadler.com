@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default site.Language.Lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+
+    {{/* Social preview. Without these a link posted to LinkedIn or a chat client
+         renders as a bare URL: no title, no description, no image. og:image wants
+         an absolute URL, so this is one of the few places baseURL is correct to
+         use. og:locale uses an underscore, not the hyphen of an HTML lang. */}}
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+    <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:locale" content="{{ replace (site.Language.LanguageCode | default site.Language.Lang) "-" "_" }}">
+    {{- with site.Params.ogImage }}
+    <meta property="og:image" content="{{ . | absURL }}">
+    <meta property="og:image:alt" content="{{ site.Title }}">
+    {{- end }}
+    <meta name="twitter:card" content="{{ if site.Params.ogImage }}summary_large_image{{ else }}summary{{ end }}">
+
+    {{/* The feed exists either way; this is what lets a reader find it. */}}
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+    {{- end }}
+
+    {{/* Alternates, so a search engine treats the two versions as one document
+         in two languages rather than as duplicates of each other. */}}
+    {{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.LanguageCode | default .Language.Lang }}" href="{{ .Permalink }}">
+    {{- end }}
+    {{/* x-default is the version to serve when no language matches, so it must
+         be the *default content language* — not whichever site is rendering. */}}
+    {{- $default := hugo.Sites.Default.Language.Lang }}
+    {{- range .AllTranslations }}{{ if eq .Language.Lang $default }}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+    {{- end }}{{ end }}
+
+    {{/* This has to run before the first paint, and therefore before the
+         stylesheet is applied and before anything renders. Deferring it, or
+         moving it to the end of the body, produces a flash of the wrong theme
+         on every single page load. It is inline for the same reason: an
+         external file would be a round trip. */}}
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t === "light" || t === "dark") {
+                    document.documentElement.setAttribute("data-theme", t);
+                }
+            } catch (e) { /* private mode: fall back to the system preference */ }
+        })();
+    </script>
+
+    {{/* Fingerprinted, so the filename changes whenever the file does.
+         style.css never changing name is what let a browser and Cloudflare keep
+         serving a stale stylesheet after an edit — the markup was current and
+         the styling was hours old. A content hash makes that impossible: a new
+         build is a new URL, and the old one can be cached forever without ever
+         being wrong. This is why the files moved from static/ to assets/;
+         static/ is copied verbatim and cannot be processed. */}}
+    {{- $style := resources.Get "css/style.css" | fingerprint "sha256" }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    {{- if site.Params.intro.enable }}
+    {{- $intro := resources.Get "css/intro.css" | fingerprint "sha256" }}
+    <link rel="stylesheet" href="{{ $intro.RelPermalink }}">
+    {{- end }}
+</head>
+<body>
+    {{/* 71 MB of loop audio. preload="none" and no autoplay, so nothing is
+         fetched until someone actually arms COMM.
+
+         The loop is continuous and global: the script seeks to
+         ((now - epoch) mod length) before playing, so two people on opposite
+         sides of the world hear the same second of the downlink. See
+         [params.comm] in hugo.toml. */}}
+    <audio id="comm-audio" loop preload="none"
+           data-loop-length="{{ site.Params.comm.length }}"
+           data-epoch="{{ site.Params.comm.epoch }}">
+        <source src="{{ site.Params.comm.src }}" type="audio/mpeg">
+    </audio>
+
+    {{/* Starts hidden. The sequence is opt-in: it runs when the reader clicks
+         the portrait in the masthead, not on page load. The click navigates to
+         /about/ and the overlay opens there, so this markup is emitted on every
+         page rather than only on the one carrying the trigger. */}}
+    {{ if site.Params.intro.enable }}
+    <div id="intro-overlay" role="dialog" aria-label="{{ i18n "introDialogLabel" }}" hidden>
+        <pre id="intro-text" aria-hidden="true"></pre>
+
+        <button type="button" id="intro-arm">{{ i18n "introArm" }}</button>
+
+        <div id="intro-clip-stage">
+            {{/* preload="none", not "auto". The sequence is opt-in, so
+                 preloading fetched the whole clip on every page load for a
+                 video most readers never start. The overlay opens on the
+                 portrait click and then types the callsign for several
+                 seconds before the arm button appears — load() is called at
+                 the top of that, which is more head start than the buffer
+                 needs. */}}
+            <video id="intro-clip"
+                   src="{{ site.Params.intro.clip }}"
+                   playsinline
+                   preload="none"></video>
+            <p id="intro-caption">
+                &ldquo;{{ i18n "introQuote" }}&rdquo;
+                <span class="attribution">{{ i18n "introAttribution" }}</span>
+            </p>
+        </div>
+
+        <button type="button" id="intro-skip">{{ i18n "introSkip" }}</button>
+    </div>
+    {{ end }}
+
+    <div class="container">
+        <header class="masthead">
+            <div class="logo-container">
+                {{/* The source is 450x450. It is displayed at 44px, and 36px
+                     below the mobile breakpoint (style.css), so shipping the
+                     original was 392 KB of PNG to paint a box smaller than a
+                     favicon — on every page. Hugo resizes it once at build
+                     time; 132px still covers a 3x display and lands a couple
+                     of orders of magnitude smaller as WebP. The processed
+                     filename carries a content hash, so nginx can cache it
+                     permanently — see nginx/static.conf. */}}
+                {{ $pfp := (resources.Get "img/pfp.png").Resize "132x webp q82" }}
+                {{/* The portrait is the only way to start the intro sequence.
+                     A <button> rather than a click handler on the <img>, so it is
+                     reachable by keyboard and announced as a control. Rendered
+                     as a plain image when the intro is disabled.
+
+                     data-after is where the click GOES, not where it ends up:
+                     the browser loads /about/ first and the transmission plays
+                     over it. See the intro script at the foot of this file. */}}
+                {{ if site.Params.intro.enable }}
+                <button type="button" id="intro-trigger"
+                        data-after="{{ "about/" | relLangURL }}"
+                        aria-label="{{ i18n "introStart" }}" title="{{ i18n "introStart" }}">
+                    <img src="{{ $pfp.RelPermalink }}" width="44" height="44" alt="" class="profile-pic">
+                </button>
+                {{ else }}
+                <img src="{{ $pfp.RelPermalink }}" width="44" height="44" alt="" class="profile-pic">
+                {{ end }}
+                {{/* The only route to /about/. It is deliberately not in the
+                     navigation: the masthead of a datasheet names who issued
+                     it, and clicking the name to learn about them is the
+                     convention the whole layout is imitating. */}}
+                <a href="{{ "about/" | relLangURL }}" class="wordmark">spaceadler</a>
+            </div>
+            <nav class="primary" aria-label="{{ i18n "navPrimaryLabel" }}">
+                {{ $nav := slice
+                    (dict "url" ""                 "key" "navHome")
+                    (dict "url" "missions/"        "key" "navMissions")
+                    (dict "url" "telemetry/"       "key" "navTelemetry")
+                    (dict "url" "hardware/"        "key" "navHardware")
+                    (dict "url" "status/"          "key" "navStatus")
+                }}
+                {{ range $nav }}
+                {{- $href := .url | relLangURL }}
+                <a href="{{ $href }}"{{ if eq $.RelPermalink $href }} aria-current="page"{{ end }}>{{ i18n .key }}</a>
+                {{ end }}
+            </nav>
+        </header>
+
+        <div class="masthead-substrip">
+            <span class="substrip-tagline">{{ site.Params.description }}</span>
+
+            <span class="substrip-doc">{{ i18n "docDocument" }} {{ site.Params.docId }}</span>
+
+            <div class="substrip-controls">
+                {{/* One control, not two. It prints the CURRENT language and
+                     goes to the next one, exactly as the theme button prints
+                     the current theme and flips it. The next language is taken
+                     cyclically from hugo.Sites, so a third language needs no
+                     change here. It stays an <a>: middle-click, open-in-tab and
+                     no-JS all keep working, which a <button> would break. */}}
+                {{- $page := . }}
+                {{- $sites := hugo.Sites }}
+                {{- $cur := 0 }}
+                {{- range $i, $s := $sites }}{{ if eq $s.Language.Lang $page.Language.Lang }}{{ $cur = $i }}{{ end }}{{ end }}
+                {{- $next := index $sites (mod (add $cur 1) (len $sites)) }}
+                {{- $href := $next.Home.RelPermalink }}
+                {{- range $page.Translations }}{{ if eq .Language.Lang $next.Language.Lang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+                <a class="substrip-btn"
+                   href="{{ $href }}"
+                   hreflang="{{ $next.Language.Lang }}"
+                   title="{{ i18n "langSwitchTo" $next.Language.LanguageName }}"
+                   aria-label="{{ i18n "langSwitchTo" $next.Language.LanguageName }}">[{{ upper $page.Language.Lang }}]</a>
+
+                {{/* Rendered hidden. The label depends on the active theme,
+                     which only the browser knows, so the server cannot print
+                     the right one and a corrected label is its own flash. The
+                     script sets the text then reveals it, which also keeps a
+                     reader without JavaScript from seeing a dead control. */}}
+                <button type="button" id="theme-toggle" class="substrip-btn" hidden
+                        data-label-light="{{ i18n "themeLight" }}"
+                        data-label-dark="{{ i18n "themeDark" }}"
+                        aria-label="{{ i18n "themeToggleLabel" }}"></button>
+
+                {{/* The taxonomy was reachable only by guessing a URL before
+                     this. Tag chips on each sheet link into a term page, and this
+                     is the way up to the whole index. */}}
+                {{/* Three groups, not five controls in a row: what the sheet is
+                     (language, theme), how to find another sheet (search, tags),
+                     and the transmission, which is its own thing. */}}
+                <span class="substrip-sep" aria-hidden="true">&middot;</span>
+
+                <button type="button" id="search-toggle" class="substrip-btn" hidden
+                        aria-expanded="false" aria-controls="search-panel">[{{ i18n "searchLabel" }}]</button>
+
+                <a class="substrip-btn" href="{{ "tags/" | relLangURL }}">[{{ i18n "navTags" }}]</a>
+
+                <span class="substrip-sep" aria-hidden="true">&middot;</span>
+
+                <button type="button" id="comm-toggle" class="substrip-btn"
+                        aria-pressed="false"
+                        data-label-off="{{ i18n "commOff" }}"
+                        data-label-live="{{ i18n "commLive" }}">{{ i18n "commOff" }}</button>
+            </div>
+
+        </div>
+
+        {{/* Search. The index is one JSON file per language, fetched on the
+             first keystroke and kept for the session. Rendered hidden and
+             revealed by script: without JavaScript it is a control that cannot
+             work, and the site is entirely readable without it. */}}
+        <div id="search-panel" class="search-panel" hidden
+             data-index="{{ "index.json" | relLangURL }}"
+             data-empty="{{ i18n "searchEmpty" }}">
+            <label class="search-field">
+                <span class="search-prompt" aria-hidden="true">&gt;</span>
+                <input type="search" id="search-input" autocomplete="off"
+                       spellcheck="false" placeholder="{{ i18n "searchPlaceholder" }}"
+                       aria-label="{{ i18n "searchLabel" }}">
+            </label>
+            <div id="search-results" class="search-results" role="status" aria-live="polite"></div>
+        </div>
+
+        <main>
+            {{ block "main" . }}{{ end }}
+        </main>
+
+        <footer class="doc-control">
+            <div class="doc-control-grid">
+                {{/* Document control, cut back to the fields that actually vary
+                     per page. Document (SA-001) and Revision (B) were the same
+                     constant on every sheet, so they carried no information here
+                     — they still print once in the masthead sub-strip, which is
+                     the right place for a site-wide identifier. Origin is gone
+                     with the Gitea mirror.
+
+                     Language earns its cell: it changes per sheet, and a
+                     language of issue is a real document-control field. */}}
+                <div class="doc-control-cell">
+                    <span class="k">{{ i18n "docSheet" }}</span>
+                    {{/* Hugo titles the 404 "404 Page not found" by default,
+                         which is a sentence where every other sheet has a name. */}}
+                    <span class="v">{{ if .IsHome }}{{ i18n "docSheetIndex" }}{{ else if eq .Kind "404" }}{{ upper (i18n "notFoundCode") }}{{ else }}{{ .Title }}{{ end }}</span>
+                </div>
+                {{/* Extent, moved down from the specification box. It belongs
+                     with document control rather than with the ratings: it
+                     describes the sheet, not the subject. Hidden when there are
+                     no words to count, which is the taxonomy listings. */}}
+                {{ with .WordCount }}
+                <div class="doc-control-cell">
+                    <span class="k">{{ i18n "specReading" }}</span>
+                    <span class="v">{{ i18n "specExtent" (dict "words" . "minutes" $.ReadingTime) }}</span>
+                </div>
+                {{ end }}
+                <div class="doc-control-cell">
+                    <span class="k">{{ i18n "docIssued" }}</span>
+                    <span class="v">{{ now.Format "2006-01-02" }}</span>
+                </div>
+                {{/* Origin: the source of *this sheet*, not of the site. A spec
+                     sheet cites its own drawing, so the cell resolves to the
+                     exact content file behind the page — `/en/telemetry/` points
+                     at content/telemetry/_index.en.md, and the German edition of
+                     a page points at its own .de.md. That makes the footer a
+                     per-page reference rather than six identical repo links.
+
+                     Pages Hugo generates rather than reads from disk (the taxonomy
+                     lists under /tags/ and /categories/) have no .File, so they
+                     fall back to the repository root. The cell disappears entirely
+                     when `origin` is unset, so an unpublished repo leaves no dead
+                     link. */}}
+                {{- $origin := site.Params.origin }}
+                {{- if $origin }}
+                {{- $branch := site.Params.originBranch | default "main" }}
+                {{- $href   := $origin }}
+                {{- $label  := replaceRE `^https?://(www\.)?` "" $origin }}
+                {{- if .File }}
+                    {{- $path := path.Join "content" .File.Path }}
+                    {{- $href  = printf "%s/blob/%s/%s" $origin $branch $path }}
+                    {{- $label = $path }}
+                {{- else }}
+                    {{/* Hugo generates this page rather than reading it from
+                         disk, so it has no content file — but it does have a
+                         template, and that is where the sheet actually comes
+                         from. Citing the layout is more honest than falling back
+                         to the repository root, and more useful: it is the file
+                         you would open to change what this page prints. */}}
+                    {{- $tpl := "" }}
+                    {{- if eq .Kind "term" }}{{ $tpl = "layouts/_default/term.html" }}
+                    {{- else if eq .Kind "taxonomy" }}{{ $tpl = "layouts/_default/terms.html" }}
+                    {{- else if eq .Kind "404" }}{{ $tpl = "layouts/404.html" }}
+                    {{- else if eq .Kind "section" }}
+                        {{- if eq .Section "missions" }}{{ $tpl = "layouts/missions/list.html" }}
+                        {{- else }}{{ $tpl = "layouts/_default/list.html" }}{{ end }}
+                    {{- else if eq .Kind "home" }}{{ $tpl = "layouts/index.html" }}
+                    {{- end }}
+                    {{- with $tpl }}
+                        {{- $href  = printf "%s/blob/%s/%s" $origin $branch . }}
+                        {{- $label = . }}
+                    {{- end }}
+                {{- end }}
+                <div class="doc-control-cell">
+                    <span class="k">{{ i18n "docOrigin" }}</span>
+                    <span class="v"><a href="{{ $href }}" rel="noopener">{{ $label }}</a></span>
+                </div>
+                {{- end }}
+            </div>
+        </footer>
+    </div>
+
+    <script>
+    (function () {
+        "use strict";
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* ---------------- COMM toggle ---------------- */
+
+            var commBtn = document.getElementById("comm-toggle");
+            var commAudio = document.getElementById("comm-audio");
+
+            if (commBtn && commAudio) {
+                /* Labels come from the template so they follow the page language. */
+                var offLabel  = commBtn.getAttribute("data-label-off")  || "[Comm: Off]";
+                var liveLabel = commBtn.getAttribute("data-label-live") || "[Comm: Live]";
+
+                /* The loop is a clock, not a file you start from the top.
+                   Playhead = (now - epoch) mod length, so every listener on
+                   Earth is at the same second of the downlink, and it has been
+                   "running" since lift-off whether or not anyone is listening. */
+                var commLength = parseFloat(commAudio.getAttribute("data-loop-length"));
+                var commEpoch  = Date.parse(commAudio.getAttribute("data-epoch"));
+                var resyncTimer = null;
+
+                function commOffset() {
+                    /* Prefer the decoder's own duration; the config value is
+                       what we have before metadata arrives. */
+                    var len = (isFinite(commAudio.duration) && commAudio.duration > 0)
+                        ? commAudio.duration
+                        : commLength;
+
+                    if (!isFinite(len) || len <= 0 || !isFinite(commEpoch)) { return 0; }
+
+                    var off = ((Date.now() - commEpoch) / 1000) % len;
+                    return off < 0 ? off + len : off;   /* clock set before 1969 */
+                }
+
+                function commSeek() {
+                    try { commAudio.currentTime = commOffset(); } catch (e) { /* not seekable yet */ }
+                }
+
+                /* A tab that was backgrounded gets its timers throttled and the
+                   audio clock can drift off the wall clock. Nudge it back, but
+                   only when the gap is audible — a corrective seek is a click. */
+                function commResync() {
+                    if (commAudio.paused) { return; }
+                    var target = commOffset();
+                    if (Math.abs(commAudio.currentTime - target) > 3) { commSeek(); }
+                }
+
+                function commStart() {
+                    commSeek();
+                    commAudio.muted = false;
+                    commAudio.play().catch(function (e) {
+                        console.log("COMM playback blocked:", e);
+                    });
+                }
+
+                commBtn.addEventListener("click", function () {
+                    var on = commBtn.getAttribute("aria-pressed") === "true";
+
+                    if (on) {
+                        commAudio.pause();
+                        window.clearInterval(resyncTimer);
+                        document.removeEventListener("visibilitychange", commResync);
+                        commBtn.setAttribute("aria-pressed", "false");
+                        commBtn.textContent = offLabel;
+                        return;
+                    }
+
+                    /* preload="none" means there is no duration yet, and seeking
+                       before metadata throws. Pull the header first, then start. */
+                    if (commAudio.readyState >= 1) {
+                        commStart();
+                    } else {
+                        commAudio.addEventListener("loadedmetadata", commStart, { once: true });
+                        commAudio.preload = "metadata";
+                        commAudio.load();
+                    }
+
+                    resyncTimer = window.setInterval(commResync, 60000);
+                    document.addEventListener("visibilitychange", commResync);
+
+                    commBtn.setAttribute("aria-pressed", "true");
+                    commBtn.textContent = liveLabel;
+                });
+            }
+
+            /* ---------------- Search ---------------- */
+
+            var searchBtn   = document.getElementById("search-toggle");
+            var searchPanel = document.getElementById("search-panel");
+
+            if (searchBtn && searchPanel && window.fetch) {
+                var searchInput = document.getElementById("search-input");
+                var searchOut   = document.getElementById("search-results");
+                var docs = null;      /* the index, once fetched */
+                var loading = false;
+
+                searchBtn.hidden = false;
+
+                function openSearch() {
+                    searchPanel.hidden = false;
+                    searchBtn.setAttribute("aria-expanded", "true");
+                    searchInput.focus();
+                    loadIndex();
+                }
+
+                function closeSearch() {
+                    searchPanel.hidden = true;
+                    searchBtn.setAttribute("aria-expanded", "false");
+                    searchInput.value = "";
+                    searchOut.textContent = "";
+                }
+
+                function loadIndex() {
+                    if (docs || loading) { return; }
+                    loading = true;
+                    fetch(searchPanel.getAttribute("data-index"))
+                        .then(function (r) { return r.json(); })
+                        .then(function (j) { docs = j; render(); })
+                        .catch(function () { loading = false; });
+                }
+
+                /* Substring match across title, summary, tags and body, ranked
+                   so a title hit outranks a body hit. Deliberately not fuzzy:
+                   on a set this size a typo-tolerant ranker would surface noise
+                   faster than it would rescue a typo. */
+                function score(d, q) {
+                    var t = d.t.toLowerCase();
+                    if (t.indexOf(q) !== -1) { return 3; }
+                    if ((d.g || []).join(" ").toLowerCase().indexOf(q) !== -1) { return 2; }
+                    if ((d.s || "").toLowerCase().indexOf(q) !== -1) { return 2; }
+                    if ((d.c || "").toLowerCase().indexOf(q) !== -1) { return 1; }
+                    return 0;
+                }
+
+                function render() {
+                    var q = searchInput.value.trim().toLowerCase();
+                    searchOut.textContent = "";
+                    if (!q || !docs) { return; }
+
+                    var hits = [];
+                    for (var i = 0; i < docs.length; i++) {
+                        var sc = score(docs[i], q);
+                        if (sc) { hits.push({ d: docs[i], s: sc }); }
+                    }
+                    hits.sort(function (a, b) { return b.s - a.s; });
+
+                    if (!hits.length) {
+                        var none = document.createElement("p");
+                        none.className = "search-none";
+                        none.textContent = searchPanel.getAttribute("data-empty");
+                        searchOut.appendChild(none);
+                        return;
+                    }
+
+                    hits.forEach(function (h) {
+                        var a = document.createElement("a");
+                        a.className = "search-hit";
+                        a.href = h.d.u;
+                        var strong = document.createElement("span");
+                        strong.className = "search-hit-title";
+                        strong.textContent = h.d.t;
+                        var sm = document.createElement("span");
+                        sm.className = "search-hit-summary";
+                        sm.textContent = h.d.s || "";
+                        a.appendChild(strong);
+                        a.appendChild(sm);
+                        searchOut.appendChild(a);
+                    });
+                }
+
+                searchBtn.addEventListener("click", function () {
+                    if (searchPanel.hidden) { openSearch(); } else { closeSearch(); }
+                });
+                searchInput.addEventListener("input", render);
+                searchPanel.addEventListener("keydown", function (ev) {
+                    if (ev.key === "Escape") { closeSearch(); searchBtn.focus(); }
+                });
+                /* "/" is the shortcut every site with a search box has. Ignored
+                   while typing somewhere else. */
+                document.addEventListener("keydown", function (ev) {
+                    var tag = (ev.target.tagName || "").toLowerCase();
+                    if (ev.key === "/" && tag !== "input" && tag !== "textarea") {
+                        ev.preventDefault();
+                        openSearch();
+                    }
+                });
+            }
+
+            /* ---------------- Copy buttons on code listings ---------------- */
+
+            Array.prototype.forEach.call(
+                document.querySelectorAll(".listing-copy"),
+                function (btn) {
+                    /* No clipboard API (or no secure context): leave the button
+                       hidden rather than offer a control that cannot work. */
+                    if (!navigator.clipboard) { return; }
+
+                    btn.hidden = false;
+                    btn.addEventListener("click", function () {
+                        var listing = btn.closest(".listing");
+                        var code = listing && listing.querySelector("pre");
+                        if (!code) { return; }
+
+                        navigator.clipboard.writeText(code.innerText).then(function () {
+                            btn.textContent = btn.getAttribute("data-label-done");
+                            window.setTimeout(function () {
+                                btn.textContent = btn.getAttribute("data-label-copy");
+                            }, 1600);
+                        });
+                    });
+                }
+            );
+
+            /* ---------------- Theme toggle ---------------- */
+
+            var themeBtn = document.getElementById("theme-toggle");
+
+            if (themeBtn) {
+                var root = document.documentElement;
+                var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+                /* The attribute is only present once the reader has chosen.
+                   Until then the operating system is the source of truth. */
+                function currentTheme() {
+                    var set = root.getAttribute("data-theme");
+                    if (set === "light" || set === "dark") { return set; }
+                    return prefersDark.matches ? "dark" : "light";
+                }
+
+                /* The two media-scoped theme-color tags in <head> follow the OS,
+                   which is wrong once the reader has overridden it. An unscoped
+                   tag appended last outranks them both. */
+                function paintThemeColor(theme) {
+                    var meta = document.getElementById("theme-color-active");
+                    if (!meta) {
+                        meta = document.createElement("meta");
+                        meta.setAttribute("name", "theme-color");
+                        meta.id = "theme-color-active";
+                        document.head.appendChild(meta);
+                    }
+                    meta.setAttribute("content", theme === "dark" ? "#0d0d0f" : "#ffffff");
+                }
+
+                function paintTheme() {
+                    var theme = currentTheme();
+                    var label = theme === "dark"
+                        ? themeBtn.getAttribute("data-label-dark")
+                        : themeBtn.getAttribute("data-label-light");
+                    themeBtn.textContent = "[" + label + "]";
+                    themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+                    paintThemeColor(theme);
+                }
+
+                themeBtn.addEventListener("click", function () {
+                    var next = currentTheme() === "dark" ? "light" : "dark";
+                    root.setAttribute("data-theme", next);
+                    try { localStorage.setItem("theme", next); } catch (e) {}
+                    paintTheme();
+                });
+
+                /* Keep following the OS for as long as the reader has not
+                   overridden it. After they have, their choice stands. */
+                prefersDark.addEventListener("change", function () {
+                    if (!root.getAttribute("data-theme")) { paintTheme(); }
+                });
+
+                paintTheme();
+                themeBtn.hidden = false;
+            }
+
+            /* ---------------- Resume language tabs ---------------- */
+
+            Array.prototype.forEach.call(
+                document.querySelectorAll("[data-resume]"),
+                function (root) {
+                    var tabs = root.querySelectorAll("[data-resume-tab]");
+
+                    Array.prototype.forEach.call(tabs, function (tab) {
+                        tab.addEventListener("click", function () {
+                            var code = tab.getAttribute("data-resume-tab");
+
+                            Array.prototype.forEach.call(tabs, function (t) {
+                                t.setAttribute("aria-selected",
+                                    t === tab ? "true" : "false");
+                            });
+
+                            Array.prototype.forEach.call(
+                                root.querySelectorAll("[data-resume-panel]"),
+                                function (panel) {
+                                    panel.hidden =
+                                        panel.getAttribute("data-resume-panel") !== code;
+                                });
+
+                            Array.prototype.forEach.call(
+                                root.querySelectorAll("[data-resume-dl]"),
+                                function (dl) {
+                                    dl.hidden =
+                                        dl.getAttribute("data-resume-dl") !== code;
+                                });
+                        });
+                    });
+                });
+
+            /* ---------------- Intro sequence ---------------- */
+
+            var overlay = document.getElementById("intro-overlay");
+            if (!overlay) { return; }
+
+            var textEl  = document.getElementById("intro-text");
+            var armBtn  = document.getElementById("intro-arm");
+            var skipBtn = document.getElementById("intro-skip");
+            var stage   = document.getElementById("intro-clip-stage");
+            var clip    = document.getElementById("intro-clip");
+            var caption = document.getElementById("intro-caption");
+
+            var reduceMotion = window.matchMedia
+                && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            var trigger = document.getElementById("intro-trigger");
+            var finished = false;
+            var running  = false;
+
+            /* The destination is reached BEFORE the sequence plays, not after.
+               Clicking the portrait navigates to /about/ first and the overlay
+               opens on arrival, so skipping it leaves the reader on the page
+               they were going to anyway. The earlier order — play here, then
+               redirect — meant a skip was answered with a page load, which read
+               as the site overruling the reader at the exact moment they asked
+               it to stop.
+
+               INTRO_KEY carries the intent across that navigation. sessionStorage
+               rather than a query string: the URL of /about/ should be the URL of
+               /about/, not a variant that survives in history and in anything the
+               reader copies out of the address bar. */
+            var INTRO_KEY = "sa-intro-pending";
+
+            /* True only on the fallback path below, where the flag could not be
+               written and the sequence therefore ran before the navigation. */
+            var navigateOnEnd = false;
+
+            function endIntro() {
+                if (finished) { return; }
+                finished = true;
+                if (clip) { clip.pause(); }
+                overlay.style.opacity = "0";
+                var dest = navigateOnEnd && trigger
+                    ? trigger.getAttribute("data-after")
+                    : null;
+
+                window.setTimeout(function () {
+                    if (dest) { window.location.href = dest; return; }
+                    overlay.hidden = true;
+                    resetIntro();
+                    if (trigger) { trigger.focus({ preventScroll: true }); }
+                }, 900);
+            }
+
+            /* Put every element back the way it was found, so a second click
+               replays the sequence instead of showing its last frame. */
+            function resetIntro() {
+                finished = false;
+                running  = false;
+                navigateOnEnd = false;
+                i = 0;
+                overlay.style.opacity = "";
+                textEl.textContent = "";
+                textEl.hidden = false;
+                textEl.classList.remove("cursor");
+                armBtn.hidden = false;
+                armBtn.classList.remove("visible");
+                stage.classList.remove("playing");
+                caption.classList.remove("visible");
+                window.clearTimeout(failsafeTimer);
+                if (clip) {
+                    clip.pause();
+                    try { clip.currentTime = 0; } catch (e) { /* not seekable yet */ }
+                }
+            }
+
+            /* No session gate any more. The old version played once per session
+               and hid itself thereafter, which meant a returning visitor could
+               not replay it and a first-time visitor could not decline it.
+               Clicking the portrait is now the only trigger, so `prefers-reduced-
+               motion` no longer suppresses the sequence either: a reader who asks
+               for it explicitly should get it. It still governs the transitions,
+               which is intro.css's business. */
+            if (!trigger) { return; }
+
+            if (skipBtn) { skipBtn.addEventListener("click", endIntro); }
+            document.addEventListener("keydown", function (ev) {
+                if (ev.key === "Escape") { endIntro(); }
+            });
+
+            var i = 0;
+            var failsafeTimer = null;
+
+            var artLines = [
+"                                                              █████ ████                    ",
+"                                                            ░░███ ░░███                    ",
+"  █████  ████████   ██████    ██████   ██████   ██████    ███████  ░███   ██████  ████████ ",
+" ███░░  ░░███░░███ ░░░░░███  ███░░███ ███░░███ ░░░░░███  ███░░███  ░███  ███░░███░░███░░███",
+"░░█████  ░███ ░███  ███████ ░███ ░░░ ░███████   ███████ ░███ ░███  ░███ ░███████  ░███ ░░░ ",
+" ░░░░███ ░███ ░███ ███░░███ ░███  ███░███░░░   ███░░███ ░███ ░███  ░███ ░███░░░   ░███     ",
+" ██████  ░███████ ░░████████░░██████ ░░██████ ░░████████░░████████ █████░░██████  █████    ",
+"░░░░░░   ░███░░░   ░░░░░░░░  ░░░░░░   ░░░░░░   ░░░░░░░░  ░░░░░░░░ ░░░░░  ░░░░░░  ░░░░░     ",
+"         ░███                                                                              ",
+"         █████                                                                             ",
+"        ░░░░░                                                                              "
+            ];
+
+            function printLine() {
+                if (i < artLines.length) {
+                    textEl.textContent += artLines[i] + "\n";
+                    i++;
+                    window.setTimeout(printLine, 75);
+                } else {
+                    textEl.classList.add("cursor");
+                    window.setTimeout(arm, 500);
+                }
+            }
+
+            /* Stage 2. A browser will not play audible media without a gesture,
+               so we ask for one instead of silently losing the audio. */
+            function arm() {
+                if (finished) { return; }
+                armBtn.classList.add("visible");
+                /* Focused, not armed to the whole keyboard. The button is the
+                   only trigger: a global keydown handler meant Tab and the arrow
+                   keys started the clip instead of doing what they are for. A
+                   focused <button> already answers Enter and Space natively, so
+                   the keyboard path survives without hijacking every key. */
+                armBtn.focus({ preventScroll: true });
+                armBtn.addEventListener("click", playClip);
+            }
+
+            /* Stage 3. */
+            function playClip() {
+                if (finished || !clip) { return; }
+                armBtn.removeEventListener("click", playClip);
+
+                textEl.hidden = true;
+                armBtn.hidden = true;
+                stage.classList.add("playing");
+
+                /* If the file is missing or the codec is refused, do not strand
+                   the visitor behind a black screen. */
+                clip.addEventListener("error", endIntro);
+                clip.addEventListener("ended", endIntro);
+
+                clip.muted = false;
+                var attempt = clip.play();
+
+                if (attempt && typeof attempt.catch === "function") {
+                    attempt.catch(function () {
+                        /* Sound refused despite the gesture — run it silently.
+                           The caption still carries the line. */
+                        clip.muted = true;
+                        clip.play().catch(endIntro);
+                    });
+                }
+
+                window.setTimeout(function () {
+                    caption.classList.add("visible");
+                }, 600);
+
+                /* Belt and braces: if "ended" never fires, close it out anyway.
+                   Derived from the clip's own length rather than a constant —
+                   re-cutting a longer clip with scripts/cut-intro-clip.sh must
+                   not leave the failsafe firing partway through it. */
+                armFailsafe();
+            }
+
+            function armFailsafe() {
+                var seconds = (clip && isFinite(clip.duration) && clip.duration > 0)
+                    ? clip.duration
+                    : 20;
+
+                window.clearTimeout(failsafeTimer);
+                failsafeTimer = window.setTimeout(endIntro, (seconds * 1000) + 2000);
+
+                /* Metadata may not have arrived yet on a cold load; re-arm once
+                   the real duration is known. */
+                if (clip && !isFinite(clip.duration)) {
+                    clip.addEventListener("loadedmetadata", armFailsafe, { once: true });
+                }
+            }
+
+            function startIntro() {
+                if (running) { return; }
+                running = true;
+                /* The markup says preload="none", so this is where the clip
+                   actually starts downloading. The typing sequence below is
+                   the buffer window. armFailsafe() already copes with a
+                   duration that has not arrived yet. */
+                if (clip) { clip.load(); }
+                overlay.hidden = false;
+                overlay.focus({ preventScroll: true });
+                window.setTimeout(printLine, 300);
+            }
+
+            /* Storage throws rather than returning null in a few configurations
+               — Safari with cookies blocked is the usual one — so every access
+               is guarded and a failure degrades to the old order instead of
+               losing the sequence. */
+            function markPending() {
+                try {
+                    window.sessionStorage.setItem(INTRO_KEY, "1");
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function takePending() {
+                try {
+                    if (window.sessionStorage.getItem(INTRO_KEY) !== "1") {
+                        return false;
+                    }
+                    /* Removed before the sequence starts, so a reload during the
+                       transmission does not start it again. */
+                    window.sessionStorage.removeItem(INTRO_KEY);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            trigger.addEventListener("click", function () {
+                if (running) { return; }
+                var dest = trigger.getAttribute("data-after");
+
+                /* Already on the destination: there is nothing to navigate to,
+                   so the portrait simply replays the transmission in place. */
+                if (dest && dest !== window.location.pathname && markPending()) {
+                    window.location.href = dest;
+                    return;
+                }
+
+                navigateOnEnd = !!dest && dest !== window.location.pathname;
+                startIntro();
+            });
+
+            /* Arrival. The page under the overlay is the one the reader keeps. */
+            if (takePending()) { startIntro(); }
+        });
+    })();
+    </script>
+</body>
+</html>

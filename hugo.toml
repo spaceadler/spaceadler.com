@@ -1,0 +1,156 @@
+baseURL = 'https://spaceadler.com/'
+title = 'spaceadler'
+theme = ''
+
+# ---------------------------------------------------------------------------
+# Languages
+#
+# English lives at /en/, German at /de/. Neither language is privileged with
+# the bare root — `/` serves a redirect to the default language instead. That
+# is what `defaultContentLanguageInSubdir` buys: symmetry, at the cost of every
+# URL carrying a language code.
+#
+# Translations are matched by filename: about.en.md and about.de.md are the
+# same document. Adjacent files, not parallel directories, so `ls content/`
+# shows you instantly what has not been translated yet.
+#
+# Adding a third language (Swiss Standard German, say) is this block plus an
+# i18n/<code>.toml — see README §6 before you do, because the real cost is
+# writing every post again, not the config.
+# ---------------------------------------------------------------------------
+# ISSUE DATE reads `.Lastmod`. With this on, that is the date of the commit that
+# last touched the file, so each sheet dates itself and there is no front-matter
+# date to keep honest by hand. With it off, .Lastmod falls back through `lastmod`
+# to `date` in the front matter, which is what happens today.
+#
+# FLIP THIS TO true AFTER `git init`. Not before: Hugo does not warn and carry on
+# when it cannot read git data, it fails the build outright with
+#   failed to load Git data: binary with name "git" not found in PATH
+# The build image already carries git, and .dockerignore already lets .git
+# through, so this boolean is the only thing left to change.
+enableGitInfo = false
+
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = true
+
+[languages]
+  [languages.en]
+    languageCode = 'en-US'
+    languageName = 'English'
+    languageDirection = 'ltr'
+    title = 'spaceadler'
+    weight = 1
+    [languages.en.params]
+      description = "Hardware-Software Codesign · Systems Architecture"
+
+  [languages.de]
+    languageCode = 'de-DE'
+    languageName = 'Deutsch'
+    languageDirection = 'ltr'
+    title = 'spaceadler'
+    weight = 2
+    [languages.de.params]
+      description = "Hardware-Software-Codesign · Systemarchitektur"
+
+[params]
+  # The degree, not the institution. A university name is a structured, filterable
+  # field on every professional network; the degree is not. Dropping it costs a
+  # portfolio reader nothing, and it removes the one string on this site that turns a
+  # search into a single result. The full institution belongs in the CV that goes
+  # to an employer, which is the only place it does any work.
+  description = "Hardware-Software Codesign · Systems Architecture"
+
+  # Printed in the masthead sub-strip.
+  docId = "SA-001"
+
+  # Origin cell in the document-control footer. The footer resolves this to the
+  # content file behind each individual page, so every sheet cites its own
+  # source rather than the repository in general.
+  #
+  # Set origin = "" and the cell disappears rather than printing a dead link,
+  # which matters while the repository is still private. `originBranch` is the
+  # branch the /blob/ links point at; GitHub defaults new repos to main.
+  origin       = "https://github.com/spaceadler/spaceadler.com"
+  originBranch = "main"
+
+  [params.intro]
+    # The clip is cut out of static/media/apollo11.mp4 by
+    # scripts/cut-intro-clip.sh. enable = false drops the sequence and turns the
+    # masthead portrait back into a plain image. The quote and its attribution
+    # are UI strings: i18n/*.toml, introQuote / introAttribution.
+    enable = true
+    clip   = "/media/intro-clip.mp4"
+
+  [params.comm]
+    # Arithmetic, not a streaming server: the player seeks to
+    # ((now - epoch) mod length) before it starts, so wall-clock time alone
+    # decides the playhead and two listeners anywhere hear the same second.
+    # `length` must match the file — ffprobe says 4448.836 s. Re-cut the audio
+    # and this number changes with it. The epoch is Apollo 11 lift-off.
+    src    = "/media/apollo-comms.mp3"
+    length = 4448.836
+    epoch  = "1969-07-16T13:32:00Z"
+
+  # Resumes embedded on /about/. An array of tables, in tab order — not a map,
+  # because a map gets alphabetised and the tabs should read in the order chosen.
+  # `lang` decides which tab opens first on a page of that language; both are
+  # offered on both, because a German recruiter may want the English CV. The PDFs
+  # themselves are gitignored: see README §4.
+  [[params.resume]]
+    code  = "EN"
+    lang  = "en"
+    label = "English"
+    file  = "/files/resume-en.pdf"
+
+  [[params.resume]]
+    code  = "DE"
+    lang  = "de"
+    label = "Deutsch"
+    file  = "/files/resume-de.pdf"
+
+  # Contact block on /about/. An empty value renders a visible row rather than
+  # vanishing: `<key>Pending = true` marks a deliberate gap, anything else empty
+  # reports itself as missing config.
+  #
+  # `email` is deliberately EMPTY here and injected at build time from .env — see
+  # README §14. There is no LinkedIn row at all: the site is reachable *from* a
+  # job application, it does not point back at a real name. `github` stays,
+  # because it is the handle rather than the person.
+  [params.social]
+    github       = "https://github.com/spaceadler"
+    email        = ""
+    emailPending = false
+
+# Hugo enables `tags` AND `categories` by default. Only tags was ever used —
+# "categories" was the working name for the same idea before the vocabulary
+# settled — so the default left /en/categories/ and /de/categories/ built,
+# linked from the sitemap, and rendering "This section has no documents".
+# Naming the taxonomies explicitly is what turns the unused one off: this table
+# REPLACES the default pair rather than adding to it, so listing only `tag`
+# drops categories from the build, the sitemap and the term pages together.
+[taxonomies]
+  tag = "tags"
+
+# The home page also emits JSON: a search index of every document in that
+# language. Search is entirely client-side and reads this one file, so there is
+# no service to run and still no external request.
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup.highlight]
+  # Hugo defaults to Monokai with noClasses = true, writing the colours inline —
+  # a dark slab this stylesheet cannot override, because inline styles outrank it.
+  # Emitting classes hands the palette to style.css instead.
+  #
+  # layouts/_markup/render-codeblock.html must repeat noClasses = false in its
+  # transform.Highlight call: that function does not inherit this block.
+  noClasses = false
+  tabWidth = 4
+  lineNos = false
+  codeFences = true
+  guessSyntax = false
+
+[markup.goldmark.renderer]
+  # Allow raw HTML in markdown, so a content file can drop into the grid
+  # directly when a shortcode would be overkill.
+  unsafe = true

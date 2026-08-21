@@ -1,0 +1,100 @@
+{{/*
+    resume.html — embedded PDF resumes with a language switch.
+
+    Documents come from the [[params.resume]] array in hugo.toml, in the order
+    written there. Adding a third (a Swiss CV, say) is four lines of config and
+    no template change.
+
+    Both languages are offered on both language editions of the page, on
+    purpose: a German-speaking recruiter may specifically want the English CV.
+    What the page language changes is only which tab opens first.
+
+        {{ < resume > }}                 default tab follows the page language
+        {{ < resume lang="en" > }}       force a starting tab
+
+    Each file is checked against static/ at build time. A missing one prints
+    the path it wants instead of rendering a blank grey rectangle, so a
+    half-finished page tells you what it is waiting for.
+
+    Inline PDF rendering is a browser courtesy, not a guarantee — most mobile
+    browsers refuse it. Every panel therefore carries a download link that
+    works whether or not the embed does.
+*/}}
+
+{{- $prefer := site.Language.Lang -}}
+{{- if reflect.IsMap .Params -}}
+    {{- if isset .Params "lang" }}{{ $prefer = .Get "lang" }}{{ end -}}
+{{- end -}}
+
+{{- $docs := slice -}}
+{{- range site.Params.resume -}}
+    {{- $file := .file | default "" -}}
+    {{- if $file -}}
+        {{- $docs = $docs | append (dict
+            "code"   (.code  | default (upper (.lang | default "??")))
+            "lang"   (.lang  | default "")
+            "label"  (.label | default (.code | default ""))
+            "url"    $file
+            "exists" (fileExists (printf "static%s" $file))
+        ) -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Which tab opens first: the one matching the requested language, else the
+       first one declared. Resolved at build time so there is no flash of the
+       wrong panel. */ -}}
+{{- $active := 0 -}}
+{{- range $i, $d := $docs -}}
+    {{- if and (eq $d.lang $prefer) (eq $active 0) -}}{{ $active = $i }}{{- end -}}
+{{- end -}}
+
+{{- if $docs -}}
+<div class="resume" data-resume>
+    <div class="resume-bar">
+        <span class="resume-label">{{ i18n "resumeLabel" }}</span>
+        {{- if gt (len $docs) 1 }}
+        <div class="resume-tabs" role="tablist" aria-label="{{ i18n "resumeTablistLabel" }}">
+            {{- range $i, $d := $docs }}
+            <button type="button"
+                    class="resume-tab"
+                    role="tab"
+                    lang="{{ $d.lang }}"
+                    data-resume-tab="{{ $d.code }}"
+                    aria-selected="{{ if eq $i $active }}true{{ else }}false{{ end }}">{{ $d.code }} &middot; {{ $d.label }}</button>
+            {{- end }}
+        </div>
+        {{- else }}
+        <div class="resume-tabs">
+            <span class="resume-tab" aria-selected="true">{{ (index $docs 0).code }} &middot; {{ (index $docs 0).label }}</span>
+        </div>
+        {{- end }}
+        {{- range $i, $d := $docs }}
+        <a class="resume-download"
+           href="{{ $d.url }}"
+           download
+           data-resume-dl="{{ $d.code }}"
+           {{ if ne $i $active }}hidden{{ end }}>{{ i18n "resumeDownload" }}</a>
+        {{- end }}
+    </div>
+
+    {{- range $i, $d := $docs }}
+    <div class="resume-panel" data-resume-panel="{{ $d.code }}" {{ if ne $i $active }}hidden{{ end }}>
+        {{- if $d.exists }}
+        <div class="resume-frame">
+            <object data="{{ $d.url }}#view=FitH" type="application/pdf" aria-label="{{ $d.label }}">
+                <div class="resume-fallback">
+                    <p>{{ i18n "resumeNoInline" }}</p>
+                    <p><a href="{{ $d.url }}">{{ i18n "resumeOpen" $d.label }}</a></p>
+                </div>
+            </object>
+        </div>
+        {{- else }}
+        <div class="resume-missing">
+            <p><strong>{{ i18n "resumeMissing" $d.label }}</strong></p>
+            <p>{{ i18n "resumeMissingHint" (printf "<code>static%s</code>" $d.url) | safeHTML }}</p>
+        </div>
+        {{- end }}
+    </div>
+    {{- end }}
+</div>
+{{- end -}}

@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{/*
+    The home copy lives in content/_index.<lang>.md, not in this template.
+    Headline, lede and the OPERATING ENVELOPE rail are all page content, and
+    hardcoding them here would have meant editing a layout to translate a
+    sentence.
+*/}}
+<div class="doc">
+    <header class="doc-head">
+        {{/* HOME, not DOCUMENT. The home page is the one sheet a reader can
+             name before they arrive, so the eyebrow reports where they are
+             rather than what kind of thing they are holding. It reuses navHome,
+             the same string the masthead prints, because one destination should
+             not have two names. */}}
+        <p class="eyebrow">{{ with .Params.eyebrow }}{{ . | safeHTML }}{{ else }}{{ i18n "navHome" }}{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.lede }}<p class="lede">{{ . | safeHTML }}</p>{{ end }}
+    </header>
+
+    <aside class="doc-rail">
+        {{ partial "specbox.html" . }}
+    </aside>
+
+    <div class="doc-body content">
+        {{ .Content }}
+    </div>
+</div>
+
+<h2>{{ i18n "latestTelemetry" }}</h2>
+{{ partial "tabular-list.html" (dict
+    "ctx"   .
+    "pages" (partial "crosslang-pages.html" (dict "ctx" . "section" "telemetry"))
+    "mode"  "date"
+    "limit" 5
+    "empty" (i18n "emptyTelemetry")) }}
+{{ end }}

@@ -1,0 +1,23 @@
+{{/*
+    term.html — one tag: /tags/philosophy/. Lists every document carrying it,
+    in the same tabular form the telemetry and mission indexes use, so a tag
+    reads as a section you happen to have assembled yourself.
+
+    `.Pages` rather than the crosslang partial: a taxonomy is built per language
+    already, so the German tag pages list the German documents.
+*/}}
+{{ define "main" }}
+<div class="doc">
+    <header class="doc-head">
+        <p class="eyebrow"><a href="{{ "tags/" | relLangURL }}">{{ i18n "navTags" }}</a></p>
+        <h1>{{ .Title }}</h1>
+        <p class="lede">{{ i18n "termLede" (dict "count" (len .Pages) "term" .Title) }}</p>
+    </header>
+</div>
+
+{{ partial "tabular-list.html" (dict
+    "ctx"   .
+    "pages" .Pages
+    "mode"  "date"
+    "empty" (i18n "emptySection")) }}
+{{ end }}
