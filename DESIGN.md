@@ -2,8 +2,8 @@
 
 Why the site looks the way it does, and what it is not allowed to do.
 
-README.md says how to run it and INSTRUCTIONS.md says how to serve it. This file
-says what it is *for*, so a change made in six months can be judged against
+README.md says how to run it, how to write for it, and how to deploy it. This
+file says what it is *for*, so a change made in six months can be judged against
 something rather than argued about from taste.
 
 ---
@@ -155,6 +155,22 @@ layer before you use it", and eventually just "Welcome!". Controlled language ha
 no room for aphorism. See README §12 for the rules and the two limits — STE100
 is English-only, so the German pages follow the same discipline without being
 able to conform to a specification that does not exist for German.
+
+One page departs from it, and the departure is the point. `/telemetry/hello-world/`
+is a personal account of how I arrived at this work, and it is written in ordinary
+English. The reason is the one that put it in telemetry rather than on `/about/`:
+controlled language has no room for aphorism, and it has still less room for a
+story. STE removes idiom, metaphor and the first person, which is most of what a
+personal history is made from — the page would keep every fact and lose the thing
+that made the facts worth reading.
+
+What keeps that from being a hole in §5 is that it is contained and it is
+declared. The body departs; `title`, `summary` and `tags` still conform, because
+they print in the index beside documents that do. The two typographic rules still
+hold. And the entry is dated, so it claims one day rather than claiming forever —
+which is why a standing page could never take the same exemption. README §12
+records it in full. An undeclared exception would be the failure; a declared one
+is just a second rule.
 
 ---
 

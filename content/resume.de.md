@@ -9,7 +9,7 @@ eyebrowLink = "about/"
 +++
 
 Kontakt: [contact@spaceadler.com](mailto:contact@spaceadler.com) &middot;
-[github.com/spaceadler](https://github.com/spaceadler) &middot; spaceadler.com
+[github.com/spaceadler](https://github.com/spaceadler) &middot; [spaceadler.com](https://spaceadler.com/de/)
 
 ## Studium
 

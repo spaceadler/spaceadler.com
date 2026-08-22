@@ -12,7 +12,6 @@ statusLabel = "currentFocus"
 - [ ] Change the spacetetris code to obey the MISRA C:2012 and JPL Power of 10 rules.
 - [ ] Make a Flipper Zero application. Use this application as an I/O coprocessor for the FPGA.
 - [ ] Write VHDL code to generate VGA timing signals. Show two colored boxes on the monitor.
-
 - [x] 2026-08-21: Read the documentation for the NASA JPL F Prime software framework.
 - [x] 2026-08-16: Host the spaceadler.com server on the Raspberry Pi. Use it to record engineering data.
 - [x] 2026-08-08: Write a Tetris state machine in C. Make sure the code operates independently of the hardware.
@@ -23,6 +22,6 @@ statusLabel = "currentFocus"
 - [x] 2026-06-07: Buy an Altera Cyclone II FPGA.
 - [x] 2026-06-06: Write the UNIX tools cat, grep, and echo in C.
 - [x] 2026-01-27: Write a C program to make a WAV audio file. Do not use standard C libraries.
-- [x] 2026-01-19: Assemble a 16-bit CPU. Use only NAND logic gates.
+- [x] 2026-01-19: Assemble a 16-bit CPU. Use only NAND logic gates (NAND2Tetris Part 1).
 - [x] 2025-10-01: Set up a local server. Install Debian, Docker Compose, and Tailscale.
 - [x] 2025-09-01: Buy a Raspberry Pi computer.

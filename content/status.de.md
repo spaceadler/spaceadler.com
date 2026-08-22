@@ -1,8 +1,8 @@
 +++
 title = "Status"
-date = 2026-08-21T07:00:00Z
+date = 2026-08-15T07:00:00Z
 summary = "Diese Seite zeigt meine aktuelle Arbeit."
-status = "spacetetris und FPrime"
+status = "spacetetris-Konformitätsüberarbeitung"
 statusLabel = "currentFocus"
 +++
 
@@ -12,7 +12,6 @@ statusLabel = "currentFocus"
 - [ ] Ändere den spacetetris-Code. Der Code muss die Regeln von MISRA C:2012 und JPL Power of 10 befolgen.
 - [ ] Erstelle eine Flipper Zero Applikation. Verwende diese Applikation als I/O-Koprozessor für das FPGA.
 - [ ] Schreibe VHDL-Code für VGA-Zeitsignale. Zeige zwei farbige Boxen auf dem Monitor.
-
 - [x] 2026-08-21: Lies die Dokumentation für das NASA JPL F Prime Software-Framework.
 - [x] 2026-08-16: Hoste den Server spaceadler.com auf dem Raspberry Pi. Verwende ihn, um technische Daten aufzuzeichnen.
 - [x] 2026-08-08: Schreibe eine Tetris-Zustandsmaschine in C. Stelle sicher, dass der Code unabhängig von der Hardware funktioniert.
@@ -23,6 +22,6 @@ statusLabel = "currentFocus"
 - [x] 2026-06-07: Kaufe ein Altera Cyclone II FPGA.
 - [x] 2026-06-06: Schreibe die UNIX-Werkzeuge cat, grep und echo in C.
 - [x] 2026-01-27: Schreibe ein C-Programm für eine WAV-Audiodatei. Verwende keine C-Standardbibliotheken.
-- [x] 2026-01-19: Baue eine 16-Bit-CPU. Verwende nur NAND-Logikgatter.
+- [x] 2026-01-19: Baue eine 16-Bit-CPU. Verwende nur NAND-Logikgatter (NAND2Tetris Teil 1).
 - [x] 2025-10-01: Richte einen lokalen Server ein. Installiere Debian, Docker Compose und Tailscale.
 - [x] 2025-09-01: Kaufe einen Raspberry Pi Computer.
