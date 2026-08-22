@@ -6,7 +6,7 @@ status = "spacetetris-Konformitätsüberarbeitung"
 statusLabel = "currentFocus"
 +++
 
-- [ ] Erstelle ein Softwareprojekt mit dem NASA JPL FPrime Framework.
+- [ ] Anbindung eines eigenentwickelten VHDL-I2C-Zustandsautomaten an einen Raspbian-Linux-Flugcomputer mittels C++ und NASAs F´
 - [ ] Absolviere den Kurs Cornell ECE 5760.
 - [ ] Absolviere den Kurs ETH Zürich 18-447.
 - [ ] Ändere den spacetetris-Code. Der Code muss die Regeln von MISRA C:2012 und JPL Power of 10 befolgen.
