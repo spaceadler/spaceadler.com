@@ -16,15 +16,9 @@ spec = [
 ]
 +++
 
-Meine Herangehensweise an die Technik wird von dem Bedürfnis getrieben, die
-Mechanik hinter den Abstraktionen zu verstehen. Statt Systeme als Blackbox zu
-behandeln, zerlege ich sie lieber in ihre Kernbestandteile und verfolge ihre
-Logik bis hinunter auf die Ebene der Hardware.
+Ich möchte verstehen, wie Technik wirklich funktioniert, anstatt mich auf fertige Abstraktionen zu verlassen. Für mich sind Systeme keine Blackboxes – ich nehme sie lieber auseinander und verfolge ihre Logik bis auf die Hardware-Ebene.
 
-Diese Neugier prägt unmittelbar die Art, wie ich baue. Sie bedeutet, auf der
-niedrigstmöglichen Ebene anzufangen – sei es beim Aufbau einer 16-Bit-CPU
-vollständig aus NAND-Gattern oder beim Schreiben von Zustandsautomaten-Logik in
-C, die direkt aus VHDL übernommen ist.
+Deshalb fange ich bei meinen Projekten oft ganz unten an. Das bedeutet zum Beispiel, eine 16-Bit-CPU komplett aus NAND-Gattern zu bauen oder State-Machine-Logik in C und VHDL von Grund auf zu schreiben.
 
 ## Kontakt
 
