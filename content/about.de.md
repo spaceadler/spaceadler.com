@@ -16,10 +16,9 @@ spec = [
 ]
 +++
 
-Ich möchte verstehen, wie Technik wirklich funktioniert, anstatt mich auf fertige Abstraktionen zu verlassen. Für mich sind Systeme keine Blackboxes – ich nehme sie lieber auseinander und verfolge ihre Logik bis auf die Hardware-Ebene.
+Ich möchte verstehen, wie Technik wirklich funktioniert, anstatt mich auf fertige Abstraktionen zu verlassen. Für mich sind Systeme keine Blackboxes. Ich nehme sie lieber auseinander und verfolge ihre Logik bis auf die Hardware-Ebene.
 
 Deshalb fange ich bei meinen Projekten oft ganz unten an. Das bedeutet zum Beispiel, eine 16-Bit-CPU komplett aus NAND-Gattern zu bauen oder State-Machine-Logik in C und VHDL von Grund auf zu schreiben.
-
 ## Kontakt
 
 {{< contact >}}
