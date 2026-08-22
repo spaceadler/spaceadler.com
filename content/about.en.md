@@ -2,7 +2,7 @@
 title = "About"
 date = 2026-08-15T16:00:00Z
 draft = false
-summary = "I am a computer engineering student. I make bare-metal hardware and software from first principles."
+summary = "I am a computer engineering student focused on bare-metal hardware and software development."
 # The OPERATING ENVELOPE describes a person, not a document, and must match
 # the home page. Drops the last-update, section and language rows.
 hideDocRows = true
@@ -16,16 +16,9 @@ spec = [
 ]
 +++
 
-I make bare-metal hardware and software from first principles.
+My approach to engineering is driven by a need to understand the mechanics behind abstractions. I prefer to deconstruct them to their core components and follow their logic all the way down to the metal rather than treating systems as black boxes.
 
-I do not use an abstraction before I know how it operates, which is why I make
-the core systems again from the lowest possible level. I start at NAND gates,
-then a CPU, then state-machine logic in C and VHDL. This method gives strict types, no
-unnecessary dependencies, deterministic control of the state, and a clear division
-between the logic and the platform I/O.
-
-My current work is on MISRA C:2012 and ESA BSSC(2000)1 compliance, and on
-real-time architectures with an FPGA.
+This curiosity translates directly into how I build. It means starting at the lowest possible levels, whether that is assembling a 16-bit CPU entirely from NAND gates, or writing state-machine logic in C directly borrowed from VHDL.
 
 ## Contact
 

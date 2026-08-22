@@ -1,6 +1,6 @@
 +++
-title = "Welcome!"
-lede = "I make bare-metal hardware and software, and I record the work on this site."
+title = "Welcome,"
+lede = "To my very own NASA-themed personal/portfolio website!"
 specTitle = "Operating Envelope"
 # Same box as /about/. See the note there.
 hideDocRows = true
@@ -13,16 +13,16 @@ spec = [
 ]
 +++
 
-This site is a log of my work in VHDL, C, bare-metal engineering, and systems
-architecture.
+This site covers projects and ideas revolving around real-time embedded architectures and FPGAs.
 
-When my task is a specific abstraction layer, I make that layer myself. I do not
-use a library for it. I made a CPU from NAND gates. I made a WAV file one byte at
-a time. I made the coreutils from an empty file.
+Little tour for you to know how to find your way around:
 
-I use the same rule for infrastructure. I self-host the critical services, because
-I do not want a small number of companies in control of them.
+[About]({{< relref "/about" >}}) details my engineering approach, technical background, and contact information.
 
-[Missions]({{< relref "/missions" >}}) are the case studies. Each one gives the
-architecture, the limits, and the compromises.
-[Telemetry]({{< relref "/telemetry" >}}) is the log of the daily work.
+[Missions]({{< relref "/missions" >}}) contain case studies for projects I already published, each one explains the architecture, the limits, and the compromises taken to arrive at the finished product.
+
+[Telemetry]({{< relref "/telemetry" >}}) acts as a log for my day-to-day work, upcoming ideas, and future plans.
+
+[Hardware]({{< relref "/hardware" >}}) outlines the physical gear, software stack, and development tools I use on a daily basis.
+
+[Status]({{< relref "/Status" >}}) tracks my current technical focus alongside a dated log of task progress.

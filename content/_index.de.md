@@ -1,6 +1,6 @@
 +++
-title = "Willkommen!"
-lede = "Ich baue hardwarenahe Hardware und Software, und ich dokumentiere die Arbeit auf dieser Seite."
+title = "Willkommen,"
+lede = "auf meiner ganz eigenen persönlichen Website und Portfolio-Seite im NASA-Stil!"
 specTitle = "Betriebsbereich"
 # Same box as /about/. See the note there.
 hideDocRows = true
@@ -13,17 +13,16 @@ spec = [
 ]
 +++
 
-Diese Seite ist ein Logbuch meiner Arbeit in VHDL, C, hardwarenaher Entwicklung und
-Systemarchitektur.
+Diese Seite behandelt Projekte und Ideen rund um echtzeitfähige Embedded-Architekturen und FPGAs.
 
-Wenn meine Aufgabe eine bestimmte Abstraktionsschicht ist, baue ich diese Schicht
-selbst. Ich verwende dafür keine Bibliothek. Ich habe eine CPU aus NAND-Gattern
-gebaut. Ich habe eine WAV-Datei Byte für Byte geschrieben. Ich habe die Coreutils
-aus einer leeren Datei gebaut.
+Eine kleine Führung, damit du dich hier zurechtfindest:
 
-Für die Infrastruktur gilt dieselbe Regel. Ich hoste die kritischen Dienste selbst,
-denn ich möchte nicht, dass einige wenige Unternehmen sie kontrollieren.
+[Über mich]({{< relref "/about" >}}) beschreibt meine Herangehensweise an die Technik, meinen fachlichen Hintergrund und meine Kontaktdaten.
 
-[Missionen]({{< relref "/missions" >}}) sind die Fallstudien. Jede nennt die
-Architektur, die Randbedingungen und die Kompromisse.
-[Telemetrie]({{< relref "/telemetry" >}}) ist das Logbuch der täglichen Arbeit.
+[Missionen]({{< relref "/missions" >}}) enthält Fallstudien zu Projekten, die ich bereits veröffentlicht habe. Jede erklärt die Architektur, die Grenzen und die Kompromisse, die zum fertigen Produkt geführt haben.
+
+[Telemetrie]({{< relref "/telemetry" >}}) dient als Logbuch meiner täglichen Arbeit, kommender Ideen und künftiger Pläne.
+
+[Hardware]({{< relref "/hardware" >}}) beschreibt die physische Ausrüstung, den Software-Stack und die Entwicklungswerkzeuge, die ich täglich verwende.
+
+[Status]({{< relref "/Status" >}}) verfolgt meinen aktuellen technischen Schwerpunkt sowie ein datiertes Logbuch des Aufgabenfortschritts.
