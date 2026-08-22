@@ -6,7 +6,7 @@ status = "spacetetris refactor and FPrime"
 statusLabel = "currentFocus"
 +++
 
-- [ ] Make a software project with the NASA JPL FPrime framework.
+- [ ] Bridge a custom VHDL I2C state machine to a Raspian Linux flight computer using C++ and NASA's F´.
 - [ ] Do the Cornell ECE 5760 course.
 - [ ] Do the ETH Zurich 18-447 course.
 - [ ] Change the spacetetris code to obey the MISRA C:2012 and JPL Power of 10 rules.
