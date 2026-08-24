@@ -9,7 +9,7 @@ statusLabel = "currentFocus"
 - [ ] Bridge a custom VHDL I2C state machine to a Raspian Linux flight computer using C++ and NASA's F´.
 - [ ] Do the Cornell ECE 5760 course.
 - [ ] Do the ETH Zurich 18-447 course.
-- [ ] Change the spacetetris code to obey the MISRA C:2012 and JPL Power of 10 rules.
+- [ ] Rewrite spacetetris code in C++, and make it obey the MISRA C:2012 and JPL Power of 10 rules.
 - [ ] Make a Flipper Zero application. Use this application as an I/O coprocessor for the FPGA.
 - [ ] Write VHDL code to generate VGA timing signals. Show two colored boxes on the monitor.
 - [x] 2026-08-21: Read the documentation for the NASA JPL F Prime software framework.

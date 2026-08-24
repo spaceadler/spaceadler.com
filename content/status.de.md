@@ -9,7 +9,7 @@ statusLabel = "currentFocus"
 - [ ] Anbindung eines eigenentwickelten VHDL-I2C-Zustandsautomaten an einen Raspbian-Linux-Flugcomputer mittels C++ und NASAs F´
 - [ ] Absolviere den Kurs Cornell ECE 5760.
 - [ ] Absolviere den Kurs ETH Zürich 18-447.
-- [ ] Ändere den spacetetris-Code. Der Code muss die Regeln von MISRA C:2012 und JPL Power of 10 befolgen.
+- [ ] Portiere den spacetetris-Code nach C++ unter strikter Einhaltung der MISRA C:2012- und JPL Power of 10-Richtlinien.
 - [ ] Erstelle eine Flipper Zero Applikation. Verwende diese Applikation als I/O-Koprozessor für das FPGA.
 - [ ] Schreibe VHDL-Code für VGA-Zeitsignale. Zeige zwei farbige Boxen auf dem Monitor.
 - [x] 2026-08-21: Lies die Dokumentation für das NASA JPL F Prime Software-Framework.
