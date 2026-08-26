@@ -1,6 +1,6 @@
 +++
 title = "Welcome,"
-lede = "To my very own NASA-themed personal/portfolio website!"
+lede = "to my very own NASA-themed personal/portfolio website!"
 specTitle = "Operating Envelope"
 # Same box as /about/. See the note there.
 hideDocRows = true
