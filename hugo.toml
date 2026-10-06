@@ -41,7 +41,7 @@ defaultContentLanguageInSubdir = true
     title = 'spaceadler'
     weight = 1
     [languages.en.params]
-      description = "Hardware-Software Codesign · Systems Architecture"
+      description = "Avionics · Hardware-Software Codesign · Systems Engineering"
 
   [languages.de]
     languageCode = 'de-DE'
@@ -50,7 +50,7 @@ defaultContentLanguageInSubdir = true
     title = 'spaceadler'
     weight = 2
     [languages.de.params]
-      description = "Hardware-Software-Codesign · Systemarchitektur"
+      description = "Avionik · Hardware-Software-Codesign · Systems Engineering"
 
 [params]
   # The degree, not the institution. A university name is a structured, filterable
@@ -58,7 +58,7 @@ defaultContentLanguageInSubdir = true
   # portfolio reader nothing, and it removes the one string on this site that turns a
   # search into a single result. The full institution belongs in the CV that goes
   # to an employer, which is the only place it does any work.
-  description = "Hardware-Software Codesign · Systems Architecture"
+  description = "Avionics · Hardware-Software Codesign · Systems Engineering"
 
   # Printed in the masthead sub-strip.
   docId = "SA-001"
@@ -90,23 +90,6 @@ defaultContentLanguageInSubdir = true
     src    = "/media/apollo-comms.mp3"
     length = 4448.836
     epoch  = "1969-07-16T13:32:00Z"
-
-  # Resumes embedded on /about/. An array of tables, in tab order — not a map,
-  # because a map gets alphabetised and the tabs should read in the order chosen.
-  # `lang` decides which tab opens first on a page of that language; both are
-  # offered on both, because a German recruiter may want the English CV. The PDFs
-  # themselves are gitignored: see README §4.
-  [[params.resume]]
-    code  = "EN"
-    lang  = "en"
-    label = "English"
-    file  = "/files/resume-en.pdf"
-
-  [[params.resume]]
-    code  = "DE"
-    lang  = "de"
-    label = "Deutsch"
-    file  = "/files/resume-de.pdf"
 
   # Contact block on /about/. An empty value renders a visible row rather than
   # vanishing: `<key>Pending = true` marks a deliberate gap, anything else empty

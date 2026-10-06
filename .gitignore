@@ -8,12 +8,12 @@
 # Real contact details, injected at build time. See README §14.
 .env
 
-# The resumes. A CV is the single highest-PII artifact here — phone number,
-# address, date of birth. It is served by the live site but it is never
-# committed, so a fork or an archive of this repository cannot carry it.
-# The resume shortcode degrades gracefully when the files are absent: the
-# panel prints the path it is waiting for.
-static/files/*.pdf
+# A guard, not a workflow. The site no longer publishes a CV as a PDF — the
+# resume is markdown on /about/ (README §4) — but a CV is the highest-PII
+# artifact in this project, and a PDF dropped into static/ to "just check
+# something" would be served publicly and committed. Neither should be possible
+# by accident.
+static/**/*.pdf
 
 # 68 MB of Apollo air-to-ground audio. Too large to belong in git history —
 # every clone would pay for it forever, and it cannot be removed later without

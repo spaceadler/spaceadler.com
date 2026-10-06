@@ -8,6 +8,30 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
 
+    {{/* Tab icon. The same patch as the masthead portrait, resized at build
+         time from the one source in assets/img/ rather than kept as a second
+         file: an icon that is a copy cannot drift from the portrait, and it
+         cannot be forgotten when the portrait is swapped. Hugo puts a content
+         hash in each derivative's filename, so all three cache permanently and
+         a new picture is a new URL — the same reasoning as the stylesheet
+         above, and the reason this is not a hand-made /favicon.ico, which
+         would have to live at a fixed name with no hash and is exactly the
+         file a browser would then serve stale forever.
+
+         PNG, not ICO: rel="icon" with a PNG has worked in every browser since
+         IE11, and the patch has a transparent surround, which is the point —
+         it reads as a round badge on a light tab strip and on a dark one, where
+         a square would show its corners. 32px is the tab and the bookmark bar,
+         192px is what Android takes for a home-screen shortcut, and
+         apple-touch-icon is the iOS equivalent at its expected 180px. iOS
+         composites that one onto black, which needs no correction here: the
+         inside of the patch is already near-black and the gold ring draws its
+         own edge. */}}
+    {{- $icon := resources.Get "img/pfp.png" }}
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ ($icon.Resize "32x32 png").RelPermalink }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ ($icon.Resize "192x192 png").RelPermalink }}">
+    <link rel="apple-touch-icon" href="{{ ($icon.Resize "180x180 png").RelPermalink }}">
+
     {{/* Social preview. Without these a link posted to LinkedIn or a chat client
          renders as a bare URL: no title, no description, no image. og:image wants
          an absolute URL, so this is one of the few places baseURL is correct to
@@ -599,39 +623,6 @@
                 paintTheme();
                 themeBtn.hidden = false;
             }
-
-            /* ---------------- Resume language tabs ---------------- */
-
-            Array.prototype.forEach.call(
-                document.querySelectorAll("[data-resume]"),
-                function (root) {
-                    var tabs = root.querySelectorAll("[data-resume-tab]");
-
-                    Array.prototype.forEach.call(tabs, function (tab) {
-                        tab.addEventListener("click", function () {
-                            var code = tab.getAttribute("data-resume-tab");
-
-                            Array.prototype.forEach.call(tabs, function (t) {
-                                t.setAttribute("aria-selected",
-                                    t === tab ? "true" : "false");
-                            });
-
-                            Array.prototype.forEach.call(
-                                root.querySelectorAll("[data-resume-panel]"),
-                                function (panel) {
-                                    panel.hidden =
-                                        panel.getAttribute("data-resume-panel") !== code;
-                                });
-
-                            Array.prototype.forEach.call(
-                                root.querySelectorAll("[data-resume-dl]"),
-                                function (dl) {
-                                    dl.hidden =
-                                        dl.getAttribute("data-resume-dl") !== code;
-                                });
-                        });
-                    });
-                });
 
             /* ---------------- Intro sequence ---------------- */
 

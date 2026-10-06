@@ -1151,18 +1151,21 @@ tbody td:not(:first-child) {
     min-width: 0;
 }
 
-.tabular-content h3 {
+.tabular-content h3,
+.tabular-content h4 {
     margin: 0 0 0.4rem;
     font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
     letter-spacing: 0.02em;
 }
 
-.tabular-content h3 a {
+.tabular-content h3 a,
+.tabular-content h4 a {
     color: var(--ink);
     border-bottom: 0;
 }
 
-.tabular-content h3 a:hover {
+.tabular-content h3 a:hover,
+.tabular-content h4 a:hover {
     color: var(--accent);
 }
 
@@ -1320,131 +1323,7 @@ figure.spec-figure figcaption .figure-number {
 }
 
 /* --------------------------------------------------------------------------
-   10. Resume viewer
-   -------------------------------------------------------------------------- */
-
-.resume {
-    border: 1px solid var(--rule);
-    margin: 2rem 0;
-}
-
-.resume-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper-tint);
-}
-
-.resume-label {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--paper);
-    /* Ink, not accent. The selected language tab below is accent-filled, and an
-       accent label beside it merged the two into one block so the selection
-       stopped reading as a selection. Orange stays the selection signal here;
-       the contact and specification panels use it as a frame instead. */
-    background: var(--ink);
-    padding: 0.55rem 0.7rem;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-}
-
-.resume-tabs {
-    display: flex;
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.resume-tab {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: none;
-    border: 0;
-    border-right: 1px solid var(--rule-hair);
-    padding: 0.55rem 0.9rem;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.resume-tab:hover {
-    color: var(--accent);
-}
-
-.resume-tab[aria-selected="true"] {
-    background: var(--accent);
-    color: var(--accent-ink);
-}
-
-.resume-download {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.11em;
-    text-transform: uppercase;
-    padding: 0.55rem 0.8rem;
-    display: flex;
-    align-items: center;
-    color: var(--ink);
-    border: 0;
-    border-left: 1px solid var(--rule-hair);
-    white-space: nowrap;
-}
-
-.resume-download:hover {
-    color: var(--accent);
-}
-
-.resume-frame {
-    /* A4 portrait, capped so a tall viewport does not get a monster embed. */
-    aspect-ratio: 1 / 1.294;
-    max-height: 80vh;
-    width: 100%;
-    background: var(--paper-tint);
-}
-
-.resume-frame object,
-.resume-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
-
-/* Shown when the browser refuses to render a PDF inline — which is most
-   mobile browsers. Without this the panel is just a blank rectangle. */
-.resume-fallback {
-    padding: 1.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    line-height: 1.6;
-    color: var(--ink-muted);
-}
-
-.resume-missing {
-    padding: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    line-height: 1.6;
-    color: var(--ink-muted);
-    border-left: var(--rule-mid) solid var(--accent);
-    background: var(--paper-tint);
-}
-
-.resume-missing code {
-    background: var(--paper);
-}
-
-/* --------------------------------------------------------------------------
-   11. Footer — document control block
+   10. Footer — document control block
    -------------------------------------------------------------------------- */
 
 footer.doc-control {
@@ -1493,7 +1372,7 @@ footer.doc-control {
 }
 
 /* --------------------------------------------------------------------------
-   12. Responsive — the caution against making a website into a PDF
+   11. Responsive — the caution against making a website into a PDF
    -------------------------------------------------------------------------- */
 
 @media (max-width: 860px) {
@@ -1621,16 +1500,6 @@ footer.doc-control {
         margin-top: 2.25rem;
     }
 
-    .resume-frame {
-        aspect-ratio: auto;
-        height: 65vh;
-        height: 65dvh;   /* dvh excludes the retracting address bar */
-    }
-
-    .resume-label {
-        width: 100%;
-    }
-
     footer.doc-control {
         margin-top: 3rem;
     }
@@ -1638,7 +1507,7 @@ footer.doc-control {
 }
 
 /* --------------------------------------------------------------------------
-   13. Print — it should look like the document it is imitating
+   12. Print — it should look like the document it is imitating
    -------------------------------------------------------------------------- */
 
 @media print {
@@ -1653,8 +1522,7 @@ footer.doc-control {
 
     #intro-overlay,
     .substrip-controls,
-    nav.primary,
-    .resume {
+    nav.primary {
         display: none !important;
     }
 

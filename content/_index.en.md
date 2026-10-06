@@ -6,14 +6,14 @@ specTitle = "Operating Envelope"
 hideDocRows = true
 spec = [
   ["Discipline",  "Computer Engineering"],
-  ["Focus",       "SoC · real-time embedded"],
+  ["Focus",       "FSW · FPGA"],
   ["Languages",   "C · C++ · VHDL · RISC-V and x86 Asm · Python"],
   ["Toolchain",   "Quartus · ModelSim · EDA Playground · LLVM · Clang"],
   ["Languages, spoken", "Arabic (C2) · English (C2) · German (C1)"],
 ]
 +++
 
-This site covers projects and ideas revolving around real-time embedded architectures and FPGAs.
+This site covers projects and ideas revolving around real-time embedded architectures, flight software, and FPGAs.
 
 Little tour for you to know how to find your way around:
 

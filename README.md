@@ -1,54 +1,14 @@
 # spaceadler.com — Maintenance Guide
 
-> ## ⚠ READ BEFORE YOU PUBLISH ANYTHING
+> ## ⚠ BEFORE YOU PUBLISH
 >
-> **`static/files/resume-de.pdf` still leaks your real name, and you cannot see
-> it by opening the file.** The visible page is clean — it says `spaceadler`,
-> the email is `contact@spaceadler.com`, there is no phone or address, and the
-> university is redacted. The leak is in the PDF's *properties block*:
+> ### Still open, in order
 >
-> ```
-> resume-de.pdf   Author: <full name> | Student     <- your full name
-> resume-en.pdf   Author: Colin McIntosh                 <- the template's author
-> ```
->
-> It is one right-click away in any reader (Document Properties), and it is in
-> the raw bytes: `strings resume-de.pdf | grep -i <surname>` finds it. Both PDFs
-> are gitignored, so this never reaches the repository — but **the live site
-> serves them**, and a public site is crawled and archived. That single field
-> undoes the LinkedIn removal, the blanked config and the university edit all at
-> once, because it re-links `spaceadler` to a name.
->
-> ### Fix it in Word. Do not use a PDF tool.
->
-> **Word → File → Info → Check for Issues → Inspect Document**, remove
-> *Document Properties and Personal Information*, then export again.
->
-> That fixes it at the source. The name lives in the `.docx`, so stripping it
-> from the PDF only works until the next export puts it back.
->
-> **Ghostscript was tried and rejected.** It removes the name cleanly, but it
-> corrupts the text layer while re-encoding: `Anschrift` became `Anschri昀琀`
-> and `Informatik` became `Informa琀椀k`, because the ligatures lose their
-> Unicode mapping. It still *looks* right on screen, so the damage is invisible
-> until an applicant tracking system parses your CV into gibberish. That is
-> worse than the leak. The files in this repo are untouched.
->
-> ### Everything still open, in order
->
-> 1. **Clean the two CVs.** The metadata above, and the German level: the site and
->    `/resume/` say `C1`, both PDFs say `B2`. The German PDF also leaves
->    `Anschrift:`, `Mobil:`, `LinkedIn:`, `Geburtsdatum/-ort:` and
->    `Staatsangehörigkeit:` as empty labels — not a leak, but blank fields on a
->    *Lebenslauf* read as an unfinished form rather than deliberate redaction.
->    Delete the rows.
-> 2. **`git init`.** See INSTRUCTIONS.md. `user.email` and `user.name` are already
->    set to an alias and the handle, so nothing personal enters the history.
-> 3. **Then set `enableGitInfo = true`** in `hugo.toml`. It is `false` today
+> 1. **Set `enableGitInfo = true`** in `hugo.toml`. It is `false` today
 >    because Hugo fails the build outright when it cannot read git data. Flipping
 >    it turns the ISSUE DATE row into each file's last commit date, so a sheet
 >    dates itself.
-> 4. **Confirm `contact@spaceadler.com` exists.** It is live in the contact block.
+> 2. **Confirm `contact@spaceadler.com` exists.** It is live in the contact block.
 >    iCloud allows three aliases (Settings → your name → iCloud → iCloud Mail). If
 >    it was never created that `mailto:` bounces silently and you never find out.
 >    Send one test from an outside account.
@@ -57,8 +17,13 @@
 >
 > ### Already done, do not redo
 >
-> - `git config user.email` is `git@spaceadler.com` and `user.name` is
->   `spaceadler`. Aliased address, no real name. Nothing to change.
+> - **The resume PDFs are gone** (2026-09-08), and with them the metadata leak
+>   that used to head this file: a PDF properties block carried a real name into
+>   a file the live site served. There is no PDF left to carry one. The CV is
+>   markdown on `/about/` — see §4.
+> - `git init` is done, and `git config user.email` is
+>   `git@spaceadler.com` with `user.name` `spaceadler`. Aliased address,
+>   no real name. Nothing to change.
 > - The university name is off the GitHub bio, and no university reference survives
 >   anywhere in the built site.
 
@@ -175,7 +140,7 @@ specTitle = "Operating Envelope"
 spec = [
   ["Discipline", "Computer Engineering"],
   ["Languages",  "C · C++ · VHDL · RISC-V and x86 Asm · Python"],
-  ["Standards",  "MISRA C:2012 · BSSC(2000)1"],
+  ["Standards",  "MISRA C:2012 · JPL Power of 10"],
 ]
 +++
 ```
@@ -246,70 +211,36 @@ it is more on-brand here, not a compromise.
 {{< contact >}}
 ```
 
-**Resumes.** Reads `[[params.resume]]`; the tab matching the page language opens
-first, and `lang=` overrides that:
-
-```
-{{< resume >}}
-{{< resume lang="en" >}}
-```
-
 Markdown tables need no shortcode — they are already styled as electrical
 characteristics tables, and scroll horizontally rather than breaking the grid.
 
-## 4. Resumes
+## 4. The resume
 
-Drop the PDFs in `static/files/`:
+The CV is **part of `/about/`**, written in markdown like every other page:
+a `## Resume` / `## Lebenslauf` heading, then `{{< cv-entry >}}` rows inside a
+`<div class="tabular-list">`. Each language edition carries its own in its own
+content file, `about.en.md` and `about.de.md`.
 
-```
-static/files/resume-en.pdf      English
-static/files/resume-de.pdf      Deutsch
-```
+There is no PDF, no embedded viewer and no separate `/resume/` page. All three
+existed until 2026-09-08 and were removed together, for three reasons:
 
-The filenames come from `[[params.resume]]` in `hugo.toml` — an **array of
-tables, in tab order**. Adding a third (a Swiss CV, say) is four lines there and
-no template change:
+- **A PDF on a public site is crawled, cached and archived.** Anything that
+  leaks into one leaks permanently, and a CV is the highest-PII artifact in the
+  project — phone number, postal address, often a date of birth, and on a German
+  *Lebenslauf* traditionally a photograph. Repository privacy has no bearing on
+  this whatsoever: the file was served, not committed.
+- **An embedded PDF reads badly.** Most mobile browsers refuse to render one
+  inline, which is why the old viewer needed a language switch, a fallback panel
+  and a download link before it worked at all.
+- **One document beats three.** The PDF, the HTML page mirroring it and the
+  About page said overlapping things and drifted apart. Now editing the markdown
+  edits the only copy.
 
-```toml
-[[params.resume]]
-  code  = "DE-CH"
-  lang  = "de"
-  label = "Deutsch (CH)"
-  file  = "/files/resume-de-ch.pdf"
-```
-
-Three behaviours worth knowing, all deliberate:
-
-- **Both languages are offered on both language editions of the page.** A
-  German-speaking recruiter may specifically want the English CV. The page
-  language only decides which tab opens first, and that is resolved at build
-  time, so there is no flash of the wrong panel.
-- **A missing file is not a build error.** The panel prints the path it is
-  waiting for, so a half-finished page tells you what it wants.
-- **Every panel carries a download link.** Most mobile browsers refuse to
-  render PDFs inline; without the link they would show an empty rectangle.
-
-### Check the metadata every time you export
-
-The visible page is not the whole file. A PDF carries a properties block, and
-Word writes your account name into it:
-
-```bash
-pdfinfo static/files/resume-de.pdf | grep -i author
-strings static/files/resume-de.pdf | grep -ic <surname>
-```
-
-Both must come back empty. **Run this after every export**, because the name
-lives in the `.docx` and each export writes it again. The fix is Word's Document
-Inspector, not a PDF tool — see the warning at the top of this file for why
-Ghostscript is the wrong answer.
-
-The PDFs are gitignored, so this never reaches the repository. It reaches
-visitors, which is worse: a public site is crawled and archived.
-
-Keep the web copies truncated. Name, email, education, skills, projects. No
-phone, no postal address, no date of birth, no photograph, and no link to a
-profile under a real name.
+**Keep it truncated, deliberately.** Education, skills, projects, languages, and
+the spaceadler address as the only contact. No phone, no postal address, no date
+of birth, no photograph, and no link to a profile under a real name — that last
+one would undo §14 in a single line. Send the full version directly to whoever
+asks for it.
 
 ## 5. Contact details
 
@@ -380,8 +311,9 @@ the delta from de-DE is close to zero: no ß, a little vocabulary. You would be
 maintaining a third copy of every post forever for a ~3% difference.
 
 Where Swiss convention genuinely differs is **the CV itself** — structure,
-photo, references. That is a PDF, so add a third resume tab (§4), not a third
-site. Revisit the locale only if real Swiss traffic shows up.
+photo, references. That is a document you send to an employer, not a page you
+publish (§4), so it is no reason to add a locale. Revisit this only if real
+Swiss traffic shows up.
 
 ## 7. The intro sequence
 
@@ -549,8 +481,25 @@ grep -o 'http-equiv=refresh content="[^"]*"' public/index.html
 
 ## 11. Adding a profile picture
 
-Images live in `static/img/`. `pfp.png` is the one in the masthead; swap the
-file or change the path in `layouts/_default/baseof.html`.
+`pfp.png` lives in **`assets/img/`**, not `static/`. That is deliberate:
+`static/` is copied verbatim and cannot be processed, and this file has to be
+resized at build time. Swap the file, or change the path in
+`layouts/_default/baseof.html`.
+
+**One source feeds two things.** The masthead paints it at 44px from a 132px
+WebP, and the `<head>` derives the tab icon from the same file — 32px and 192px
+PNGs, plus a 180px `apple-touch-icon` for iOS home screens. There is no separate
+favicon to keep in step: replace `pfp.png`, rebuild, and the tab icon follows.
+
+Use a square source of 400px or more. Nothing crops or pads it, so a
+transparent surround is what makes a round subject read as a badge rather than
+as a square with corners — which is how it has to look on a light tab strip and
+a dark one both.
+
+There is no `/favicon.ico`, and a request for one 404s. That is intended. An
+`.ico` would have to sit at a fixed name with no content hash in it, which makes
+it the one file a browser could cache stale forever; `rel="icon"` with a PNG has
+worked since IE11 and its filename changes whenever the picture does.
 
 ## 12. House style — ASD-STE100
 
@@ -688,13 +637,12 @@ even after a later commit deletes it, and even in forks and archives made in
 between. Everything below is therefore kept out from the first commit rather
 than cleaned up afterwards.
 
-Four things are missing from a clone, and the site builds and serves correctly
-without all four:
+Three things are missing from a clone, and the site builds and serves correctly
+without all three:
 
 | Missing | Effect | Restore with |
 |---|---|---|
 | `.env` | contact rows print "not set" | `cp .env.example .env` and fill in |
-| `static/files/*.pdf` | resume panels print the path they want | put the PDFs there |
 | `static/media/apollo-comms.mp3` | COMM arms, then plays silence | `./scripts/fetch-media.sh` |
 | `public/` | nothing; it is build output | any build |
 
@@ -725,18 +673,21 @@ metadata, so `docker history` on the built image shows them. That is fine while
 the image is built and kept on one machine. **Push that image to a public
 registry and this is the wrong mechanism** — use BuildKit secrets instead.
 
-### Resumes are never committed
+### The CV is truncated on purpose
 
 A CV is the highest-PII artifact in the project: phone number, postal address,
 often a date of birth, and on a German *Lebenslauf* traditionally a photograph.
-The live site serves them; git never sees them.
+None of that is on this site, and none of it is in this repository.
 
-Keep the web copy truncated on purpose: education, skills, projects, languages
-— and the spaceadler address as the only contact. No phone, no postal address,
-no date of birth, no photograph, and no link to a profile under a real name,
-which would undo everything above in one line. Send the full version directly
-to anyone who asks. A PDF on a public site gets crawled, cached and archived,
-and repository privacy has no bearing on that whatsoever.
+What the published version carries is education, skills, projects, languages —
+and the spaceadler address as the only contact. No phone, no postal address, no
+date of birth, no photograph, and no link to a profile under a real name, which
+would undo everything above in one line. Send the full version directly to
+anyone who asks.
+
+This used to be enforced by gitignoring two PDFs. It is now structural: there is
+no PDF to leak, because the CV is markdown in `about.*.md` and nothing else
+exists. See §4.
 
 ### Before the first commit
 

@@ -65,3 +65,4 @@ services:
       # looks at profiles, so a required-variable marker here fails `up -d` for
       # the site as well, not just for this service.
       TUNNEL_TOKEN: "${CLOUDFLARE_TUNNEL_TOKEN:-}"
+      TUNNEL_TRANSPORT_PROTOCOL: "http2"

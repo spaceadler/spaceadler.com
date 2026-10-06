@@ -13,9 +13,10 @@
 <article class="doc">
     <header class="doc-head">
         {{/* A page may point its eyebrow somewhere with `eyebrowLink`, the way
-             a term page points back at the tag index. /resume/ uses it to lead
-             back to /about/, which is more use to a reader than the word
-             DOCUMENT. */}}
+             a term page points back at the tag index: a sheet that expands
+             another one leads back to it, which is more use to a reader than
+             the word DOCUMENT. Nothing sets it today — /resume/ did, before the
+             CV moved onto /about/ — and the fallback is the plain eyebrow. */}}
         <p class="eyebrow">{{ with .Params.eyebrowLink }}<a href="{{ . | relLangURL }}">{{ $eyebrow }}</a>{{ else }}{{ $eyebrow }}{{ end }}</p>
         <h1>{{ .Title }}</h1>
         {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}

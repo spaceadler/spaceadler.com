@@ -6,14 +6,14 @@ specTitle = "Betriebsbereich"
 hideDocRows = true
 spec = [
   ["Fachgebiet",  "Technische Informatik"],
-  ["Schwerpunkt", "SoC · echtzeitfähige Embedded-Systeme"],
+  ["Schwerpunkt", "FSW · FPGA"],
   ["Sprachen",    "C · C++ · VHDL · RISC-V- und x86-Assembler · Python"],
   ["Werkzeugkette", "Quartus · ModelSim · EDA Playground · LLVM · Clang"],
   ["Sprachen, gesprochen", "Arabisch (C2) · Englisch (C2) · Deutsch (C1)"],
 ]
 +++
 
-Diese Seite behandelt Projekte und Ideen rund um echtzeitfähige Embedded-Architekturen und FPGAs.
+Diese Seite behandelt Projekte und Ideen rund um echtzeitfähige Embedded-Architekturen, Flugsoftware und FPGAs.
 
 Eine kleine Führung, damit du dich hier zurechtfindest:
 

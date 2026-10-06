@@ -14,7 +14,12 @@
         <span class="tabular-index">{{ .Get "date" }}</span>
     </div>
     <div class="tabular-content">
-        <h3>{{ .Get "title" }}{{ with .Get "note" }} <span class="cv-note">({{ . }})</span>{{ end }}</h3>
+        {{/* h4, not h3. The CV moved onto /about/ and lives under a "## Resume"
+             heading, so its own sections (Education, Projects, Skills, Work)
+             are h3 and an entry inside one has to be h4. The index rows in
+             partials/tabular-list.html are still h3 — those sit directly under
+             an h2 on their own page. Both are styled together in style.css. */}}
+        <h4>{{ .Get "title" }}{{ with .Get "note" }} <span class="cv-note">{{ . }}</span>{{ end }}</h4>
         {{ .Inner | markdownify }}
     </div>
 </div>

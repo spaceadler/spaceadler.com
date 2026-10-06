@@ -58,15 +58,6 @@ emptyTelemetry = "Dieser Abschnitt hat keine Einträge."
 translationOnly      = "nur {{ . }}"
 translationOnlyTitle = "Dieses Dokument ist nicht übersetzt. Der Link öffnet die Fassung auf {{ . }}."
 
-# Lebenslauf
-resumeLabel        = "Lebenslauf"
-resumeTablistLabel = "Sprache des Lebenslaufs"
-resumeDownload     = "PDF herunterladen ↓"
-resumeNoInline     = "Dieser Browser stellt PDFs nicht eingebettet dar."
-resumeOpen         = "Lebenslauf ({{ . }}) öffnen →"
-resumeMissing      = "Lebenslauf ({{ . }}) noch nicht veröffentlicht."
-resumeMissingHint  = "Die Datei unter {{ . }} ablegen. Dann die Seite neu bauen."
-
 # Kontakt
 contactTitle   = "Kontakt"
 contactPending = "Die Adresse ist jetzt nicht verfügbar."

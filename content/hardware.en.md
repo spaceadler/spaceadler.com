@@ -19,6 +19,6 @@ summary = "The hardware, the software, and the tools that I use each day."
 *   Shell: Fish / PowerShell.
 
 ### Software Stack and Tools
-*   Languages: C and C++ (MISRA C:2012, ESA BSSC(2000)1), VHDL, RISC-V and x86 Asm, Python.
+*   Languages: C and C++ (MISRA C:2012, JPL Power of 10), VHDL, RISC-V and x86 Asm, Python.
 *   Toolchains: Quartus, ModelSim, EDA Playground, LLVM, Clang.
 *   Infrastructure: Debian, Docker Compose, Tailscale, Nginx Proxy Manager, UFW.

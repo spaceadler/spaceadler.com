@@ -19,6 +19,6 @@ summary = "Die Hardware, die Software und die Werkzeuge, die ich jeden Tag verwe
 *   Shell: Fish / PowerShell.
 
 ### Software und Werkzeuge
-*   Sprachen: C und C++ (MISRA C:2012, ESA BSSC(2000)1), VHDL, RISC-V- und x86-Assembler, Python.
+*   Sprachen: C und C++ (MISRA C:2012, JPL Power of 10), VHDL, RISC-V- und x86-Assembler, Python.
 *   Werkzeugketten: Quartus, ModelSim, EDA Playground, LLVM, Clang.
 *   Infrastruktur: Debian, Docker Compose, Tailscale, Nginx Proxy Manager, UFW.

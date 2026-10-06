@@ -59,15 +59,6 @@ emptyTelemetry = "This section has no entries."
 translationOnly      = "{{ . }} only"
 translationOnlyTitle = "This document is not translated. The link opens the {{ . }} version."
 
-# Resume
-resumeLabel        = "Resume"
-resumeTablistLabel = "Resume language"
-resumeDownload     = "Download PDF ↓"
-resumeNoInline     = "This browser will not display PDFs inline."
-resumeOpen         = "Open the {{ . }} resume →"
-resumeMissing      = "{{ . }} resume not published."
-resumeMissingHint  = "Put the file at {{ . }}. Then build the site again."
-
 # Contact
 contactTitle   = "Contact"
 contactPending = "The address is not available now."
