@@ -18,6 +18,15 @@ services:
     # Source in, public/ out. Nothing is copied into the image.
     volumes:
       - .:/site
+      # Hugo only reads git history. Read-only so a bad build can't plant hooks
+      # that run on the host at the next commit.
+      - ./.git:/site/.git:ro
+      # Shadow .env: it holds the tunnel token and the build has no use for it.
+      - /dev/null:/site/.env:ro
+    # The site uses no remote resources or modules, so the build needs no network.
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
     # Hugo runs as root by default and would leave root-owned files in ./public.
     # 1000:1000 is the usual first user on the host; change it to yours.
     user: "1000:1000"
@@ -25,11 +34,25 @@ services:
       HUGO_PARAMS_SOCIAL_EMAIL: "${SPACEADLER_EMAIL:-}"
 
   web:
-    image: nginx:alpine
+    # Same nginx, built to run as uid 101 instead of root, so an exploit lands
+    # as an unprivileged user with no capabilities on a read-only filesystem:
+    # the least possible kernel surface for a container escape.
+    image: nginxinc/nginx-unprivileged:alpine
     container_name: spaceadler-web
     restart: unless-stopped
-    ports:
-      - "1234:80"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    # Lets uid 101 bind port 80, which the tunnel ingress (web:80) expects,
+    # without granting NET_BIND_SERVICE. Scoped to this container's netns.
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
+    # No published port and only the internal `site` network: nginx can be
+    # reached by cloudflared and nothing else, and it can reach nothing at all,
+    # not the host, not the LAN, not the other containers, not the internet.
+    networks:
+      - site
     volumes:
       # Read-only: the web server has no business writing into build output.
       - ./public:/usr/share/nginx/html:ro
@@ -59,10 +82,38 @@ services:
     container_name: spaceadler-tunnel
     profiles: ["publish"]
     restart: unless-stopped
-    command: tunnel --no-autoupdate run
+    # Metrics on loopback: the default [::]:20241 serves metrics and debug
+    # endpoints to anything on the site network, i.e. to nginx.
+    command: tunnel --no-autoupdate --metrics 127.0.0.1:20241 run
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    # `site` to reach web:80, `egress` to dial out to Cloudflare.
+    networks:
+      - site
+      - egress
+    # Public resolvers: the host's (Tailscale 100.100.100.100) sits in a range
+    # the firewall denies to br-sa-egress.
+    dns: [1.1.1.1, 1.0.0.1]
     environment:
       # Plain default, not `:?`. Compose interpolates the whole file before it
       # looks at profiles, so a required-variable marker here fails `up -d` for
       # the site as well, not just for this service.
       TUNNEL_TOKEN: "${CLOUDFLARE_TUNNEL_TOKEN:-}"
       TUNNEL_TRANSPORT_PROTOCOL: "http2"
+
+networks:
+  # internal: no gateway, so no route off this network. inhibit_ipv4: the host
+  # takes no address on the bridge either, so the container cannot reach the
+  # host's own published ports through it (an ordinary internal network still
+  # leaves the bridge IP, and every 0.0.0.0 port behind it, one hop away).
+  site:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.inhibit_ipv4: "true"
+  # Internet only. Named so /etc/ufw/after.rules can drop everything from it
+  # to the host, the LAN, Tailscale and the other containers — cloudflared
+  # parses internet traffic too, and a bug in it must not reach the homelab.
+  egress:
+    driver_opts:
+      com.docker.network.bridge.name: br-sa-egress
