@@ -8,7 +8,7 @@ statusLabel = "currentFocus"
 
 - [ ] Integrate our lab's drones (ROS 1 only) over TCP with the ground robots in ROS 2 for autonomous operation.
 - [ ] Work through ETH Zurich's Digital Design and Computer Architecture (DDCA) course.
-- [x] 2026-11-23: Merge the Missions and Telemetry sections of this site into one Log. Publish the spacetetris mission report.
+- [x] 2026-11-23: Merge the Missions and Telemetry sections of this site into one Log. Publish the mission reports for spacetetris, the homelab and NLZ3000.
 - [x] 2026-11-22: Write the first architecture decision records for EAGLE, a design study for a fault-tolerant flight computer on a FlatSat.
 - [x] 2026-11-20: Release adlerOS v1.0, a home screen and app store for Docker hosts.
 - [x] 2026-11-18: Benchmark a C leading-zero loop against hardware CLZ/LZCNT with a partner (NLZ3000, a course project). Read the assembly gcc generated to trace the 48x vs 20x gap.

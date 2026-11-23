@@ -8,7 +8,7 @@ statusLabel = "currentFocus"
 
 - [ ] Integriere die Drohnen unseres Labors (sie unterstützen nur ROS 1) über TCP mit den Bodenrobotern in ROS 2 für den autonomen Betrieb.
 - [ ] Arbeite den ETH-Zürich-Kurs Digital Design and Computer Architecture (DDCA) durch.
-- [x] 2026-11-23: Führe die Abschnitte Missionen und Telemetrie dieser Seite zu einem Logbuch zusammen. Veröffentliche den Missionsbericht zu spacetetris.
+- [x] 2026-11-23: Führe die Abschnitte Missionen und Telemetrie dieser Seite zu einem Logbuch zusammen. Veröffentliche die Missionsberichte zu spacetetris, zum Homelab und zu NLZ3000.
 - [x] 2026-11-22: Schreibe die ersten Architekturentscheidungen (ADRs) für EAGLE, eine Entwurfsstudie für einen fehlertoleranten Flugrechner auf einem FlatSat.
 - [x] 2026-11-20: Veröffentliche adlerOS v1.0, einen Startbildschirm und App Store für Docker-Hosts.
 - [x] 2026-11-18: Miss mit einem Partner eine C-Schleife, die führende Nullen zählt, gegen die Hardware-Befehle CLZ/LZCNT (NLZ3000, ein Kursprojekt). Lies den von gcc erzeugten Assembler-Code, um den Unterschied von 48x zu 20x zu erklären.

@@ -525,8 +525,8 @@ covers page bodies, the front-matter `title` / `summary` / `lede`, and the
 full-sentence strings in `i18n/*.toml`. A new log entry written in ordinary prose
 will read as a different site, so write it in STE from the start.
 
-There are two exceptions, both at the end of this section. They are the only two.
-A third one needs the same kind of argument, made in writing, before it ships.
+There are three exceptions, all at the end of this section. They are the only three.
+A fourth one needs the same kind of argument, made in writing, before it ships.
 
 The rules that do the most work:
 
@@ -564,7 +564,7 @@ Two further rules, both absolute:
   a comma or a colon and call it done. Code comments in `layouts/` and
   `hugo.toml` are not published and are exempt.
 
-**Two exceptions, on purpose.**
+**Three exceptions, on purpose.**
 
 **1. `introQuote` in `i18n/*.toml`** is Neil Armstrong's Apollo 11 line. It is a
 quotation, and quotations are never rewritten. It does carry one editorial mark:
@@ -593,6 +593,16 @@ Three limits keep that exception contained:
 `hello-world.de.md` follows the same register, for the reason in §6: the two
 languages stay parallel or neither one is trustworthy.
 
+**3. Every other log entry (`content/log/*`)** is written in the same voice as
+`hello-world`. The owner decided this on 2026-11-23, after the spacetetris
+write-up first went out in STE and read like a datasheet: a log entry is one
+person's account of one piece of work, and the first-person register is what
+makes the log read as a notebook. The limits of exception 2 apply unchanged:
+`title`, `summary` and `tags` stay in STE, the two absolute rules hold, and
+every entry carries a date. What does *not* relax is §0 of the workspace's
+README rules: every claim in an entry still matches the code or the repo it
+describes, and numbers are measured or absent. The standing pages keep STE.
+
 A rough check that catches most violations before a commit:
 
 ```bash
@@ -601,9 +611,9 @@ grep -nE '\b(is|are|was|were) [a-z]+ed\b' content/**/*.en.md     # passive
 ```
 
 Both over-report — "engineering" is a technical name, "is not complete" is not
-passive — so read the hits, do not trust the count. `log/hello-world.en.md`
-will light up on every line and is meant to; exclude it, or you will train
-yourself to ignore the output.
+passive — so read the hits, do not trust the count. Run it on the standing
+pages only: every file in `content/log/` will light up on every line and is
+meant to, so leave them out, or you will train yourself to ignore the output.
 
 ## 13. The document-control footer
 
