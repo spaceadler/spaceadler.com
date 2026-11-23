@@ -7,7 +7,7 @@ aliases = ["/missions/spacetetris/"]
 tags = ["Mission", "C", "MISRA"]
 +++
 
-Die erste Version von spacetetris habe ich im August geschrieben: eine Tetris-Zustandsmaschine in C, die nicht von der Hardware abhängt, auf der sie läuft. Im November habe ich sie neu geschrieben, damit sie MISRA C:2012 und den Power-of-10-Regeln von NASA JPL folgt, und um diese Überarbeitung (v2, fertig am 2026-11-15) geht es in diesem Eintrag. Er behandelt die Zustandsmaschine, wie die I/O ohne ein einziges `malloc` aus der Engine herausbleibt, und die eine Regel, die die Form des Programms am stärksten verändert hat. Die Nachweise Regel für Regel, einschließlich der vier Stellen, an denen ich bewusst von einer Regel abweiche, stehen in [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md).
+Die erste Version von spacetetris habe ich im August geschrieben: eine Tetris-Zustandsmaschine in C, die nicht von der Hardware abhängt, auf der sie läuft. Im November habe ich v1 Regel für Regel gegen MISRA C:2012 und die Power-of-10-Regeln von NASA JPL geprüft ([REFACTOR-GOALS.md](https://github.com/spaceadler/spacetetris/blob/main/REFACTOR-GOALS.md)), und v2 wurde auf Grundlage dieser Prüfung neu gebaut. Um v2, fertig am 2026-11-15, geht es in diesem Eintrag. Er behandelt die Zustandsmaschine, wie die I/O ohne ein einziges `malloc` aus der Engine herausbleibt, und die eine Regel, die die Form des Programms am stärksten verändert hat. Die Nachweise Regel für Regel, einschließlich der vier Stellen, an denen ich bewusst von einer Regel abweiche, stehen in [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md).
 
 ## Die Zustandsmaschine
 

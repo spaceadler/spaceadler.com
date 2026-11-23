@@ -7,7 +7,7 @@ aliases = ["/missions/spacetetris/"]
 tags = ["Mission", "C", "MISRA"]
 +++
 
-I wrote the first version of spacetetris in August: a Tetris state machine in C that didn't depend on the hardware it ran on. In November I went back and rewrote it to follow MISRA C:2012 and NASA JPL's Power of 10 rules, and that rewrite (v2, finished on 2026-11-15) is what this entry is about. It covers the state machine, how the I/O stays out of the engine without a single `malloc`, and the one rule that changed the shape of the program the most. The rule-by-rule evidence, including the four places where I deliberately don't follow a rule, is in [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md).
+I wrote the first version of spacetetris in August: a Tetris state machine in C that didn't depend on the hardware it ran on. In November I audited v1 rule by rule against MISRA C:2012 and NASA JPL's Power of 10 ([REFACTOR-GOALS.md](https://github.com/spaceadler/spacetetris/blob/main/REFACTOR-GOALS.md)), and v2 was rebuilt against that audit. v2, finished on 2026-11-15, is what this entry is about. It covers the state machine, how the I/O stays out of the engine without a single `malloc`, and the one rule that changed the shape of the program the most. The rule-by-rule evidence, including the four places where I deliberately don't follow a rule, is in [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md).
 
 ## The state machine
 
