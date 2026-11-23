@@ -15,7 +15,7 @@ spec = [
   ["Schwerpunkt", "FSW · FPGA"],
   ["Sprachen",    "C · VHDL · Python · Bash · RISC-V-Assembler (RV32I) · C++ (Grundlagen)"],
   ["Werkzeugkette", "Quartus · GHDL · gcc/clang · Cppcheck · ROS 2"],
-  ["Sprachen, gesprochen", "Arabisch (C2) · Englisch (C2) · Deutsch (C1 Hören und Sprechen, B2 Lesen und Schreiben)"],
+  ["Sprachen, gesprochen", "Arabisch (C2) · Englisch (C2) · Deutsch (C1)"],
 ]
 
 [[specExtra]]
@@ -98,7 +98,7 @@ rows = [
 | Sprachen | C, VHDL, Python, Bash, RISC-V-Assembler (RV32I), C++ (Grundlagen) |
 | Standards | MISRA C:2012, NASA JPL Power of 10 |
 | Tools & Frameworks | Quartus, GHDL, gcc/clang, Cppcheck, Git, Linux, ROS 2 |
-| Sprachkenntnisse | Arabisch (C2), Englisch (C2), Deutsch (C1 Hören und Sprechen, B2 Lesen und Schreiben) |
+| Sprachkenntnisse | Arabisch (C2), Englisch (C2), Deutsch (C1) |
 
 ### Auszeichnungen und Ehrungen
 

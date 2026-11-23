@@ -9,7 +9,7 @@ spec = [
   ["Focus",       "FSW · FPGA"],
   ["Languages",   "C · VHDL · Python · Bash · RISC-V assembly (RV32I) · C++ (basics)"],
   ["Toolchain",   "Quartus · GHDL · gcc/clang · Cppcheck · ROS 2"],
-  ["Languages, spoken", "Arabic (C2) · English (C2) · German (C1 listening and speaking, B2 reading and writing)"],
+  ["Languages, spoken", "Arabic (C2) · English (C2) · German (C1)"],
 ]
 +++
 
