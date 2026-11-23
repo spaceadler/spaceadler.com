@@ -45,21 +45,18 @@ holds the bare root — `/` redirects to the default language.
 spaceadler.com/
 ├── content/                 the words — one file per language, side by side
 │   ├── _index.{en,de}.md    home: headline, lede, OPERATING ENVELOPE box
-│   ├── about.{en,de}.md     standing page — carries contact + the resumes
+│   ├── about.{en,de}.md     standing page — contact, the CV, the desk box
 │   ├── status.{en,de}.md    standing page — what I'm working on now
-│   ├── hardware.{en,de}.md  standing page — the stack
-│   ├── missions/            case studies  → /en/missions/ · /de/missions/
-│   └── telemetry/           running log   → /en/telemetry/ · /de/telemetry/
+│   └── log/                 missions, RFCs, notes → /en/log/ · /de/log/
 ├── i18n/
 │   ├── en.toml              every UI string that is not page content
 │   └── de.toml              same keys, German
 ├── layouts/
 │   ├── index.html               home
 │   ├── _default/                baseof · single · list
-│   ├── missions/list.html       payload manifest
 │   ├── partials/
 │   │   ├── specbox.html         front matter → specification table
-│   │   ├── tabular-list.html    the index rows, shared by all three listings
+│   │   ├── tabular-list.html    the index rows: home, the log, the tag pages
 │   │   └── crosslang-pages.html section listing across languages
 │   └── shortcodes/              resume · contact · figure-spec
 ├── static/
@@ -74,36 +71,41 @@ spaceadler.com/
 
 ## 1. Writing
 
-**A new log entry** — write it twice, once per language:
+**Every new entry goes in the log** — write it twice, once per language:
 
 ```bash
-hugo new content telemetry/my-new-post.en.md
-hugo new content telemetry/my-new-post.de.md
+hugo new content log/my-new-entry.en.md
+hugo new content log/my-new-entry.de.md
 ```
 
-**A new case study:**
+Both land as `draft = true` with `tags = ["Note"]` (from `archetypes/log.md`).
+Flip it to `draft = false` when you want it live.
 
-```bash
-hugo new content missions/project-name.en.md
-```
+**The first tag is the entry type**, and it is the only decision a new entry
+needs: `Mission` for a finished project written up with its architecture and
+its compromises, `RFC` for a design still being decided, `Note` for everything
+else. Topic tags follow it. Until 2026-11-23 missions and telemetry were two
+sections with two tabs; with a handful of posts that split made the site look
+empty, and it made every new post start with a choice of bucket. The old URLs
+(`/missions/`, `/telemetry/` and the two posts under them) redirect through
+`aliases`.
 
-Both land as `draft = true`. Flip it to `draft = false` when you want it live.
-
-The standing pages — `about`, `status`, `hardware` and `_index` (home) —
-are edited in place, never recreated.
+The standing pages — `about`, `status` and `_index` (home) — are edited in
+place, never recreated. `/hardware/` was a standing page too; it is the Desk box
+on `/about/` now, and its URL redirects there.
 
 **Translations are matched by filename.** `spacetetris.en.md` and
 `spacetetris.de.md` are one document in two languages; Hugo pairs them by the
 part before the language code. Files sit next to each other rather than in
-`content/en/` + `content/de/` trees, so `ls content/missions/` tells you at a
+`content/en/` + `content/de/` trees, so `ls content/log/` tells you at a
 glance what has not been translated yet.
 
-**`/about/` is not in the navigation.** The wordmark in the masthead is the only
-route to it, which is the convention the layout imitates: a datasheet names its
-issuer at the top, and you click the name to learn who that is. Adding it back is
-one line in the `$nav` slice in `layouts/_default/baseof.html`.
+**The navigation has four tabs: Home, Log, Status, About.** The wordmark in the
+masthead also leads to `/about/`, the convention the layout imitates: a datasheet
+names its issuer at the top, and you click the name to learn who that is. The
+tabs are the `$nav` slice in `layouts/_default/baseof.html`.
 
-**URLs are the same in both languages** — `/en/missions/` and `/de/missions/`. The
+**URLs are the same in both languages** — `/en/log/` and `/de/log/`. The
 paths are aerospace nomenclature, not English prose, and keeping them identical
 means the language switch always has somewhere to land.
 
@@ -124,8 +126,8 @@ front matter. Standard rows — **status, date, section, language, tags, reading
 time** — are derived automatically, and their **labels** are translated; the
 **values** come from the content file, so each language writes its own.
 
-**Missions and telemetry use those automatic rows and nothing else.** That is
-deliberate: the box is the same shape on every case study, so a new one is
+**Log entries use those automatic rows and nothing else.** That is
+deliberate: the box is the same shape on every entry, so a new one is
 plug-and-play rather than a fresh vocabulary each time. Section and language
 rows only appear on pages that sit in a section, which is why `/about/` does not
 show a Language row next to "Languages, spoken".
@@ -139,14 +141,28 @@ title = "About"
 specTitle = "Operating Envelope"
 spec = [
   ["Discipline", "Computer Engineering"],
-  ["Languages",  "C · C++ · VHDL · RISC-V and x86 Asm · Python"],
-  ["Standards",  "MISRA C:2012 · JPL Power of 10"],
+  ["Languages",  "C · VHDL · Python · Bash · RISC-V assembly (RV32I) · C++ (basics)"],
+  ["Toolchain",  "Quartus · GHDL · gcc/clang · Cppcheck · ROS 2"],
 ]
 +++
 ```
 
 It is an **array of pairs, not a table**, because a TOML table would be
 re-sorted alphabetically and a spec sheet reads in the order you wrote it.
+
+**A second box goes under the first with `specExtra`**, an array of tables with
+a `title` and the same `rows` pairs. `/about/` uses it for the Desk box, which
+holds what `/hardware/` used to. A rail with two boxes is not sticky
+(`style.css`, `.doc-rail:has(...)`): two boxes can be taller than a laptop
+screen, and a sticky rail that tall hides its own bottom.
+
+```toml
+[[specExtra]]
+title = "Desk"
+rows = [
+  ["Server", "Raspberry Pi 4B (ARM64): the homelab, and this site"],
+]
+```
 
 **Three front-matter switches control the box:**
 
@@ -556,7 +572,7 @@ quotation, and quotations are never rewritten. It does carry one editorial mark:
 genuinely contested, and the bracket is the standard way to show a disputed
 reading instead of quietly picking a side.
 
-**2. `content/telemetry/hello-world.*`** is a personal account, and it is written
+**2. `content/log/hello-world.*`** is a personal account, and it is written
 in ordinary English. STE100 is a specification for maintenance documentation: it
 removes idiom, metaphor and the first-person register, which is most of what a
 personal history is made from. The same page in STE states the same facts and
@@ -566,13 +582,13 @@ site has nowhere else.
 Three limits keep that exception contained:
 
 - **The body only.** `title`, `summary` and `tags` stay in STE, because they
-  print in the telemetry index beside fields from documents that do conform.
+  print in the log index beside fields from documents that do conform.
 - **The two absolute rules below still hold** — no capitalized `space*` names, no
   em dashes. Those are typography, not controlled language, and the page follows
   them.
 - **The entry carries a date.** A log entry says what was true on one day, so it
   never becomes a standing claim that somebody has to maintain. The standing
-  pages — `about`, `hardware`, `status`, home — get no such exception.
+  pages — `about`, `status`, home — get no such exception.
 
 `hello-world.de.md` follows the same register, for the reason in §6: the two
 languages stay parallel or neither one is trustworthy.
@@ -585,7 +601,7 @@ grep -nE '\b(is|are|was|were) [a-z]+ed\b' content/**/*.en.md     # passive
 ```
 
 Both over-report — "engineering" is a technical name, "is not complete" is not
-passive — so read the hits, do not trust the count. `telemetry/hello-world.en.md`
+passive — so read the hits, do not trust the count. `log/hello-world.en.md`
 will light up on every line and is meant to; exclude it, or you will train
 yourself to ignore the output.
 
@@ -604,8 +620,8 @@ identifier belongs.
 | Build date | when the image was built, in the container's timezone (UTC) |
 | Origin | a link to the content file behind this exact page |
 
-**Origin resolves per page, not per site.** `/en/telemetry/` links to
-`content/telemetry/_index.en.md`; the German edition of the same page links to
+**Origin resolves per page, not per site.** `/en/log/` links to
+`content/log/_index.en.md`; the German edition of the same page links to
 its own `.de.md`. It is built from `.File.Path`, so it follows a renamed or
 moved file with no template change. Pages Hugo generates rather than reads from
 disk — the taxonomy lists under `/tags/` and `/categories/` — have no `.File`
@@ -887,8 +903,9 @@ a sheet  →  [PHILOSOPHY]  →  /tags/philosophy/  →  [TAGS]  →  /tags/
 ```
 
 `layouts/_default/term.html` lists the documents carrying one tag, in the same
-tabular form the telemetry and mission indexes use — so a tag reads as a section
-you assembled yourself. It uses `.Pages` rather than the crosslang partial,
+tabular form the log index uses — so a tag reads as a section you assembled
+yourself. That is also what makes the entry types work: `/tags/mission/` is the
+list of finished projects, `/tags/rfc/` the open designs. It uses `.Pages` rather than the crosslang partial,
 because a taxonomy is already built per language.
 
 `layouts/_default/terms.html` lists every tag ever used, sorted **by count**

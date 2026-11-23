@@ -51,7 +51,7 @@
         {{/* Excluded on the home page only, where Hugo invents a date from the
              newest content beneath it. Everywhere else the date is real and the
              row is honest, now that it is labelled ISSUE DATE rather than
-             DATE: on /hardware/ and /status/ it dates the file, which is
+             DATE: on /status/ and on log entries it dates the file, which is
              exactly what "issue date" claims.
 
              / and /about/ set hideDocRows = true, which suppresses this row and
@@ -99,6 +99,29 @@
         </dd>
         {{ end }}
 
+    </dl>
+</div>
+{{- end -}}
+
+{{/* Further boxes under the first, from `specExtra`, an array of tables.
+     /about/ uses it for the desk and toolchain that used to be /hardware/:
+     the gear sits under the Operating Envelope, and the box keeps the same
+     datasheet form. Rows are [key, value] pairs, as in `spec`.
+
+         [[specExtra]]
+         title = "Desk"
+         rows  = [ ["Server", "Raspberry Pi 4B (ARM64)"] ]
+*/}}
+{{- range .Params.specExtra }}
+<div class="specbox">
+    <div class="specbox-title">{{ .title }}</div>
+    <dl>
+        {{- range .rows }}
+            {{- if and (reflect.IsSlice .) (ge (len .) 2) }}
+        <dt>{{ index . 0 }}</dt>
+        <dd>{{ index . 1 | safeHTML }}</dd>
+            {{- end }}
+        {{- end }}
     </dl>
 </div>
 {{- end -}}

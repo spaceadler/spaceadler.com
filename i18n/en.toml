@@ -8,9 +8,9 @@
 
 # Navigation
 navHome           = "Home"
-navMissions       = "Missions"
-navTelemetry      = "Telemetry"
-navHardware       = "Hardware"
+# Missions, RFCs and notes share one feed; the first tag on each entry says
+# which kind it is. Hardware moved into /about/, under the Operating Envelope.
+navLog            = "Log"
 navStatus         = "Status"
 navAbout          = "About"
 
@@ -47,11 +47,10 @@ specExtent  = "{{ .words }} words · {{ .minutes }} min"
 # Page furniture
 eyebrowIndex    = "Index"
 eyebrowDocument = "Document"
-latestTelemetry = "Latest Telemetry"
+latestLog       = "Latest Log Entries"
 
 emptySection   = "This section has no documents."
-emptyMissions  = "This section has no missions."
-emptyTelemetry = "This section has no entries."
+emptyLog       = "The log has no entries."
 
 # A document that exists in one language only is listed in both, marked, and
 # linked to the version that does exist. Hiding it would leave a visitor

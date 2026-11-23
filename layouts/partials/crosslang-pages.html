@@ -3,7 +3,7 @@
 
     Call with a dict:
 
-        {{ $pages := partial "crosslang-pages.html" (dict "ctx" . "section" "telemetry") }}
+        {{ $pages := partial "crosslang-pages.html" (dict "ctx" . "section" "log") }}
 
     Returns a date-descending slice of pages. Pages in the current language are
     included as themselves. A document that has *no* version in the current
@@ -11,7 +11,7 @@
     in the index — the renderer marks it and links to that version.
 
     The alternative policies were both worse. Hiding untranslated documents
-    leaves a German visitor looking at an empty /de/missions/ while the work
+    leaves a German visitor looking at an empty /de/log/ while the work
     plainly exists. Falling back to English content under a German heading just
     looks broken. Listing it, marked, is the honest option.
 

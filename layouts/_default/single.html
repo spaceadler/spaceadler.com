@@ -22,9 +22,9 @@
         {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
     </header>
 
-    {{/* A page can opt out of the specification box with `hideSpec = true` —
-         /status/ and /hardware/ do, because a datasheet header over a
-         list of what you own is furniture, not information.
+    {{/* A page can opt out of the specification box with `hideSpec = true`.
+         Nothing sets it today; it is for a page where a datasheet header
+         over the content would be furniture, not information.
 
          The rail goes, but the column it occupied does not: the prose still
          starts on the second column so it lines up with every other page. Let

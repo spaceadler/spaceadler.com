@@ -1045,7 +1045,7 @@ tbody td:not(:first-child) {
 /* Headings carry a top margin so they open a gap against the text above them.
    The first element in a body has no text above it — only the doc-head, which
    already supplies its own 2rem — so that margin stacks and the page appears to
-   start one line low. Most visible on /hardware/, which opens on an h3. */
+   start one line low. Most visible on a page that opens on an h3. */
 .content > :first-child {
     margin-top: 0;
 }
@@ -1077,6 +1077,13 @@ tbody td:not(:first-child) {
     position: sticky;
     top: 1.5rem;
     min-width: 0;
+}
+
+/* /about/ stacks a second box (the desk) under the Operating Envelope. Two
+   boxes can be taller than a laptop screen, and a sticky rail taller than the
+   viewport hides its own bottom until the page ends. Let that rail scroll. */
+.doc-rail:has(> .specbox + .specbox) {
+    position: static;
 }
 
 .doc-body {

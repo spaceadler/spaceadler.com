@@ -55,8 +55,8 @@ defaultContentLanguageInSubdir = true
 [params]
   # The degree, not the institution. A university name is a structured, filterable
   # field on every professional network; the degree is not. Dropping it costs a
-  # portfolio reader nothing, and it removes the one string on this site that turns a
-  # search into a single result. The full institution belongs in the CV that goes
+  # portfolio reader nothing, and it removes the one string on this site that
+  # turns a search into a single result. The full institution belongs in the CV that goes
   # to an employer, which is the only place it does any work.
   description = "Avionics · Hardware-Software Codesign · Systems Engineering"
 

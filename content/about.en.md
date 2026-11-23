@@ -1,8 +1,10 @@
 +++
 title = "About"
-date = 2026-08-15T16:00:00Z
+date = 2026-11-23T18:00:00Z
 draft = false
 summary = "I am a computer engineering student focused on bare-metal hardware and software development."
+# /hardware/ was its own page until 2026-11-23. It is the Desk box below now.
+aliases = ["/hardware/", "/flight-hardware/"]
 # The OPERATING ENVELOPE describes a person, not a document, and must match
 # the home page. Drops the last-update, section and language rows.
 hideDocRows = true
@@ -10,9 +12,22 @@ specTitle = "Operating Envelope"
 spec = [
   ["Discipline",  "Computer Engineering"],
   ["Focus",       "FSW · FPGA"],
-  ["Languages",   "C · C++ · VHDL · RISC-V and x86 Asm · Python"],
-  ["Toolchain",   "Quartus · ModelSim · EDA Playground · LLVM · Clang"],
-  ["Languages, spoken", "Arabic (C2) · English (C2) · German (C1)"],
+  ["Languages",   "C · VHDL · Python · Bash · RISC-V assembly (RV32I) · C++ (basics)"],
+  ["Toolchain",   "Quartus · GHDL · gcc/clang · Cppcheck · ROS 2"],
+  ["Languages, spoken", "Arabic (C2) · English (C2) · German (C1 listening and speaking, B2 reading and writing)"],
+]
+
+[[specExtra]]
+title = "Desk"
+rows = [
+  ["Desktop",  "AMD Ryzen 3 3100 · NVIDIA GTX 1070 · Windows"],
+  ["Laptop",   "Lenovo IdeaPad 320 · Intel Core i7 (8th gen) · AMD Radeon R5 M445 · Artix Linux"],
+  ["FPGA",     "Altera Cyclone II (EP2C5T144C8) · 50 MHz · 3.3 V logic"],
+  ["Flipper Zero", "RF and embedded work"],
+  ["Server",   "Raspberry Pi 4B (ARM64): the homelab, and this site"],
+  ["Editor",   "Neovim (kickstart.nvim)"],
+  ["Shell",    "fish · PowerShell"],
+  ["Infrastructure", "Debian · Docker Compose · Tailscale · Nginx Proxy Manager · UFW"],
 ]
 +++
 
@@ -27,56 +42,52 @@ spec = [
 
 <div class="tabular-list">
 {{< cv-entry date="Since Oct 2025" title="B.Sc. Computer Engineering" >}}
-- **Hardware and computer architecture:** digital logic design, instruction set architectures, microprocessor architecture, bare-metal interfacing
-- **Low-level programming and firmware:** systems programming in C/C++, real-time operating systems, hardware-software codesign.
-- **Safety-critical systems and industry standards:** deterministic state machines, MISRA C:2012 compliance, fault-tolerant aerospace design, JPL Power of 10
-- **Autonomous systems and robotics:** edge-computing, ROS 2, real-time protocols, visual SLAM
-- **Applied computer science and infrastructure:** Linux system administration, network protocols, software architecture
-- **Applied engineering mathematics and physics:** standard B.Sc. engineering foundations
-- Grade average 1,7 (87%). Member of GDG, IEEE and the German Computer Society (GI).
+- Expected graduation: 2030 | 4 full semesters completed by June 2027 | Grade: 85.5/100 (Excellent). <!-- TODO(rank): add the official cohort rank here, the same text as on the CVs. -->
+- Relevant courses: Computer Architecture, Digital Systems, Discrete Structures, Database Management.
 {{< /cv-entry >}}
 </div>
 
 ### Work
 
 <div class="tabular-list">
-{{< cv-entry date="Since Sep 2026" title="Technical Sales Representative" >}}
-- B2B cold-calling and client outreach for a Swiss AI startup, conducting high-level technical sales conversations entirely in German.
-- Qualifying leads and securing meetings with enterprise decision-makers.
+{{< cv-entry date="Since Aug 2026" title="University Research Assistant" >}}
+- Tested and validated the TCP protocol of our lab's research drones with a lab researcher, dropping MATLAB to command their 1 kHz onboard PID directly. Co-authoring a paper on the method (in preparation).
+- Integrating the drones (ROS 1 only) over TCP with ground robots in ROS 2 for autonomous operation.
 {{< /cv-entry >}}
 
-{{< cv-entry date="Since Aug 2026" title="University Research Assistant" >}}
-- Spearheading the migration of a multi-robot fleet to fully onboard autonomy using ROS 2 on NVIDIA Jetson edge platforms.
-- Architecting a heterogeneous swarm framework to fuse ground-based 2D LiDAR maps with aerial 3D visual-inertial odometry via RTAB-Map for GPS-denied navigation.
+{{< cv-entry date="Since Sep 2026" title="Technical Sales Representative" >}}
+- German cold-calling across DACH for a Swiss AI startup, booking B2B sales meetings.
 {{< /cv-entry >}}
 </div>
 
 ### Projects
 
 <div class="tabular-list">
-{{< cv-entry date="Current" title="FALCON Flight Controller" note="VHDL, C++, NASA FPrime, SPI/I2C" >}}
-- Architecting a distributed, fault-tolerant flight computer bridging custom bare-metal FPGA logic with a Raspberry Pi telemetry node running the JPL/NASA F´ framework.
-- Designing a 6-stage hardware-software pipeline starting with custom VHDL I2C/SPI drivers.
+{{< cv-entry date="Nov 2026" title="NLZ3000: ISA in Action (course project)" note="C, gcc, Arm A64, x86-64" >}}
+- Benchmarked a C leading-zero loop against hardware CLZ/LZCNT with a partner.
+- Read the assembly gcc generated for both builds and traced the 48x vs 20x gap to gcc 16 auto-vectorising the loop with AVX2 on Ryzen while gcc 12 left it scalar on the Pi.
 {{< /cv-entry >}}
 
-{{< cv-entry date="Aug 2026" title="spacetetris" note="C, FSW" >}}
-- Engineered a deterministic, hardware-independent state machine enforcing NASA JPL Power of 10 rules and MISRA C:2012 compliance.
-- Architected a strict memory model utilizing zero dynamic allocation.
+{{< cv-entry date="Aug 2026" title="spacetetris" note="C, MISRA C:2012, cppcheck" >}}
+- Tetris in C, written as a deterministic state machine following MISRA C:2012 and the JPL Power of 10 rules.
+- Zero dynamic memory and decoupled I/O. Builds with zero warnings under gcc/clang's strictest flags.
 {{< /cv-entry >}}
 
-{{< cv-entry date="Aug 2026" title="Systems Programming & Binary I/O" note="Embedded C" >}}
+{{< cv-entry date="Jul 2026" title="VHDL FPGA Modules" note="Quartus, GHDL, Altera Cyclone II" >}}
+- Synthesizing a 115200-baud UART TX and cascaded Moore-machine counters on an FPGA.
+{{< /cv-entry >}}
+
+{{< cv-entry date="Jun 2026" title="Systems Programming & Binary I/O" note="C" >}}
 - Rebuilt UNIX core utilities (grep, cat, echo) from scratch in C without high-level abstractions.
 - Synthesized standard .wav audio files byte-by-byte in C.
 {{< /cv-entry >}}
 
-{{< cv-entry date="Jul 2026" title="VHDL Digital Logic & Hardware Design" note="Quartus, ModelSim" >}}
-- Designed and verified standalone VHDL modules, including a UART TX/RX interface utilizing a custom baud-divider for 115200 baud transmission at 50 MHz.
-- Synthesized hierarchical Moore-machine up/down counters and hardware debouncers.
+{{< cv-entry date="Jan 2026" title="nand2tetris" note="HDL, Hack assembly" >}}
+- Built a 16-bit computer in HDL from the NAND gate up. Wrote .asm tests and an assembler.
 {{< /cv-entry >}}
 
-{{< cv-entry date="Oct 2025" title="Self-Hosted Infrastructure & Private Cloud" note="Debian, Docker Compose" >}}
-- Architected and deployed a private cloud infrastructure on a Raspberry Pi.
-- Managed network and application routing utilizing Docker Compose, Nginx Proxy Manager, and a Tailscale zero-trust mesh network.
+{{< cv-entry date="Oct 2025" title="Self-Hosted Infrastructure & Private Cloud" note="Linux (Debian), Bash/fish, Docker Compose, nginx" >}}
+- Built a Bash-automated ~30-app Debian homelab served over Tailscale behind nginx and Pi-hole.
 {{< /cv-entry >}}
 </div>
 
@@ -84,21 +95,32 @@ spec = [
 
 | | |
 |---|---|
-| Languages | VHDL, Assembly, C, C++, Python, MATLAB |
+| Languages | C, VHDL, Python, Bash, RISC-V assembly (RV32I), C++ (basics) |
 | Standards | MISRA C:2012, NASA JPL Power of 10 |
-| Tools & Frameworks | Quartus, ModelSim, EDA Playground, LLVM, FPrime, ROS 2, Docker Compose, Tailscale |
-| Domain Expertise | Hardware-Software Codesign, RTOS, Digital Logic, Reverse-Engineering |
-| Spoken | Arabic (C2), English (C2), German (C1) |
+| Tools & Frameworks | Quartus, GHDL, gcc/clang, Cppcheck, Git, Linux, ROS 2 |
+| Spoken | Arabic (C2), English (C2), German (C1 listening and speaking, B2 reading and writing) |
 
 ### Honours and Awards
 
 <div class="tabular-list">
-{{< cv-entry date="Sep 2026" title="Collegiate Programming Contest (CPC)" note="National Competitor" >}}
-- Selected to represent the university's engineering faculty in national-level algorithmic programming and data structure competitions nationwide.
+{{< cv-entry date="Nov 2026" title="Student Expert, ASIIN Accreditation Panel" note="ASIIN e.V." >}}
+- Audited a university's CS B.Sc./M.Sc. programmes alongside professors via on-site interviews.
 {{< /cv-entry >}}
 
-{{< cv-entry date="Nov 2025" title="Hackathon for Biomedical Engineering" note="Hack-a-med" >}}
-- Participated in hackathons focusing on problem-solving and electronics-software integration under very strict time constraints.
+{{< cv-entry date="Sep 2026" title="Gold Medal, University Collegiate Programming Contest" >}}
+- Won gold at the university level, and our team qualified for the national contest.
+{{< /cv-entry >}}
+</div>
+
+### Volunteering
+
+<div class="tabular-list">
+{{< cv-entry date="Current" title="JGI Hochschulgruppe" note="Gesellschaft für Informatik e.V." >}}
+- Setting up a student group at my university for students interested in informatics with the Junge GI.
+{{< /cv-entry >}}
+
+{{< cv-entry date="Since Sep 2026" title="Study Buddy" note="International Office" >}}
+- Helping exchange students from German and Swiss universities with academic or campus hurdles.
 {{< /cv-entry >}}
 </div>
 

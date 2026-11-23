@@ -7,9 +7,9 @@
 
 # Navigation
 navHome           = "Start"
-navMissions       = "Missionen"
-navTelemetry      = "Telemetrie"
-navHardware       = "Hardware"
+# Missionen, RFCs und Notizen teilen sich einen Feed; das erste Tag eines
+# Eintrags sagt, welche Art er ist. Hardware steht jetzt auf /about/.
+navLog            = "Logbuch"
 navStatus         = "Status"
 navAbout          = "Über mich"
 
@@ -46,11 +46,10 @@ specExtent  = "{{ .words }} Wörter · {{ .minutes }} Min."
 # Seitenelemente
 eyebrowIndex    = "Index"
 eyebrowDocument = "Dokument"
-latestTelemetry = "Neueste Telemetrie"
+latestLog       = "Neueste Logbucheinträge"
 
 emptySection   = "Dieser Abschnitt hat keine Dokumente."
-emptyMissions  = "Dieser Abschnitt hat keine Missionen."
-emptyTelemetry = "Dieser Abschnitt hat keine Einträge."
+emptyLog       = "Das Logbuch hat keine Einträge."
 
 # Ein Dokument, das nur in einer Sprache existiert, steht in beiden Indizes,
 # ist markiert und verlinkt auf die vorhandene Fassung. Ausblenden hieße, den

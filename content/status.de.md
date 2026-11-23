@@ -1,17 +1,18 @@
 +++
 title = "Status"
-date = 2026-08-15T07:00:00Z
+date = 2026-11-23T18:00:00Z
 summary = "Diese Seite zeigt meine aktuelle Arbeit."
-status = "spacetetris-Konformitätsüberarbeitung"
+status = "Drohnen über TCP mit Bodenrobotern in ROS 2"
 statusLabel = "currentFocus"
 +++
 
-- [ ] Anbindung eines eigenentwickelten VHDL-I2C-Zustandsautomaten an einen Raspbian-Linux-Flugcomputer mittels C++ und NASAs F´
-- [ ] Absolviere den Kurs Cornell ECE 5760.
-- [ ] Absolviere den Kurs ETH Zürich 18-447.
-- [ ] Portiere den spacetetris-Code nach C++ unter strikter Einhaltung der MISRA C:2012- und JPL Power of 10-Richtlinien.
-- [ ] Erstelle eine Flipper Zero Applikation. Verwende diese Applikation als I/O-Koprozessor für das FPGA.
-- [ ] Schreibe VHDL-Code für VGA-Zeitsignale. Zeige zwei farbige Boxen auf dem Monitor.
+- [ ] Integriere die Drohnen unseres Labors (sie unterstützen nur ROS 1) über TCP mit den Bodenrobotern in ROS 2 für den autonomen Betrieb.
+- [ ] Arbeite den ETH-Zürich-Kurs Digital Design and Computer Architecture (DDCA) durch.
+- [x] 2026-11-18: Miss mit einem Partner eine C-Schleife, die führende Nullen zählt, gegen die Hardware-Befehle CLZ/LZCNT (NLZ3000, ein Kursprojekt). Lies den von gcc erzeugten Assembler-Code, um den Unterschied von 48x zu 20x zu erklären.
+- [x] 2026-11-15: Schreibe den spacetetris-Code in C so um, dass er den Regeln von MISRA C:2012 und JPL Power of 10 folgt.
+- [x] 2026-11-12: Begutachte als studentischer Gutachter in einem ASIIN-Akkreditierungsverfahren die Informatik-Bachelor- und Masterstudiengänge einer Universität.
+- [x] 2026-09-02: Gewinne Gold beim Collegiate Programming Contest meiner Universität. Mein Team hat sich für den nationalen Wettbewerb qualifiziert.
+- [x] 2026-09-01: Beginne eine Stelle im Vertrieb für ein Schweizer KI-Startup. Rufe Unternehmen im DACH-Raum auf Deutsch an.
 - [x] 2026-08-21: Lies die Dokumentation für das NASA JPL F Prime Software-Framework.
 - [x] 2026-08-16: Hoste den Server spaceadler.com auf dem Raspberry Pi. Verwende ihn, um technische Daten aufzuzeichnen.
 - [x] 2026-08-08: Schreibe eine Tetris-Zustandsmaschine in C. Stelle sicher, dass der Code unabhängig von der Hardware funktioniert.

@@ -7,9 +7,9 @@ hideDocRows = true
 spec = [
   ["Discipline",  "Computer Engineering"],
   ["Focus",       "FSW · FPGA"],
-  ["Languages",   "C · C++ · VHDL · RISC-V and x86 Asm · Python"],
-  ["Toolchain",   "Quartus · ModelSim · EDA Playground · LLVM · Clang"],
-  ["Languages, spoken", "Arabic (C2) · English (C2) · German (C1)"],
+  ["Languages",   "C · VHDL · Python · Bash · RISC-V assembly (RV32I) · C++ (basics)"],
+  ["Toolchain",   "Quartus · GHDL · gcc/clang · Cppcheck · ROS 2"],
+  ["Languages, spoken", "Arabic (C2) · English (C2) · German (C1 listening and speaking, B2 reading and writing)"],
 ]
 +++
 
@@ -17,12 +17,8 @@ This site covers projects and ideas revolving around real-time embedded architec
 
 Little tour for you to know how to find your way around:
 
-[About]({{< relref "/about" >}}) details my engineering approach, technical background, and contact information.
+[Log]({{< relref "/log" >}}) is my engineering notebook. The first tag on each entry shows the type of entry. A Mission is a finished project, with its architecture, its limits and its compromises. An RFC is a design that is not final. A Note is any other entry.
 
-[Missions]({{< relref "/missions" >}}) contain case studies for projects I already published, each one explains the architecture, the limits, and the compromises taken to arrive at the finished product.
+[Status]({{< relref "/status" >}}) shows my current technical focus and a dated record of my tasks.
 
-[Telemetry]({{< relref "/telemetry" >}}) acts as a log for my day-to-day work, upcoming ideas, and future plans.
-
-[Hardware]({{< relref "/hardware" >}}) outlines the physical gear, software stack, and development tools I use on a daily basis.
-
-[Status]({{< relref "/Status" >}}) tracks my current technical focus alongside a dated log of task progress.
+[About]({{< relref "/about" >}}) has my CV, the hardware and the tools that I use every day, and my contact information.

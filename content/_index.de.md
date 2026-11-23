@@ -7,9 +7,9 @@ hideDocRows = true
 spec = [
   ["Fachgebiet",  "Technische Informatik"],
   ["Schwerpunkt", "FSW · FPGA"],
-  ["Sprachen",    "C · C++ · VHDL · RISC-V- und x86-Assembler · Python"],
-  ["Werkzeugkette", "Quartus · ModelSim · EDA Playground · LLVM · Clang"],
-  ["Sprachen, gesprochen", "Arabisch (C2) · Englisch (C2) · Deutsch (C1)"],
+  ["Sprachen",    "C · VHDL · Python · Bash · RISC-V-Assembler (RV32I) · C++ (Grundlagen)"],
+  ["Werkzeugkette", "Quartus · GHDL · gcc/clang · Cppcheck · ROS 2"],
+  ["Sprachen, gesprochen", "Arabisch (C2) · Englisch (C2) · Deutsch (C1 Hören und Sprechen, B2 Lesen und Schreiben)"],
 ]
 +++
 
@@ -17,12 +17,8 @@ Diese Seite behandelt Projekte und Ideen rund um echtzeitfähige Embedded-Archit
 
 Eine kleine Führung, damit du dich hier zurechtfindest:
 
-[Über mich]({{< relref "/about" >}}) beschreibt meine Herangehensweise an die Technik, meinen fachlichen Hintergrund und meine Kontaktdaten.
+[Logbuch]({{< relref "/log" >}}) ist mein technisches Notizbuch. Das erste Tag jedes Eintrags zeigt die Art des Eintrags. Eine Mission ist ein fertiges Projekt, mit seiner Architektur, seinen Grenzen und seinen Kompromissen. Ein RFC ist ein Entwurf, der noch nicht fertig ist. Eine Note ist jeder andere Eintrag.
 
-[Missionen]({{< relref "/missions" >}}) enthält Fallstudien zu Projekten, die ich bereits veröffentlicht habe. Jede erklärt die Architektur, die Grenzen und die Kompromisse, die zum fertigen Produkt geführt haben.
+[Status]({{< relref "/status" >}}) zeigt meinen aktuellen technischen Schwerpunkt und eine datierte Liste meiner Aufgaben.
 
-[Telemetrie]({{< relref "/telemetry" >}}) dient als Logbuch meiner täglichen Arbeit, kommender Ideen und künftiger Pläne.
-
-[Hardware]({{< relref "/hardware" >}}) beschreibt die physische Ausrüstung, den Software-Stack und die Entwicklungswerkzeuge, die ich täglich verwende.
-
-[Status]({{< relref "/Status" >}}) verfolgt meinen aktuellen technischen Schwerpunkt sowie ein datiertes Logbuch des Aufgabenfortschritts.
+[Über mich]({{< relref "/about" >}}) enthält meinen Lebenslauf, die Hardware und die Werkzeuge, die ich täglich verwende, und meine Kontaktdaten.

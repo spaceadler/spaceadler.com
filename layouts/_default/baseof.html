@@ -170,19 +170,21 @@
                 {{ else }}
                 <img src="{{ $pfp.RelPermalink }}" width="44" height="44" alt="" class="profile-pic">
                 {{ end }}
-                {{/* The only route to /about/. It is deliberately not in the
-                     navigation: the masthead of a datasheet names who issued
-                     it, and clicking the name to learn about them is the
-                     convention the whole layout is imitating. */}}
+                {{/* The masthead of a datasheet names who issued it, and
+                     clicking the name to learn about them is the convention
+                     the whole layout is imitating. /about/ is also the last
+                     navigation tab now that it carries the CV and the desk. */}}
                 <a href="{{ "about/" | relLangURL }}" class="wordmark">spaceadler</a>
             </div>
             <nav class="primary" aria-label="{{ i18n "navPrimaryLabel" }}">
+                {{/* Four tabs. Missions and Telemetry merged into one Log,
+                     told apart by tags (Mission, RFC, Note), and Hardware
+                     moved into /about/. The old URLs redirect via aliases. */}}
                 {{ $nav := slice
                     (dict "url" ""                 "key" "navHome")
-                    (dict "url" "missions/"        "key" "navMissions")
-                    (dict "url" "telemetry/"       "key" "navTelemetry")
-                    (dict "url" "hardware/"        "key" "navHardware")
+                    (dict "url" "log/"             "key" "navLog")
                     (dict "url" "status/"          "key" "navStatus")
+                    (dict "url" "about/"           "key" "navAbout")
                 }}
                 {{ range $nav }}
                 {{- $href := .url | relLangURL }}
@@ -302,8 +304,8 @@
                 </div>
                 {{/* Origin: the source of *this sheet*, not of the site. A spec
                      sheet cites its own drawing, so the cell resolves to the
-                     exact content file behind the page — `/en/telemetry/` points
-                     at content/telemetry/_index.en.md, and the German edition of
+                     exact content file behind the page — `/en/log/` points
+                     at content/log/_index.en.md, and the German edition of
                      a page points at its own .de.md. That makes the footer a
                      per-page reference rather than six identical repo links.
 
@@ -332,9 +334,7 @@
                     {{- if eq .Kind "term" }}{{ $tpl = "layouts/_default/term.html" }}
                     {{- else if eq .Kind "taxonomy" }}{{ $tpl = "layouts/_default/terms.html" }}
                     {{- else if eq .Kind "404" }}{{ $tpl = "layouts/404.html" }}
-                    {{- else if eq .Kind "section" }}
-                        {{- if eq .Section "missions" }}{{ $tpl = "layouts/missions/list.html" }}
-                        {{- else }}{{ $tpl = "layouts/_default/list.html" }}{{ end }}
+                    {{- else if eq .Kind "section" }}{{ $tpl = "layouts/_default/list.html" }}
                     {{- else if eq .Kind "home" }}{{ $tpl = "layouts/index.html" }}
                     {{- end }}
                     {{- with $tpl }}

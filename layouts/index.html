@@ -26,11 +26,12 @@
     </div>
 </div>
 
-<h2>{{ i18n "latestTelemetry" }}</h2>
+{{/* One feed: missions, RFCs and notes all live in content/log/. */}}
+<h2>{{ i18n "latestLog" }}</h2>
 {{ partial "tabular-list.html" (dict
     "ctx"   .
-    "pages" (partial "crosslang-pages.html" (dict "ctx" . "section" "telemetry"))
+    "pages" (partial "crosslang-pages.html" (dict "ctx" . "section" "log"))
     "mode"  "date"
     "limit" 5
-    "empty" (i18n "emptyTelemetry")) }}
+    "empty" (i18n "emptyLog")) }}
 {{ end }}

@@ -11,10 +11,10 @@
               "mode"   "date"          date | status
               "prefix" ""              row label prefix, e.g. "MSN-"
               "limit"  5               optional
-              "empty"  (i18n "emptyTelemetry")) }}
+              "empty"  (i18n "emptyLog")) }}
 
     `mode` picks what the metadata column carries: the issue date for a log,
-    the mission status for the manifest.
+    a page's `status` front matter for a status-style index.
 
     A page whose language is not the page being rendered is a document with no
     translation yet. It gets a language badge and links to the version that
