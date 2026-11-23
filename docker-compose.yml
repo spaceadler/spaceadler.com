@@ -114,6 +114,9 @@ networks:
   # Internet only. Named so /etc/ufw/after.rules can drop everything from it
   # to the host, the LAN, Tailscale and the other containers — cloudflared
   # parses internet traffic too, and a bug in it must not reach the homelab.
+  # The name is also what host/spaceadler-tunnel-route.service matches to send
+  # this bridge out eth0 rather than through the Tailscale exit node, which
+  # drops the tunnel's port 7844. Rename it here and you must rename it there.
   egress:
     driver_opts:
       com.docker.network.bridge.name: br-sa-egress

@@ -1,0 +1,38 @@
+# Sends the cloudflared container's internet traffic out the normal uplink
+# (eth0) instead of through the Tailscale exit node.
+#
+# Why: with an exit node set, every packet the host forwards follows
+# Tailscale's table 52 into tailscale0. The exit node drops port 7844,
+# the only port Cloudflare Tunnel dials, so cloudflared cannot connect and the
+# site serves Cloudflare error 1033. The rest of the host stays on the exit node.
+#
+# Matching on the bridge name rather than its subnet keeps this correct if
+# Docker ever renumbers the network; br-sa-egress is pinned in
+# docker-compose.yml. A rule naming a missing interface is accepted and simply
+# matches nothing until the bridge appears, so ordering against Docker does
+# not matter.
+#
+# Isolation is unchanged: DOCKER-USER (in /etc/ufw/after.rules) still drops
+# this bridge's traffic to the LAN, Tailscale and private ranges, whatever
+# route it takes.
+#
+# Install:
+#   sudo cp host/spaceadler-tunnel-route.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now spaceadler-tunnel-route.service
+
+[Unit]
+Description=spaceadler.com: route cloudflared egress around the Tailscale exit node
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Priority 5200 sits just ahead of Tailscale's own rules (5210-5270). That
+# range is Tailscale's and it rewrites it; outside it, this rule is left alone.
+ExecStartPre=-/usr/sbin/ip rule del priority 5200 iif br-sa-egress lookup main
+ExecStart=/usr/sbin/ip rule add priority 5200 iif br-sa-egress lookup main
+ExecStop=/usr/sbin/ip rule del priority 5200 iif br-sa-egress lookup main
+
+[Install]
+WantedBy=multi-user.target
