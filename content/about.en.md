@@ -42,7 +42,6 @@ rows = [
 
 <div class="tabular-list">
 {{< cv-entry date="Since Oct 2025" title="B.Sc. Computer Engineering" >}}
-- Expected graduation: 2030 | 4 full semesters completed by June 2027 | Grade: 85.5/100 (Excellent). <!-- TODO(rank): add the official cohort rank here, the same text as on the CVs. -->
 - Relevant courses: Computer Architecture, Digital Systems, Discrete Structures, Database Management.
 {{< /cv-entry >}}
 </div>

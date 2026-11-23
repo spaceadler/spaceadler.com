@@ -42,7 +42,6 @@ rows = [
 
 <div class="tabular-list">
 {{< cv-entry date="Seit Okt. 2025" title="B.Sc. Technische Informatik" >}}
-- Voraussichtlicher Abschluss: 2030 | 4 volle Semester abgeschlossen bis Juni 2027 | Note: 85,5/100 (Excellent). <!-- TODO(rank): den offiziellen Rang im Jahrgang hier eintragen, derselbe Text wie in den Lebensläufen. -->
 - Relevante Kurse: Rechnerarchitektur, Digitale Systeme, Diskrete Strukturen, Datenbankmanagement.
 {{< /cv-entry >}}
 </div>
