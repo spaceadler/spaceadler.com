@@ -1,6 +1,6 @@
 +++
 title = "Log"
-summary = "Reports about finished projects (Mission), designs that are not final (RFC), and notes from the current work (Note)."
+summary = "Everything I write up: finished projects (Mission), designs I'm still making up my mind about (RFC), and everything else (Note)."
 # Missions and Telemetry were two sections until 2026-11-23. Their old
 # indexes redirect here.
 aliases = ["/telemetry/", "/missions/"]

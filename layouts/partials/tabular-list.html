@@ -1,7 +1,7 @@
 {{/*
     tabular-list.html — the parts-list index rows, shared by the home page, the
-    section indexes and the payload manifest. Those three were near-identical
-    copies before the second language made every fix a three-place edit.
+    log index and the tag pages. They were near-identical copies before the
+    second language made every fix a three-place edit.
 
     Call with a dict:
 
@@ -15,6 +15,12 @@
 
     `mode` picks what the metadata column carries: the issue date for a log,
     a page's `status` front matter for a status-style index.
+
+    The row number is the entry's own number, not its position in this list:
+    its place in its whole section, oldest first, counted across languages
+    (crosslang-pages.html). So Hello World is 01 everywhere, the newest entry
+    has the highest number, and an entry keeps its number on the home page,
+    in the log, on a tag page and in the other language.
 
     A page whose language is not the page being rendered is a document with no
     translation yet. It gets a language badge and links to the version that
@@ -34,7 +40,11 @@
     {{- $code := upper $p.Language.Lang }}
     <div class="tabular-row">
         <div class="tabular-meta">
-            <span class="tabular-index">{{ $prefix }}{{ printf "%02d" (add $i 1) }}</span>
+            {{- $all := partialCached "crosslang-pages.html" (dict "ctx" $ctx "section" $p.Section) $p.Section $ctx.Language.Lang }}
+            {{- $n := 0 }}
+            {{- range $j, $q := $all }}{{ if eq $q.TranslationKey $p.TranslationKey }}{{ $n = sub (len $all) $j }}{{ end }}{{ end }}
+            {{- if eq $n 0 }}{{ $n = add $i 1 }}{{ end }}
+            <span class="tabular-index">{{ $prefix }}{{ printf "%02d" $n }}</span>
             {{- if eq $mode "status" }}
                 {{- with $p.Params.status }}<span class="tabular-status">{{ . }}</span>{{ end }}
             {{- else }}

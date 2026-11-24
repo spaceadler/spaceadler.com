@@ -517,103 +517,41 @@ There is no `/favicon.ico`, and a request for one 404s. That is intended. An
 it the one file a browser could cache stale forever; `rel="icon"` with a PNG has
 worked since IE11 and its filename changes whenever the picture does.
 
-## 12. House style — ASD-STE100
+## 12. House style — the author's voice
 
-**The prose on this site is written to ASD-STE100 Issue 9** (Simplified
-Technical English, the ASD controlled language for aerospace documentation). That
-covers page bodies, the front-matter `title` / `summary` / `lede`, and the
-full-sentence strings in `i18n/*.toml`. A new log entry written in ordinary prose
-will read as a different site, so write it in STE from the start.
+**The prose on this site is written in my own voice**, the voice of
+[`content/log/hello-world.en.md`](content/log/hello-world.en.md): first person,
+conversational, long sentences with asides in parentheses, and the odd joke.
+That covers every page body, every log entry and the front-matter `summary` and
+`lede`. A new entry is written the same way from the start.
 
-There are three exceptions, all at the end of this section. They are the only three.
-A fourth one needs the same kind of argument, made in writing, before it ships.
+Until 2026-11-24 the site was written to ASD-STE100 (Simplified Technical
+English), with Hello World and later the log entries as exceptions. STE made the
+standing pages read like a datasheet, so it was dropped everywhere. The
+datasheet look stays in the furniture (spec boxes, the masthead, the
+document-control footer), which is where it belongs.
 
-The rules that do the most work:
+**One part is not in that voice: the CV on `/about/`.** Its entries copy the CV's
+own wording, so the site and the CV say the same thing in the same words.
 
-- **No `-ing` forms.** No gerunds, no present participles. "a blocking sleep"
-  becomes "a sleep function" and "Currently focusing on X" becomes "My current
-  work is X". A past participle used as an adjective is allowed.
-- **Simple tenses only** — simple present, simple past, simple future.
-- **Active voice.** The thing that acts is the subject.
-- **One sentence, one idea.** 25 words maximum for descriptive text, 20 for a
-  procedure.
-- **Keep the articles.** "the state logic", not "state logic".
-- **One term per concept, always.** Do not reach for a synonym for variety; if it
-  is a "layer" on one page it is a "layer" on every page.
-- **No idioms, no metaphors, no jargon.** This is what removed "earn your
-  abstractions", "on the bench", and "a dump of my repositories".
-- Technical names and technical verbs (FPGA, VHDL, state machine, compile) are
-  permitted by the spec and need no simplification.
+What stays, whatever the voice:
 
-Two limits, both deliberate:
-
-- **The German pages cannot conform.** STE100 is an English-only specification.
-  `*.de.md` follows the same discipline so the two languages stay parallel, but
-  that is house style, not conformance — do not claim otherwise.
-- **Word-level conformance is unverified.** The approved-word list is a licensed
-  ASD document. The writing rules above are applied and checked; individual words
-  are not certified against the dictionary. A checker such as HyperSTE would
-  close that gap.
-
-Two further rules, both absolute:
-
+- **Every claim matches the code or the repo it describes**, and numbers are
+  measured or absent. A casual sentence is still a claim.
 - **Never capitalize a `space*` name.** It is `spacetetris`, `spaceadler`,
   `spacebudget`. Not `SpaceTetris`. This holds in page titles, in prose, and in
   the worked examples inside template comments.
 - **No em dashes in user-visible text.** Reword the sentence rather than swap in
-  a comma or a colon and call it done. Code comments in `layouts/` and
-  `hugo.toml` are not published and are exempt.
-
-**Three exceptions, on purpose.**
-
-**1. `introQuote` in `i18n/*.toml`** is Neil Armstrong's Apollo 11 line. It is a
-quotation, and quotations are never rewritten. It does carry one editorial mark:
-"one small step for **[a]** man". The audio evidence for that article is
-genuinely contested, and the bracket is the standard way to show a disputed
-reading instead of quietly picking a side.
-
-**2. `content/log/hello-world.*`** is a personal account, and it is written
-in ordinary English. STE100 is a specification for maintenance documentation: it
-removes idiom, metaphor and the first-person register, which is most of what a
-personal history is made from. The same page in STE states the same facts and
-reads as a list of credentials instead of as a story, which is the one thing the
-site has nowhere else.
-
-Three limits keep that exception contained:
-
-- **The body only.** `title`, `summary` and `tags` stay in STE, because they
-  print in the log index beside fields from documents that do conform.
-- **The two absolute rules below still hold** — no capitalized `space*` names, no
-  em dashes. Those are typography, not controlled language, and the page follows
-  them.
-- **The entry carries a date.** A log entry says what was true on one day, so it
-  never becomes a standing claim that somebody has to maintain. The standing
-  pages — `about`, `status`, home — get no such exception.
-
-`hello-world.de.md` follows the same register, for the reason in §6: the two
-languages stay parallel or neither one is trustworthy.
-
-**3. Every other log entry (`content/log/*`)** is written in the same voice as
-`hello-world`. The owner decided this on 2026-11-23, after the spacetetris
-write-up first went out in STE and read like a datasheet: a log entry is one
-person's account of one piece of work, and the first-person register is what
-makes the log read as a notebook. The limits of exception 2 apply unchanged:
-`title`, `summary` and `tags` stay in STE, the two absolute rules hold, and
-every entry carries a date. What does *not* relax is §0 of the workspace's
-README rules: every claim in an entry still matches the code or the repo it
-describes, and numbers are measured or absent. The standing pages keep STE.
-
-A rough check that catches most violations before a commit:
-
-```bash
-grep -nE '\b[A-Za-z]+ing\b' content/*.en.md content/**/*.en.md   # gerunds
-grep -nE '\b(is|are|was|were) [a-z]+ed\b' content/**/*.en.md     # passive
-```
-
-Both over-report — "engineering" is a technical name, "is not complete" is not
-passive — so read the hits, do not trust the count. Run it on the standing
-pages only: every file in `content/log/` will light up on every line and is
-meant to, so leave them out, or you will train yourself to ignore the output.
+  a comma and call it done. Code comments in `layouts/` and `hugo.toml` are not
+  published and are exempt.
+- **Straight quotes in the source**, `"` and `'`. The Markdown renderer turns
+  them into typographic ones on the page.
+- **The German pages follow the same voice**, for the reason in §6: the two
+  languages stay parallel or neither one is trustworthy.
+- **`introQuote` in `i18n/*.toml` is Neil Armstrong's Apollo 11 line, word for
+  word**, including the bracketed "[a]": the audio evidence for that article is
+  contested, and the bracket is the standard way to show a disputed reading
+  instead of quietly picking a side.
 
 ## 13. The document-control footer
 

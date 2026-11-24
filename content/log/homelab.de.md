@@ -1,7 +1,7 @@
 +++
 title = "homelab: der ganze Server als Textdateien"
 date = 2026-11-23T19:00:00Z
-summary = "Ein Skript und etwa 30 Apps, die einen Raspberry Pi zu einer privaten Cloud machen. Nur Geräte in meinem Tailnet erreichen die Apps, und jede Einstellung steht in einer Textdatei."
+summary = "Wie ein einziges Skript aus einem Raspberry Pi meine eigene private Cloud mit etwa 30 Apps macht, erreichbar von meinen Geräten und von niemandem sonst."
 tags = ["Mission", "Linux", "Docker", "IaC"]
 +++
 
@@ -17,13 +17,7 @@ Für mich läuft es darauf hinaus, dass ich meine Dateien lieber besitze als mie
 
 ## Was das Skript macht
 
-`install.sh` geht jedes Mal dieselben Schritte durch:
-
-1. **Der Host:** Docker, Tailscale und die Firewall (dazu gleich mehr).
-2. **Die Apps:** Du wählst sie aus `containers/catalog.tsv` aus, einer tabulatorgetrennten Datei mit einer Zeile pro App (Ordner, Subdomain, Port, Icon, Name, Kurzbeschreibung). Der Kern wird immer installiert: nginx, Pi-hole, Vaultwarden und der Startbildschirm.
-3. **Die Secrets:** Jedes Passwort und jeder Schlüssel wird auf dem Rechner selbst mit `openssl` erzeugt.
-4. **Die Konfiguration:** Jede App bekommt ihre `.env` und ihre nginx-Route, und Pi-hole bekommt einen einzigen Wildcard-DNS-Eintrag für alle.
-5. **Der Start:** Die Apps fahren hoch, nginx lädt neu, und der Startbildschirm verbindet sich.
+`install.sh` geht jedes Mal dieselben Schritte durch. Zuerst der Host: Docker, Tailscale und die Firewall (dazu gleich mehr). Dann die Apps, die du aus `containers/catalog.tsv` auswählst, einer tabulatorgetrennten Datei mit einer Zeile pro App (Ordner, Subdomain, Port, Icon, Name und eine Kurzbeschreibung); die Kern-Apps werden immer installiert, und das sind nginx, Pi-hole, Vaultwarden und der Startbildschirm. Dann die Secrets, bei denen jedes Passwort und jeder Schlüssel direkt auf dem Rechner mit `openssl` erzeugt wird. Dann die Konfiguration, also bekommt jede App ihre `.env` und ihre nginx-Route, und Pi-hole bekommt einen einzigen Wildcard-DNS-Eintrag, der alle abdeckt. Und zum Schluss fahren die Apps hoch, nginx lädt neu, und der Startbildschirm verbindet sich.
 
 Das Beste daran ist, dass du es jederzeit nochmal laufen lassen kannst. So fügst du eine App hinzu, änderst eine Einstellung oder machst ein Update, und es stoppt oder löscht dabei nie etwas.
 

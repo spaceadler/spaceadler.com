@@ -140,39 +140,19 @@ the argument.
 
 ## 5. The discipline extends to the words
 
-The prose is written to **ASD-STE100 Issue 9**, the controlled English used for
-aerospace maintenance documentation: simple tenses, active voice, no gerunds, one
-term for one concept, twenty-five words to a sentence, no idiom.
+The words were written to ASD-STE100 (the controlled English of aerospace
+maintenance manuals) until 2026-11-24, to match a layout that follows a 1975
+standards manual and a page structure that follows a datasheet. It held together
+visually, but it made every page read like a datasheet too, and Hello World, the
+one page written in my own voice, was the only one that sounded like me. So the
+rule flipped: the prose is in my own voice everywhere now, and the datasheet
+stays in the furniture (the spec boxes, the masthead, the document-control
+footer).
 
-So the layout follows a 1975 standards manual, the page structure follows a
-datasheet, and the language follows an aerospace writing standard. It is not a
-NASA skin over ordinary writing — it is the same practice applied at three
-levels, which is why it reads as coherent rather than as pastiche.
-
-It costs something, and the cost was accepted knowingly. "Earn abstractions
-before relying on them" is a metaphor and a phrasal verb, so it became "know each
-layer before you use it", and eventually just "Welcome!". Controlled language has
-no room for aphorism. See README §12 for the rules and the two limits — STE100
-is English-only, so the German pages follow the same discipline without being
-able to conform to a specification that does not exist for German.
-
-One page departs from it, and the departure is the point. `/telemetry/hello-world/`
-is a personal account of how I arrived at this work, and it is written in ordinary
-English. The reason is the one that put it in telemetry rather than on `/about/`:
-controlled language has no room for aphorism, and it has still less room for a
-story. STE removes idiom, metaphor and the first person, which is most of what a
-personal history is made from — the page would keep every fact and lose the thing
-that made the facts worth reading.
-
-What keeps that from being a hole in §5 is that it is contained and it is
-declared. The body departs; `title`, `summary` and `tags` still conform, because
-they print in the index beside documents that do. The two typographic rules still
-hold. And the entry is dated, so it claims one day rather than claiming forever —
-which is why a standing page could never take the same exemption. README §12
-records it in full. An undeclared exception would be the failure; a declared one
-is just a second rule.
-
----
+What survived from the old discipline is the part that was never about grammar.
+Every claim matches the code it describes, numbers are measured or absent, a
+`space*` name is never capitalized, and there are no em dashes in anything a
+visitor reads. The CV on `/about/` keeps the CV's own wording. See README §12.
 
 ## 6. Honesty is a design constraint
 
@@ -281,7 +261,7 @@ In order:
    alignment? See §2.
 5. **If it prints a value, is that value true and does it change?** A constant in
    an instrument field is decoration. See §6.
-6. **Write it in STE.** See §5.
+6. **Write it in my voice, and make every claim match the code.** See §5.
 
 The shortest version of all of it: **this site is a document, not a page, and it
 is expected to behave like an instrument that means what it says.**

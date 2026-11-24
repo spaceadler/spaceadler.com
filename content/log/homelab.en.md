@@ -1,7 +1,7 @@
 +++
 title = "homelab: The Whole Server as Text Files"
 date = 2026-11-23T19:00:00Z
-summary = "One script and about 30 apps that make a Raspberry Pi into a private cloud. Only devices on my tailnet can reach the apps, and every setting is in a text file."
+summary = "How one script turns a Raspberry Pi into my own private cloud of about 30 apps, reachable from my devices and nobody else's."
 tags = ["Mission", "Linux", "Docker", "IaC"]
 +++
 
@@ -17,13 +17,7 @@ For me it comes down to owning my files instead of renting them. Photos, music, 
 
 ## What the script does
 
-`install.sh` goes through the same steps every time:
-
-1. **The host:** Docker, Tailscale and the firewall (more on that below).
-2. **The apps:** you pick them from `containers/catalog.tsv`, one tab-separated row per app (folder, subdomain, port, icon, name, one-line description). Core is always installed: nginx, Pi-hole, Vaultwarden and the home screen.
-3. **The secrets:** every password and key is generated on the machine with `openssl`.
-4. **The config:** each app gets its `.env` and its nginx route, and Pi-hole gets one wildcard DNS record for all of them.
-5. **The start:** the apps come up, nginx reloads, and the home screen connects.
+`install.sh` goes through the same steps every time. First the host: Docker, Tailscale and the firewall (more on that below). Then the apps, which you pick from `containers/catalog.tsv`, a tab-separated file with one row per app (folder, subdomain, port, icon, name and a one-line description); the core ones always get installed, and that's nginx, Pi-hole, Vaultwarden and the home screen. Then the secrets, where every password and key gets generated right there on the machine with `openssl`. Then the config, so each app gets its `.env` and its nginx route, and Pi-hole gets one wildcard DNS record that covers all of them. And finally the apps come up, nginx reloads, and the home screen connects.
 
 The best part is that you can run it again whenever you want. It's how you add an app, change a setting or update, and it never stops or deletes anything.
 

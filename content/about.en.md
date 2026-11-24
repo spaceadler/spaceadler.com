@@ -2,7 +2,7 @@
 title = "About"
 date = 2026-11-23T18:00:00Z
 draft = false
-summary = "I am a computer engineering student focused on bare-metal hardware and software development."
+summary = "I'm a computer engineering student, and my favourite kind of work is bare-metal, right where the hardware and the software meet."
 # /hardware/ was its own page until 2026-11-23. It is the Desk box below now.
 aliases = ["/hardware/", "/flight-hardware/"]
 # The OPERATING ENVELOPE describes a person, not a document, and must match

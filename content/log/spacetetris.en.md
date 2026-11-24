@@ -1,7 +1,7 @@
 +++
 title = "spacetetris: A Power of 10 Audit"
 date = 2026-11-23T18:00:00Z
-summary = "Tetris in C as a deterministic state machine, with zero dynamic memory and decoupled I/O. It follows MISRA C:2012 and the JPL Power of 10 rules."
+summary = "My Tetris in C, audited rule by rule against MISRA C:2012 and NASA JPL's Power of 10 and rebuilt to follow them: a deterministic state machine with zero dynamic memory and decoupled I/O."
 # Was /missions/spacetetris/ until the Log replaced Missions and Telemetry.
 aliases = ["/missions/spacetetris/"]
 tags = ["Mission", "C", "MISRA"]
@@ -93,7 +93,7 @@ That's 2,160,000 ticks, which means that after ten hours spacetetris just quits 
 
 ## Build and checks
 
-There's no build system, just a compiler call that reads its options from a response file (`gcc @gcc-strict.flags`). For clang, that file is basically `-Weverything`. gcc has no such switch, so `gcc-strict.flags` turns on every C warning gcc 12 reports as disabled under `-Wall -Wextra` (64 of them), each leveled warning at its maximum, on top of `-std=c99 -pedantic-errors -Werror -O2`. It also sets two budgets I borrowed from flight software: no stack frame over 512 bytes (`-Wstack-usage=512`), and no object over 1 KB. Both compilers build the Linux and RTOS configurations with zero warnings, at `-O2` and at `-O0` (the Windows one is only syntax-checked).
+There's no build system at all, just one compiler call that reads its options from a file (`gcc @gcc-strict.flags`). For clang that's easy, because clang has `-Weverything`, which turns on literally every warning it has. gcc doesn't have a switch like that, so `gcc-strict.flags` does it the long way: it turns on every C warning that gcc 12 itself reports as off under `-Wall -Wextra` (64 of them, according to `gcc -Q --help=warnings`), cranks every leveled warning up to its maximum, and puts `-std=c99 -pedantic-errors -Werror -O2` on top. I also borrowed two budgets from flight software while I was at it: no stack frame bigger than 512 bytes (`-Wstack-usage=512`), and no object bigger than 1 KB. With all of that on, both compilers build the Linux and RTOS versions with zero warnings, at `-O2` and at `-O0` (the Windows one is only syntax-checked so far).
 
 A few warnings are switched off on purpose, and each one is written out as an explicit `-Wno-...` so nobody (me included) mistakes it for one I forgot. My favourite is clang's `-Wcovered-switch-default`: MISRA 16.4 wants a `default` in every `switch`, gcc's `-Wswitch-default` wants the same thing, and clang's warning wants the exact opposite, so no code on earth satisfies all three. `-Wswitch-enum` stays on in both compilers and still catches a forgotten enum case.
 

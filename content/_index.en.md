@@ -17,8 +17,8 @@ This site covers projects and ideas revolving around real-time embedded architec
 
 Little tour for you to know how to find your way around:
 
-[Log]({{< relref "/log" >}}) is my engineering notebook. The first tag on each entry shows the type of entry. A Mission is a finished project, with its architecture, its limits and its compromises. An RFC is a design that is not final. A Note is any other entry.
+[Log]({{< relref "/log" >}}) is basically my engineering notebook. The first tag on each entry tells you what it is: a Mission is a finished project, written up with how it works, where its limits are and what I had to compromise on to get there, an RFC is a design I'm still making up my mind about, and a Note is everything else (like [Hello World]({{< relref "/log/hello-world" >}}), which is how I ended up here in the first place).
 
-[Status]({{< relref "/status" >}}) shows my current technical focus and a dated record of my tasks.
+[Status]({{< relref "/status" >}}) is what I'm working on right now, plus a dated list of everything I've finished so far.
 
-[About]({{< relref "/about" >}}) has my CV, the hardware and the tools that I use every day, and my contact information.
+[About]({{< relref "/about" >}}) has my CV, the gear and tools I use every day, and how to reach me.

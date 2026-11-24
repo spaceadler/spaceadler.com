@@ -2,7 +2,7 @@
 title = "Über mich"
 date = 2026-11-23T18:00:00Z
 draft = false
-summary = "Ich bin Student der technischen Informatik mit Schwerpunkt auf Bare-Metal-Hardware- und Softwareentwicklung."
+summary = "Ich studiere technische Informatik, und am liebsten arbeite ich Bare-Metal, genau da, wo Hardware und Software aufeinandertreffen."
 # /hardware/ war bis 2026-11-23 eine eigene Seite. Jetzt ist es die Box
 # "Arbeitsplatz" unten.
 aliases = ["/hardware/", "/flight-hardware/"]

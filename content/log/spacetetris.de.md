@@ -1,7 +1,7 @@
 +++
 title = "spacetetris: ein Power-of-10-Audit"
 date = 2026-11-23T18:00:00Z
-summary = "Tetris in C als deterministischer Zustandsautomat, ohne dynamischen Speicher und mit entkoppelter I/O. Er folgt MISRA C:2012 und den JPL-Power-of-10-Regeln."
+summary = "Mein Tetris in C, Regel für Regel gegen MISRA C:2012 und NASA JPLs Power of 10 geprüft und so neu gebaut, dass es ihnen folgt: ein deterministischer Zustandsautomat ohne dynamischen Speicher und mit entkoppelter I/O."
 # War /missions/spacetetris/, bis das Logbuch Missionen und Telemetrie ersetzt hat.
 aliases = ["/missions/spacetetris/"]
 tags = ["Mission", "C", "MISRA"]
@@ -93,7 +93,7 @@ Das sind 2.160.000 Ticks, das heißt, nach zehn Stunden beendet sich spacetetris
 
 ## Build und Prüfungen
 
-Es gibt kein Build-System, nur einen Compiler-Aufruf, der seine Optionen aus einer Response-Datei liest (`gcc @gcc-strict.flags`). Für clang steht in dieser Datei im Grunde nur `-Weverything`. gcc hat keinen solchen Schalter, deshalb schaltet `gcc-strict.flags` jede C-Warnung ein, die gcc 12 unter `-Wall -Wextra` als deaktiviert meldet (64 Stück), jede abgestufte Warnung auf ihrer höchsten Stufe, zusätzlich zu `-std=c99 -pedantic-errors -Werror -O2`. Dazu kommen zwei Budgets, die ich mir aus der Flugsoftware geliehen habe: kein Stack-Frame über 512 Byte (`-Wstack-usage=512`) und kein Objekt über 1 KB. Beide Compiler bauen die Linux- und die RTOS-Konfiguration ohne eine einzige Warnung, bei `-O2` und bei `-O0` (die Windows-Konfiguration ist nur syntaxgeprüft).
+Es gibt überhaupt kein Build-System, nur einen einzigen Compiler-Aufruf, der seine Optionen aus einer Datei liest (`gcc @gcc-strict.flags`). Für clang ist das einfach, weil clang `-Weverything` hat, was wortwörtlich jede Warnung einschaltet, die es kennt. gcc hat so einen Schalter nicht, also macht `gcc-strict.flags` es auf die lange Tour: Es schaltet jede C-Warnung ein, die gcc 12 selbst unter `-Wall -Wextra` als aus meldet (64 Stück, laut `gcc -Q --help=warnings`), dreht jede abgestufte Warnung auf ihre höchste Stufe und packt `-std=c99 -pedantic-errors -Werror -O2` obendrauf. Wo ich schon dabei war, habe ich mir auch noch zwei Budgets aus der Flugsoftware geliehen: kein Stack-Frame größer als 512 Byte (`-Wstack-usage=512`) und kein Objekt größer als 1 KB. Mit all dem bauen beide Compiler die Linux- und die RTOS-Version ohne eine einzige Warnung, bei `-O2` und bei `-O0` (die Windows-Version ist bisher nur syntaxgeprüft).
 
 Ein paar Warnungen sind absichtlich aus, und jede steht als explizites `-Wno-...` da, damit niemand (mich eingeschlossen) sie für vergessen hält. Mein Liebling ist clangs `-Wcovered-switch-default`: MISRA 16.4 will in jedem `switch` ein `default`, die gcc-Warnung `-Wswitch-default` will genau dasselbe, und clangs Warnung will exakt das Gegenteil, also erfüllt kein Code der Welt alle drei. `-Wswitch-enum` bleibt in beiden Compilern an und fängt einen vergessenen Enum-Fall trotzdem ab.
 
