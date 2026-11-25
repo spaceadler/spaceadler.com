@@ -102,7 +102,7 @@ rows = [
 ### Auszeichnungen und Ehrungen
 
 <div class="tabular-list">
-{{< cv-entry date="Nov. 2026" title="Studentischer Gutachter, ASIIN-Akkreditierungsverfahren" note="ASIIN e.V." >}}
+{{< cv-entry title="Studentischer Gutachter, ASIIN-Akkreditierungsverfahren" note="ASIIN e.V." >}}
 - Zusammen mit Professoren die Informatik-Bachelor- und Masterstudiengänge einer Universität in Gesprächen vor Ort begutachtet.
 {{< /cv-entry >}}
 

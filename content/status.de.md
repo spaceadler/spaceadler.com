@@ -14,7 +14,6 @@ statusLabel = "currentFocus"
 - [x] 2026-11-18: Mit einem Partner eine C-Schleife, die führende Nullen zählt, gegen die Befehle CLZ/LZCNT gemessen (NLZ3000, ein Kursprojekt) und dann den Assembler-Code von gcc gelesen, um den Unterschied von 48x zu 20x zu verstehen.
 - [x] 2026-11-18: GHDL-Testbenches für das UART-Sendemodul, den Zustandsautomaten-Zähler und den Volladdierer hinzugefügt.
 - [x] 2026-11-15: spacetetris v2 fertig gemacht, neu gebaut nach MISRA C:2012 und den JPL-Power-of-10-Regeln, nachdem ich v1 Regel für Regel dagegen geprüft hatte.
-- [x] 2026-11-12: Als studentischer Gutachter in einem ASIIN-Akkreditierungsverfahren die Informatik-Bachelor- und Masterstudiengänge einer Universität begutachtet.
 - [x] 2026-10-17: adlerOS aus dem Homelab in ein eigenes Repo umgezogen, damit es auf jedem Docker-Host läuft.
 - [x] 2026-09-02: Gold beim Collegiate Programming Contest meiner Universität gewonnen, und mein Team hat sich für den nationalen Wettbewerb qualifiziert.
 - [x] 2026-09-01: Einen Job im Vertrieb für ein Schweizer KI-Startup angefangen, mit Kaltakquise bei Unternehmen im DACH-Raum, auf Deutsch.

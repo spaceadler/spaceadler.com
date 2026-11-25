@@ -102,7 +102,7 @@ rows = [
 ### Honours and Awards
 
 <div class="tabular-list">
-{{< cv-entry date="Nov 2026" title="Student Expert, ASIIN Accreditation Panel" note="ASIIN e.V." >}}
+{{< cv-entry title="Student Expert, ASIIN Accreditation Panel" note="ASIIN e.V." >}}
 - Audited a university's CS B.Sc./M.Sc. programmes alongside professors via on-site interviews.
 {{< /cv-entry >}}
 
