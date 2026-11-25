@@ -41,7 +41,7 @@ defaultContentLanguageInSubdir = true
     title = 'spaceadler'
     weight = 1
     [languages.en.params]
-      description = "Avionics · Hardware-Software Codesign · Systems Engineering"
+      description = "Avionics · Hardware-Software Codesign"
 
   [languages.de]
     languageCode = 'de-DE'
@@ -50,7 +50,7 @@ defaultContentLanguageInSubdir = true
     title = 'spaceadler'
     weight = 2
     [languages.de.params]
-      description = "Avionik · Hardware-Software-Codesign · Systems Engineering"
+      description = "Avionik · Hardware-Software-Codesign"
 
 [params]
   # The degree, not the institution. A university name is a structured, filterable
@@ -58,7 +58,7 @@ defaultContentLanguageInSubdir = true
   # portfolio reader nothing, and it removes the one string on this site that
   # turns a search into a single result. The full institution belongs in the CV that goes
   # to an employer, which is the only place it does any work.
-  description = "Avionics · Hardware-Software Codesign · Systems Engineering"
+  description = "Avionics · Hardware-Software Codesign"
 
   # Printed in the masthead sub-strip.
   docId = "SA-001"
