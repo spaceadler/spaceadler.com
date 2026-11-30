@@ -1,9 +1,7 @@
-# The CVs are served for people, not for indexes. They are truncated on purpose,
-# but a PDF in a search cache outlives any decision to change it, so keep them
-# out of the index rather than relying on nobody looking.
+# Crawling is allowed, but the content signal asks for no search or AI-training
+# use, and the AI crawlers below are turned away outright.
 User-agent: *
 Content-signal: search=no, ai-train=no, use=reference
-Disallow: /files/
 Allow: /
 
 User-agent: Amazonbot

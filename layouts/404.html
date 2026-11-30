@@ -1,9 +1,9 @@
 {{/*
     404.html — served when nginx is told to. Hugo emits this at /404.html and,
     because defaultContentLanguageInSubdir is on, at /en/404.html and
-    /de/404.html as well. See README §17 for the one Nginx Proxy Manager
-    directive that makes it fire; without it nginx serves its own grey default
-    and this file is never reached.
+    /de/404.html as well. nginx/static.conf points error_page at the English
+    one; without that line nginx serves its own grey default and this file is
+    never reached.
 
     "Loss of signal" is real NASA phraseology, not a disaster reference: LOS is
     the routine call for a spacecraft passing out of contact with the ground.

@@ -1,6 +1,6 @@
 # The Hugo toolchain, nothing else. This image does not serve the site — it
-# builds it. Nginx Proxy Manager serves the output directly, so a second nginx
-# inside a container was one hop of nothing.
+# builds it into ./public, and the `web` service in docker-compose.yml serves
+# that with nginx.
 #
 # The site is mounted rather than COPYed, so editing content needs no rebuild:
 # the image is a tool, not a package. Rebuild it only to move Hugo versions.

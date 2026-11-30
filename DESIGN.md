@@ -36,7 +36,7 @@ Neither reference is followed to the letter. See §7.
 
 ## 2. The four house rules
 
-These are stated at the top of `static/css/style.css`, which is the right place
+These are stated at the top of `assets/css/style.css`, which is the right place
 for them. They are repeated here with the reasoning attached.
 
 ### Helvetica is the historically correct face
@@ -65,7 +65,7 @@ code block than the entire rest of the site uses.
 Nothing floats or centres arbitrarily. A two-column grid — a 210px metadata rail
 and the content beside it — governs every document page.
 
-Pages with no rail keep the column anyway. `/hardware/` and `/status/` leave
+Pages with no rail keep the column anyway. A page with `hideSpec = true` leaves
 column one empty rather than spanning both, so the left edge of the prose is in
 the same place on every page of the site. A page without a spec box should read
 as the same layout minus a box, not as a different layout.
@@ -91,9 +91,9 @@ site falls out of that one idea:
 |---|---|
 | The specification box | a datasheet's absolute-maximum-ratings table, built from front matter |
 | `SHEET · READING · BUILD DATE · ORIGIN` | the document-control block in the footer |
-| `ISSUE DATE` | when this sheet was issued, from the file's last commit |
+| `ISSUE DATE` | when this sheet was issued, from its front-matter date |
 | `DOCUMENT SA-001` | the document identifier, printed once in the masthead |
-| `MSN-01` | part numbering on the mission index |
+| `01` | entry numbering on the log index, oldest first |
 | `DOCUMENT` / `INDEX` / `HOME` | the eyebrow: a standing sheet, a listing of sheets, or the front of the set |
 | `SIGNAL LOST` | the 404. Real comms phraseology for loss of contact |
 | `OPERATING ENVELOPE` | the spec box on `/` and `/about/`, which describe a person rather than a document |
@@ -165,8 +165,9 @@ be an instrument, every field on it is a claim.**
 - `BUILD DATE` is named literally, because it is the date of the build and moves
   on every rebuild, and calling it anything softer would have implied it meant
   something about the content.
-- `ISSUE DATE` reads the file's last commit, so a sheet dates itself instead of
-  being kept honest by hand.
+- `ISSUE DATE` reads the front-matter date today. With `enableGitInfo = true`
+  in `hugo.toml` it reads the file's last commit instead, so a sheet dates
+  itself.
 - The specification box refuses to render when it would have no rows, rather than
   printing a titled empty rectangle.
 - The 404 uses `LOSS OF SIGNAL`, which is routine phraseology. Apollo 1,
@@ -195,7 +196,7 @@ Faithfulness is not the goal; the fourth house rule outranks it.
 
 ## 8. The system, concretely
 
-Tokens live in `:root` in `static/css/style.css`. Change them there, never
+Tokens live in `:root` in `assets/css/style.css`. Change them there, never
 inline.
 
 ### Colour
