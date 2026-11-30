@@ -1,0 +1,36 @@
+{{/*
+    projects.html — the Projects page. The cards come from data/projects.json,
+    one file for both languages: each project has an en and a de title and
+    description, a small inline-SVG drawing, and its links. A link is either
+    {"writeup": "<slug>"}, which points at that log entry in the current
+    language, or {"label": ..., "url": ...} for anything else.
+*/}}
+{{ define "main" }}
+{{- $lang := .Language.Lang }}
+<section class="intro">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</section>
+
+{{- range hugo.Data.projects.groups }}
+<section class="index">
+    <h2 class="index-heading">{{ index .title $lang }}</h2>
+    <div class="card-grid">
+        {{- range .items }}
+        <article class="card">
+            <div class="card-art" aria-hidden="true"><svg viewBox="0 0 160 100">{{ .art | safeHTML }}</svg></div>
+            <h3>{{ index .title $lang }}</h3>
+            <p>{{ index .desc $lang }}</p>
+            <p class="card-links">
+                {{- range .links }}
+                {{- with .writeup }}<a href="{{ (printf "log/%s/" .) | relLangURL }}">{{ i18n "writeUp" }}</a>
+                {{- else }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}
+                {{- end }}
+            </p>
+        </article>
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+{{ end }}

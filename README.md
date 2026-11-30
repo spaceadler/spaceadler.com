@@ -8,7 +8,7 @@
 
 ## Overview
 
-The site is a log of long technical write-ups: finished projects (Mission), designs still being decided (RFC) and everything else (Note). Every template in `layouts/` is hand-written (`theme = ''` in `hugo.toml`), and a page makes no request to anyone else's server: no webfont, no CDN, no analytics, no JavaScript framework. It has two tabs, Log and About. [DESIGN.md](DESIGN.md) has the reasoning behind the look; this file is the mechanics.
+The site is a log of long technical write-ups: finished projects (Mission), designs still being decided (RFC) and everything else (Note). Every template in `layouts/` is hand-written (`theme = ''` in `hugo.toml`), and a page makes no request to anyone else's server: no webfont, no CDN, no analytics, no JavaScript framework. It has three tabs: Log, Projects (every project as a card with a small drawing) and About. [DESIGN.md](DESIGN.md) has the reasoning behind the look; this file is the mechanics.
 
 ## Architecture
 
@@ -29,11 +29,14 @@ The image is the toolchain, not the site: the source is bind-mounted, so a conte
 ```text
 content/                 the words, one file per language side by side
   _index.{en,de}.md      home: a short intro above the list of entries
+  projects.{en,de}.md    intro for the Projects page; the cards come from data/
   about.{en,de}.md       who writes this, and the contact block
   log/                   the write-ups (Mission, RFC, Note)
+data/projects.json       every project card: en/de title and text, drawing, links
 i18n/{en,de}.toml        every UI string that isn't page content
 layouts/                 all templates, hand-written
   _default/baseof.html   header, footer, and the site's only script
+  _default/projects.html renders data/projects.json as the Projects page
   _markup/               render hooks for code blocks and tables
   partials/              entry list, cross-language page list
   shortcodes/            contact · diagram · figure-spec
@@ -75,7 +78,9 @@ The prose is written in my own voice, the one in `content/log/homelab.en.md`. Wh
 | Code fences | Get a header strip and a copy button. `` ```c {file="tetris.h"} `` names the file in the strip. |
 | Tables | Get a scroll wrapper, and a header row that is entirely empty is dropped. |
 
-The header has the two tabs, an `EN`/`DE` switch (plain links to this page's translation, so it works without JavaScript) and a theme button that cycles System, Light and Dark and remembers the choice. The footer links each page to its own source file on GitHub (`origin` in `hugo.toml`; `origin = ""` removes the link) and to the RSS feed.
+A new project is one entry in `data/projects.json`: a `title` and a `desc` in `en` and `de`, an `art` string of SVG drawn with the same token classes as the diagrams (`ink`, `acc`, `stroke`, `dash`…), and `links`, where `{"writeup": "<slug>"}` points at that log entry in the reader's language.
+
+The header has the three tabs, an `EN`/`DE` switch (plain links to this page's translation, so it works without JavaScript) and a theme button that cycles System, Light and Dark and remembers the choice. The footer links each page to its own source file on GitHub (`origin` in `hugo.toml`; `origin = ""` removes the link) and to the RSS feed.
 
 ## What a clone doesn't contain
 

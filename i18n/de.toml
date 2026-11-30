@@ -3,6 +3,7 @@
 # Hugo ohne Warnung auf Englisch zurück.
 
 navLog          = "Logbuch"
+navProjects     = "Projekte"
 navAbout        = "Über mich"
 navTags         = "Schlagwörter"
 navPrimaryLabel = "Hauptnavigation"
@@ -17,6 +18,7 @@ latestLog    = "Logbuch"
 emptySection = "Hier ist noch nichts."
 emptyLog     = "Das Logbuch hat noch keine Einträge."
 readingTime  = "{{ . }} Min. Lesezeit"
+writeUp      = "Bericht"
 
 translationOnly      = "nur {{ . }}"
 translationOnlyTitle = "Noch nicht übersetzt. Der Link öffnet die Fassung auf {{ . }}."

@@ -3,6 +3,7 @@
 # falls back to English with no warning.
 
 navLog          = "Log"
+navProjects     = "Projects"
 navAbout        = "About"
 navTags         = "Tags"
 navPrimaryLabel = "Primary"
@@ -17,6 +18,7 @@ latestLog    = "Log"
 emptySection = "Nothing here yet."
 emptyLog     = "The log has no entries yet."
 readingTime  = "{{ . }} min read"
+writeUp      = "Write-up"
 
 # An entry that exists in one language only is listed in both, marked, and
 # linked to the version that does exist.

@@ -1,0 +1,346 @@
+{
+ "groups": [
+  {
+   "key": "gHw",
+   "title": {
+    "en": "Hardware",
+    "de": "Hardware"
+   },
+   "items": [
+    {
+     "key": "n2t",
+     "title": {
+      "en": "nand2tetris",
+      "de": "nand2tetris"
+     },
+     "desc": {
+      "en": "A complete 16-bit computer in HDL, from a single NAND gate up to the CPU.",
+      "de": "Ein kompletter 16-Bit-Computer in HDL, von einem einzelnen NAND-Gatter bis zur CPU."
+     },
+     "art": "<path class=\"stroke\" d=\"M30 38 H60 M30 62 H60 M60 26 H82 A24 24 0 0 1 82 74 H60 Z\"/><circle class=\"stroke\" cx=\"111\" cy=\"50\" r=\"5\"/><path class=\"stroke-acc\" d=\"M116 50 H138\"/>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/nand2tetris"
+      }
+     ]
+    },
+    {
+     "key": "uart",
+     "title": {
+      "en": "UART TX",
+      "de": "UART TX"
+     },
+     "desc": {
+      "en": "A UART transmitter in VHDL on my Cyclone II: 50 MHz in, 115,200 baud out.",
+      "de": "Ein UART-Sender in VHDL auf meinem Cyclone II: 50 MHz rein, 115.200 Baud raus."
+     },
+     "art": "<path class=\"stroke\" d=\"M14 36 H34 V64\"/><path class=\"stroke-acc\" d=\"M34 64 H52 V36\"/><path class=\"stroke\" d=\"M52 36 H64 V64 H76 V36 H100 V64 H112 V36 H124 V64 H136 V36 H146\"/><text class=\"caption\" x=\"43\" y=\"82\" text-anchor=\"middle\">start</text>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/UART_TX"
+      }
+     ]
+    },
+    {
+     "key": "moore",
+     "title": {
+      "en": "Moore counters",
+      "de": "Moore-Zähler"
+     },
+     "desc": {
+      "en": "Two Moore machines sharing one bank of three LEDs: one counts up from 0 to 7, then hands off to one that counts back down.",
+      "de": "Zwei Moore-Automaten teilen sich drei LEDs: Einer zählt von 0 bis 7 hoch und übergibt dann an einen, der wieder herunterzählt."
+     },
+     "art": "<circle class=\"stroke\" cx=\"55\" cy=\"42\" r=\"10\"/><circle class=\"acc\" cx=\"80\" cy=\"42\" r=\"10\"/><circle class=\"stroke\" cx=\"105\" cy=\"42\" r=\"10\"/><text class=\"caption\" x=\"80\" y=\"78\" text-anchor=\"middle\">0 → 7 → 0</text>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/state-machine-counter"
+      }
+     ]
+    },
+    {
+     "key": "adder",
+     "title": {
+      "en": "Full adder",
+      "de": "Volladdierer"
+     },
+     "desc": {
+      "en": "My first synthesis on the Cyclone II: a full adder, from jumper wires to three LEDs.",
+      "de": "Meine erste Synthese auf dem Cyclone II: ein Volladdierer, von den Jumper-Kabeln bis zu drei LEDs."
+     },
+     "art": "<path class=\"stroke\" d=\"M30 36 H58 M30 50 H58 M30 64 H58 M102 60 H130\"/><rect class=\"stroke\" x=\"58\" y=\"24\" width=\"44\" height=\"52\" rx=\"3\"/><path class=\"stroke-acc\" d=\"M102 40 H130\"/><text class=\"code-text\" x=\"80\" y=\"56\" text-anchor=\"middle\">Σ</text>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/vHDL-mini-project"
+      }
+     ]
+    },
+    {
+     "key": "eagle",
+     "title": {
+      "en": "EAGLE",
+      "de": "EAGLE"
+     },
+     "desc": {
+      "en": "An architecture study for a fault-tolerant flight computer on a FlatSat. Docs only so far.",
+      "de": "Eine Architekturstudie für einen fehlertoleranten Flugcomputer auf einem FlatSat. Bisher nur Dokumentation."
+     },
+     "art": "<path class=\"dash-acc\" d=\"M20 86 Q80 -10 140 86\"/><path class=\"ink\" d=\"M80 26 l6 12 v18 h-12 v-18 z\"/><path class=\"acc\" d=\"M76 56 h8 l-4 9 z\"/><path class=\"stroke\" d=\"M12 86 H148\"/>",
+     "links": [
+      {
+       "label": "Docs",
+       "url": "https://github.com/spaceadler/EAGLE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gSw",
+   "title": {
+    "en": "Software close to the metal",
+    "de": "Software nah an der Hardware"
+   },
+   "items": [
+    {
+     "key": "tetris",
+     "title": {
+      "en": "spacetetris",
+      "de": "spacetetris"
+     },
+     "desc": {
+      "en": "Tetris in C, audited rule by rule against MISRA C:2012 and NASA JPL's Power of 10, then rebuilt to follow them.",
+      "de": "Tetris in C, Regel für Regel gegen MISRA C:2012 und die Power of 10 vom JPL der NASA geprüft und dann so neu gebaut, dass es ihnen folgt."
+     },
+     "art": "<g class=\"ink\"><rect x=\"40\" y=\"70\" width=\"12\" height=\"12\"/><rect x=\"52\" y=\"70\" width=\"12\" height=\"12\"/><rect x=\"64\" y=\"70\" width=\"12\" height=\"12\"/><rect x=\"64\" y=\"58\" width=\"12\" height=\"12\"/><rect x=\"88\" y=\"70\" width=\"12\" height=\"12\"/><rect x=\"100\" y=\"70\" width=\"12\" height=\"12\"/><rect x=\"88\" y=\"58\" width=\"12\" height=\"12\"/><rect x=\"100\" y=\"58\" width=\"12\" height=\"12\"/><rect x=\"112\" y=\"70\" width=\"12\" height=\"12\"/></g><g class=\"acc\"><rect x=\"70\" y=\"18\" width=\"12\" height=\"12\"/><rect x=\"82\" y=\"18\" width=\"12\" height=\"12\"/><rect x=\"82\" y=\"30\" width=\"12\" height=\"12\"/><rect x=\"94\" y=\"30\" width=\"12\" height=\"12\"/></g><path class=\"dash\" d=\"M88 46 V54\"/>",
+     "links": [
+      {
+       "writeup": "spacetetris"
+      },
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/spacetetris"
+      }
+     ]
+    },
+    {
+     "key": "nlz",
+     "title": {
+      "en": "NLZ3000",
+      "de": "NLZ3000"
+     },
+     "desc": {
+      "en": "A loop against a single instruction: 48 times faster on Arm, only 20 on x86, and the reason was in the assembly.",
+      "de": "Eine Schleife gegen einen einzigen Befehl: auf Arm 48-mal schneller, auf x86 nur 20-mal, und der Grund steckte im Assembler-Code."
+     },
+     "art": "<text class=\"bits\" x=\"80\" y=\"46\" text-anchor=\"middle\"><tspan class=\"acc\">0000000</tspan><tspan class=\"ink\">101101</tspan></text><text class=\"caption\" x=\"80\" y=\"72\" text-anchor=\"middle\">clz(x) = 7</text>",
+     "links": [
+      {
+       "writeup": "nlz3000"
+      },
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/nlz3000"
+      }
+     ]
+    },
+    {
+     "key": "wav",
+     "title": {
+      "en": "embeddedwav",
+      "de": "embeddedwav"
+     },
+     "desc": {
+      "en": "A WAV file written byte by byte in C: a hand-built 44-byte header, then a frequency sweep, with no audio library.",
+      "de": "Eine WAV-Datei, Byte für Byte in C geschrieben: ein selbst gebauter 44-Byte-Header, dann ein Frequenz-Sweep, ganz ohne Audio-Bibliothek."
+     },
+     "art": "<path class=\"wave\" d=\"M20.0,50.0 L20.5,49.0 L21.0,47.9 L21.5,46.8 L22.0,45.7 L22.5,44.6 L23.0,43.5 L23.5,42.3 L24.0,41.2 L24.5,40.0 L25.0,38.9 L25.5,37.7 L26.0,36.6 L26.5,35.5 L27.0,34.3 L27.5,33.3 L28.0,32.2 L28.5,31.2 L29.0,30.2 L29.5,29.3 L30.0,28.4 L30.5,27.6 L31.0,26.8 L31.5,26.1 L32.0,25.5 L32.5,25.0 L33.0,24.6 L33.5,24.3 L34.0,24.1 L34.5,24.0 L35.0,24.0 L35.5,24.2 L36.0,24.5 L36.5,24.9 L37.0,25.4 L37.5,26.1 L38.0,26.9 L38.5,27.9 L39.0,29.0 L39.5,30.2 L40.0,31.6 L40.5,33.1 L41.0,34.8 L41.5,36.5 L42.0,38.4 L42.5,40.3 L43.0,42.4 L43.5,44.5 L44.0,46.7 L44.5,49.0 L45.0,51.3 L45.5,53.6 L46.0,55.9 L46.5,58.1 L47.0,60.4 L47.5,62.5 L48.0,64.6 L48.5,66.6 L49.0,68.4 L49.5,70.1 L50.0,71.6 L50.5,72.9 L51.0,74.0 L51.5,74.9 L52.0,75.5 L52.5,75.9 L53.0,76.0 L53.5,75.8 L54.0,75.3 L54.5,74.6 L55.0,73.5 L55.5,72.2 L56.0,70.5 L56.5,68.7 L57.0,66.5 L57.5,64.2 L58.0,61.6 L58.5,58.9 L59.0,56.0 L59.5,53.0 L60.0,50.0 L60.5,46.9 L61.0,43.9 L61.5,40.9 L62.0,38.0 L62.5,35.3 L63.0,32.8 L63.5,30.5 L64.0,28.5 L64.5,26.8 L65.0,25.5 L65.5,24.6 L66.0,24.1 L66.5,24.0 L67.0,24.4 L67.5,25.2 L68.0,26.5 L68.5,28.2 L69.0,30.3 L69.5,32.7 L70.0,35.6 L70.5,38.7 L71.0,42.0 L71.5,45.5 L72.0,49.2 L72.5,52.9 L73.0,56.5 L73.5,60.1 L74.0,63.4 L74.5,66.5 L75.0,69.3 L75.5,71.6 L76.0,73.5 L76.5,74.9 L77.0,75.7 L77.5,76.0 L78.0,75.6 L78.5,74.7 L79.0,73.1 L79.5,71.0 L80.0,68.4 L80.5,65.3 L81.0,61.8 L81.5,57.9 L82.0,53.9 L82.5,49.7 L83.0,45.5 L83.5,41.4 L84.0,37.5 L84.5,33.9 L85.0,30.7 L85.5,28.1 L86.0,26.1 L86.5,24.7 L87.0,24.0 L87.5,24.2 L88.0,25.0 L88.5,26.7 L89.0,29.0 L89.5,32.0 L90.0,35.6 L90.5,39.6 L91.0,44.0 L91.5,48.6 L92.0,53.3 L92.5,57.9 L93.0,62.2 L93.5,66.2 L94.0,69.6 L94.5,72.4 L95.0,74.5 L95.5,75.7 L96.0,76.0 L96.5,75.4 L97.0,73.8 L97.5,71.4 L98.0,68.2 L98.5,64.3 L99.0,59.9 L99.5,55.1 L100.0,50.0 L100.5,44.9 L101.0,40.0 L101.5,35.5 L102.0,31.5 L102.5,28.2 L103.0,25.8 L103.5,24.4 L104.0,24.0 L104.5,24.7 L105.0,26.5 L105.5,29.3 L106.0,33.0 L106.5,37.4 L107.0,42.4 L107.5,47.8 L108.0,53.3 L108.5,58.6 L109.0,63.6 L109.5,68.0 L110.0,71.6 L110.5,74.2 L111.0,75.7 L111.5,75.9 L112.0,75.0 L112.5,72.8 L113.0,69.5 L113.5,65.2 L114.0,60.1 L114.5,54.6 L115.0,48.7 L115.5,42.9 L116.0,37.5 L116.5,32.6 L117.0,28.7 L117.5,25.9 L118.0,24.3 L118.5,24.1 L119.0,25.3 L119.5,27.8 L120.0,31.6 L120.5,36.4 L121.0,42.0 L121.5,48.1 L122.0,54.3 L122.5,60.2 L123.0,65.7 L123.5,70.2 L124.0,73.5 L124.5,75.5 L125.0,76.0 L125.5,74.9 L126.0,72.3 L126.5,68.3 L127.0,63.2 L127.5,57.2 L128.0,50.8 L128.5,44.3 L129.0,38.2 L129.5,32.7 L130.0,28.4 L130.5,25.4 L131.0,24.1 L131.5,24.4 L132.0,26.5 L132.5,30.1 L133.0,35.1 L133.5,41.1 L134.0,47.8 L134.5,54.6 L135.0,61.1 L135.5,66.9 L136.0,71.5 L136.5,74.6 L137.0,76.0 L137.5,75.4 L138.0,73.1 L138.5,69.0 L139.0,63.5 L139.5,57.0 L140.0,50.0\"/>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/embeddedwav"
+      }
+     ]
+    },
+    {
+     "key": "coreutils",
+     "title": {
+      "en": "minicoreutils",
+      "de": "minicoreutils"
+     },
+     "desc": {
+      "en": "cat, echo and grep, rebuilt from scratch in C with nothing but the standard library.",
+      "de": "cat, echo und grep, von Grund auf in C nachgebaut, nur mit der Standardbibliothek."
+     },
+     "art": "<text class=\"code-text\" x=\"34\" y=\"44\"><tspan class=\"acc\">$</tspan> cat notes.txt</text><text class=\"code-text\" x=\"34\" y=\"66\"><tspan class=\"acc\">$</tspan> grep -n fpga</text>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/minicoreutils"
+      }
+     ]
+    },
+    {
+     "key": "asm",
+     "title": {
+      "en": "x86-64 assembly",
+      "de": "x86-64 assembly"
+     },
+     "desc": {
+      "en": "My first x86-64 program for Linux. All it does is call sys_exit, but everyone starts somewhere.",
+      "de": "Mein erstes x86-64-Programm für Linux. Es ruft nur sys_exit auf, aber irgendwo fängt jeder an."
+     },
+     "art": "<text class=\"code-text\" x=\"40\" y=\"40\">mov rax, 60</text><text class=\"code-text\" x=\"40\" y=\"58\">xor rdi, rdi</text><text class=\"code-text\" x=\"40\" y=\"76\"><tspan class=\"acc\">syscall</tspan></text>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/assembly"
+      }
+     ]
+    },
+    {
+     "key": "mars",
+     "title": {
+      "en": "Divine Mars",
+      "de": "Divine Mars"
+     },
+     "desc": {
+      "en": "Research notes for a Ring-0 Nock interpreter on ZealOS (a TempleOS fork), running Urbit's VM on bare-metal x86-64. The research is the project.",
+      "de": "Recherche-Notizen für einen Nock-Interpreter im Ring 0 auf ZealOS (einem TempleOS-Fork), der Urbits VM direkt auf x86-64-Hardware laufen lässt. Die Recherche ist das Projekt."
+     },
+     "art": "<circle class=\"acc\" cx=\"80\" cy=\"50\" r=\"26\"/><circle class=\"crater\" cx=\"71\" cy=\"42\" r=\"5\"/><circle class=\"crater\" cx=\"90\" cy=\"59\" r=\"4\"/><circle class=\"crater\" cx=\"88\" cy=\"37\" r=\"2.5\"/>",
+     "links": [
+      {
+       "label": "Notes",
+       "url": "https://github.com/spaceadler/divinemars"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gInfra",
+   "title": {
+    "en": "Infrastructure & tools",
+    "de": "Infrastruktur & Werkzeuge"
+   },
+   "items": [
+    {
+     "key": "homelab",
+     "title": {
+      "en": "homelab",
+      "de": "homelab"
+     },
+     "desc": {
+      "en": "One script and about 30 apps that turn a Raspberry Pi into my own cloud, reachable from my devices and nobody else's.",
+      "de": "Ein Skript und etwa 30 Apps, die aus einem Raspberry Pi meine eigene Cloud machen, erreichbar von meinen Geräten und von niemandem sonst."
+     },
+     "art": "<g class=\"stroke\"><rect x=\"45\" y=\"18\" width=\"70\" height=\"14\" rx=\"2\"/><rect x=\"45\" y=\"36\" width=\"70\" height=\"14\" rx=\"2\"/><rect x=\"45\" y=\"54\" width=\"70\" height=\"14\" rx=\"2\"/><rect x=\"45\" y=\"72\" width=\"70\" height=\"14\" rx=\"2\"/></g><g class=\"ink\"><circle cx=\"103\" cy=\"25\" r=\"2\"/><circle cx=\"103\" cy=\"43\" r=\"2\"/><circle cx=\"103\" cy=\"79\" r=\"2\"/></g><circle class=\"acc\" cx=\"103\" cy=\"61\" r=\"2.5\"/>",
+     "links": [
+      {
+       "writeup": "homelab"
+      },
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/homelab"
+      }
+     ]
+    },
+    {
+     "key": "adleros",
+     "title": {
+      "en": "adlerOS",
+      "de": "adlerOS"
+     },
+     "desc": {
+      "en": "A home screen and app store for any Docker server, in the style of umbrelOS. Version 1.0 since November 2026.",
+      "de": "Ein Startbildschirm mit App Store für jeden Docker-Server, im Stil von umbrelOS. Version 1.0 seit November 2026."
+     },
+     "art": "<g class=\"stroke\"><rect x=\"44\" y=\"26\" width=\"20\" height=\"20\" rx=\"5\"/><rect x=\"69\" y=\"26\" width=\"20\" height=\"20\" rx=\"5\"/><rect x=\"44\" y=\"52\" width=\"20\" height=\"20\" rx=\"5\"/><rect x=\"69\" y=\"52\" width=\"20\" height=\"20\" rx=\"5\"/><rect x=\"94\" y=\"52\" width=\"20\" height=\"20\" rx=\"5\"/></g><rect class=\"acc\" x=\"94\" y=\"26\" width=\"20\" height=\"20\" rx=\"5\"/>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/adleros"
+      }
+     ]
+    },
+    {
+     "key": "scripts",
+     "title": {
+      "en": "scripts",
+      "de": "scripts"
+     },
+     "desc": {
+      "en": "Bash and Python automation for the homelab server, my Hyprland laptop and the workspace itself.",
+      "de": "Bash- und Python-Automatisierung für den Homelab-Server, meinen Hyprland-Laptop und den Workspace selbst."
+     },
+     "art": "<text class=\"code-text\" x=\"34\" y=\"46\">#!/bin/bash</text><text class=\"code-text\" x=\"34\" y=\"66\"><tspan class=\"acc\">set -euo pipefail</tspan></text>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/scripts"
+      }
+     ]
+    },
+    {
+     "key": "dotfiles",
+     "title": {
+      "en": "spacedeck-config",
+      "de": "spacedeck-config"
+     },
+     "desc": {
+      "en": "My dotfiles: Neovim, Fish, Alacritty and Hyprland, each with theme variants.",
+      "de": "Meine Dotfiles: Neovim, Fish, Alacritty und Hyprland, jeweils mit Theme-Varianten."
+     },
+     "art": "<text class=\"code-text\" x=\"80\" y=\"54\" text-anchor=\"middle\">~/.config</text><path class=\"stroke-acc\" d=\"M52 64 H108\"/>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/spacedeck-config"
+      }
+     ]
+    },
+    {
+     "key": "fluxer",
+     "title": {
+      "en": "Fluxer self-hosting guide",
+      "de": "Fluxer-Anleitung zum Selbsthosten"
+     },
+     "desc": {
+      "en": "A guide to self-hosting Fluxer over Tailscale and Nginx Proxy Manager, with voice, video and screen share working.",
+      "de": "Eine Anleitung, wie man Fluxer über Tailscale und Nginx Proxy Manager selbst hostet, mit funktionierender Sprache, Video und Bildschirmfreigabe."
+     },
+     "art": "<rect class=\"stroke\" x=\"22\" y=\"36\" width=\"34\" height=\"28\" rx=\"4\"/><rect class=\"stroke\" x=\"104\" y=\"36\" width=\"34\" height=\"28\" rx=\"4\"/><path class=\"dash-acc\" d=\"M56 50 H104\"/><circle class=\"acc\" cx=\"80\" cy=\"50\" r=\"5\"/>",
+     "links": [
+      {
+       "label": "Guide",
+       "url": "https://github.com/spaceadler/A-Small-Fluxer-Guide-for-Tailscale-and-Nginx"
+      }
+     ]
+    },
+    {
+     "key": "budget",
+     "title": {
+      "en": "spacebudget",
+      "de": "spacebudget"
+     },
+     "desc": {
+      "en": "My first end-to-end program: an income and expense tracker for the terminal, in Python with only the standard library.",
+      "de": "Mein erstes durchgehendes Programm: ein Einnahmen- und Ausgaben-Tracker fürs Terminal, in Python nur mit der Standardbibliothek."
+     },
+     "art": "<g class=\"ink\"><rect x=\"44\" y=\"50\" width=\"16\" height=\"34\"/><rect x=\"66\" y=\"36\" width=\"16\" height=\"48\"/><rect x=\"110\" y=\"58\" width=\"16\" height=\"26\"/></g><rect class=\"acc\" x=\"88\" y=\"24\" width=\"16\" height=\"60\"/><path class=\"stroke\" d=\"M38 84 H132\"/>",
+     "links": [
+      {
+       "label": "Code",
+       "url": "https://github.com/spaceadler/spacebudget"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
