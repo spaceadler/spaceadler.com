@@ -1,32 +1,10 @@
-{{/*
-    404.html — served when nginx is told to. Hugo emits this at /404.html and,
-    because defaultContentLanguageInSubdir is on, at /en/404.html and
-    /de/404.html as well. nginx/static.conf points error_page at the English
-    one; without that line nginx serves its own grey default and this file is
-    never reached.
-
-    "Loss of signal" is real NASA phraseology, not a disaster reference: LOS is
-    the routine call for a spacecraft passing out of contact with the ground.
-    Apollo 1, Challenger and Columbia are deliberately not quoted here. A missing
-    page is not worth invoking anybody's death over.
-*/}}
+{{/* Served for any missing page (nginx/static.conf points error_page here).
+     "Signal lost" is routine comms phraseology, not a disaster reference. */}}
 {{ define "main" }}
-<div class="doc doc-404">
-    <header class="doc-head">
-        {{/* The eyebrow is the way out. On every other sheet it names the kind
-             of document; on this one there is no document to name, so the slot
-             is better spent on the exit. ERR 404 moves to the SHEET field in the
-             document-control footer, where an identifier belongs.
-
-             The label is navHome — the destination, not a sentence about going
-             there. It is a control in a row of controls, and the rest of them
-             print a state rather than an instruction. */}}
-        <p class="eyebrow"><a href="{{ "" | relLangURL }}">{{ i18n "navHome" }}</a></p>
-        <h1>{{ i18n "notFoundTitle" }}</h1>
-        <p class="lede">{{ i18n "notFoundLede" }}</p>
-    </header>
-
-    {{/* No body. The eyebrow is the exit, and a second identical link under it
-         only asked the reader to decide between two of the same thing. */}}
-</div>
+<section class="intro">
+    <p class="eyebrow">404</p>
+    <h1>{{ i18n "notFoundTitle" }}</h1>
+    <p class="lede">{{ i18n "notFoundLede" }}</p>
+    <p><a href="{{ "" | relLangURL }}">{{ i18n "notFoundHome" }}</a></p>
+</section>
 {{ end }}

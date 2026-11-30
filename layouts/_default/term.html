@@ -1,23 +1,13 @@
-{{/*
-    term.html — one tag: /tags/philosophy/. Lists every document carrying it,
-    in the same tabular form the log index uses, so a tag
-    reads as a section you happen to have assembled yourself.
-
-    `.Pages` rather than the crosslang partial: a taxonomy is built per language
-    already, so the German tag pages list the German documents.
-*/}}
+{{/* One tag, e.g. /tags/mission/: every entry carrying it. A taxonomy is built
+     per language already, so .Pages is the right list here. */}}
 {{ define "main" }}
-<div class="doc">
-    <header class="doc-head">
-        <p class="eyebrow"><a href="{{ "tags/" | relLangURL }}">{{ i18n "navTags" }}</a></p>
-        <h1>{{ .Title }}</h1>
-        <p class="lede">{{ i18n "termLede" (dict "count" (len .Pages) "term" .Title) }}</p>
-    </header>
-</div>
+<section class="intro">
+    <p class="eyebrow"><a href="{{ "tags/" | relLangURL }}">{{ i18n "navTags" }}</a></p>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ i18n "termLede" (dict "count" (len .Pages) "term" .Title) }}</p>
+</section>
 
-{{ partial "tabular-list.html" (dict
-    "ctx"   .
-    "pages" .Pages
-    "mode"  "date"
-    "empty" (i18n "emptySection")) }}
+<section class="index">
+    {{ partial "post-list.html" (dict "ctx" . "pages" .Pages "empty" (i18n "emptySection")) }}
+</section>
 {{ end }}

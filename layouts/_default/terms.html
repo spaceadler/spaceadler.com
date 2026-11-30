@@ -1,42 +1,18 @@
-{{/*
-    terms.html — /tags/: every tag ever used, listed like documents. Terms are
-    not content pages, so the rows are written out here rather than pushed
-    through tabular-list.html — but they reuse its classes, so the two listings
-    are the same object visually.
-
-    Sorted by count, heaviest first: a tag index is more useful as a map of
-    where the work actually is than as an alphabet.
-*/}}
+{{/* /tags/: every tag in use, the most-used first. */}}
 {{ define "main" }}
-<div class="doc">
-    <header class="doc-head">
-        <p class="eyebrow">{{ i18n "eyebrowIndex" }}</p>
-        <h1>{{ .Title }}</h1>
-        <p class="lede">{{ i18n "termsLede" }}</p>
-    </header>
-</div>
+<section class="intro">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ i18n "termsLede" }}</p>
+</section>
 
-{{ $terms := .Data.Terms.ByCount }}
-<div class="tabular-list">
-    {{- range $i, $t := $terms }}
-    <div class="tabular-row">
-        <div class="tabular-meta">
-            <span class="tabular-index">{{ printf "%02d" (add $i 1) }}</span>
-            <span class="tabular-status">{{ i18n "termCount" (dict "count" $t.Count) }}</span>
-        </div>
-        <div class="tabular-content">
-            <h3><a href="{{ (printf "tags/%s/" $t.Term) | relLangURL }}">{{ $t.Term }}</a></h3>
-            <p>
-                {{- range $n, $p := first 3 $t.Pages }}{{ if $n }} &middot; {{ end }}{{ $p.Title }}{{ end }}
-                {{- if gt $t.Count 3 }} &middot; &hellip;{{ end }}
-            </p>
-        </div>
-    </div>
-    {{- else }}
-    <div class="tabular-row">
-        <div class="tabular-meta"><span class="tabular-index">--</span></div>
-        <div class="tabular-content"><p>{{ i18n "emptySection" }}</p></div>
-    </div>
-    {{- end }}
-</div>
+<section class="index">
+    <ul class="tag-index">
+        {{- range .Data.Terms.ByCount }}
+        <li>
+            <a href="{{ (printf "tags/%s/" .Term) | relLangURL }}">{{ .Term }}</a>
+            <span>{{ i18n "termCount" (dict "count" .Count) }}</span>
+        </li>
+        {{- end }}
+    </ul>
+</section>
 {{ end }}

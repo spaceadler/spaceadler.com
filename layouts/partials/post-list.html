@@ -1,0 +1,32 @@
+{{/*
+    post-list.html — the list of log entries, used by the home page, the log
+    and the tag pages.
+
+        {{ partial "post-list.html" (dict "ctx" . "pages" $pages "empty" (i18n "emptyLog")) }}
+
+    A page whose language differs from the one being rendered has no
+    translation yet. It is listed anyway, with a badge, and links to the
+    version that exists (see crosslang-pages.html for why).
+*/}}
+{{- $ctx := .ctx -}}
+<ol class="post-list">
+    {{- range .pages }}
+    {{- $foreign := ne .Language.Lang $ctx.Language.Lang }}
+    {{- $code := upper .Language.Lang }}
+    <li class="post-item">
+        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <div class="post-text">
+            <h3>
+                <a href="{{ .RelPermalink }}"{{ if $foreign }} hreflang="{{ .Language.Lang }}"{{ end }}>{{ .Title }}</a>
+                {{- if $foreign }} <span class="lang-badge" title="{{ i18n "translationOnlyTitle" $code }}">{{ i18n "translationOnly" $code }}</span>{{ end }}
+            </h3>
+            <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 190 }}{{ end }}</p>
+            {{- with .Params.tags }}
+            <p class="tags">{{ range . }}<a href="{{ (printf "tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>{{ end }}</p>
+            {{- end }}
+        </div>
+    </li>
+    {{- else }}
+    <li class="post-empty">{{ .empty }}</li>
+    {{- end }}
+</ol>

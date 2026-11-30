@@ -1,17 +1,14 @@
 {{ define "main" }}
-<div class="doc">
-    <header class="doc-head">
-        <p class="eyebrow">{{ i18n "eyebrowIndex" }}</p>
-        <h1>{{ .Title }}</h1>
-        {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
-    </header>
+<section class="intro">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</section>
 
-    {{ with .Content }}<div class="doc-body content" style="grid-column: 1 / -1;">{{ . }}</div>{{ end }}
-</div>
-
-{{ partial "tabular-list.html" (dict
-    "ctx"   .
-    "pages" (partial "crosslang-pages.html" (dict "ctx" . "section" .Section))
-    "mode"  "date"
-    "empty" (i18n "emptySection")) }}
+<section class="index">
+    {{ partial "post-list.html" (dict
+        "ctx"   .
+        "pages" (partial "crosslang-pages.html" (dict "ctx" . "section" .Section))
+        "empty" (i18n "emptySection")) }}
+</section>
 {{ end }}

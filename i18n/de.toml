@@ -1,90 +1,41 @@
-# ---------------------------------------------------------------------------
-# de.toml — deutsche Oberflächentexte. Key-für-Key identisch mit en.toml.
-#
-# Fehlt ein Key, fällt Hugo stillschweigend auf die Standardsprache zurück —
-# genau die Art Lücke, die monatelang unbemerkt bleibt.
-# ---------------------------------------------------------------------------
+# Alle Texte, die die Templates ausgeben und die kein Seiteninhalt sind.
+# Schlüssel für Schlüssel identisch mit en.toml halten: Fehlt einer, fällt
+# Hugo ohne Warnung auf Englisch zurück.
 
-# Navigation
-navHome           = "Start"
-# Missionen, RFCs und Notizen teilen sich einen Feed; das erste Tag eines
-# Eintrags sagt, welche Art er ist. Hardware steht jetzt auf /about/.
-navLog            = "Logbuch"
-navStatus         = "Status"
-navAbout          = "Über mich"
+navLog          = "Logbuch"
+navAbout        = "Über mich"
+navTags         = "Schlagwörter"
+navPrimaryLabel = "Hauptnavigation"
+langSwitchTo    = "Zu {{ . }} wechseln"
 
-navPrimaryLabel  = "Hauptnavigation"
-navLanguageLabel = "Sprache"
-
-# COMM-Schalter
-commOff  = "[Funk: Aus]"
-commLive = "[Funk: Aktiv]"
+themeSystem      = "System"
 themeLight       = "Hell"
 themeDark        = "Dunkel"
 themeToggleLabel = "Farbschema"
-progressDone     = "{{ . }} % geschafft"
-langSwitchTo     = "Zu {{ . }} wechseln"
 
-# Dokumentenkopf / -fuß
-docDocument = "Dokument"
-docSheet    = "Blatt"
-docIssued   = "Build-Datum"
-docOrigin   = "Ursprung"
-docSheetIndex = "Index"
+latestLog    = "Logbuch"
+emptySection = "Hier ist noch nichts."
+emptyLog     = "Das Logbuch hat noch keine Einträge."
+readingTime  = "{{ . }} Min. Lesezeit"
 
-# Spezifikationskasten
-specTitle   = "Spezifikation"
-specStatus  = "Status"
-specCurrentFocus = "Aktueller Schwerpunkt"
-specDate    = "Ausgabedatum"
-specSection = "Abschnitt"
-specLanguage = "Sprache"
-specTags    = "Schlagwörter"
-specReading = "Lesezeit"
-specExtent  = "{{ .words }} Wörter · {{ .minutes }} Min."
-
-# Seitenelemente
-eyebrowIndex    = "Index"
-eyebrowDocument = "Dokument"
-latestLog       = "Neueste Logbucheinträge"
-
-emptySection   = "Dieser Abschnitt hat keine Dokumente."
-emptyLog       = "Das Logbuch hat keine Einträge."
-
-# Ein Dokument, das nur in einer Sprache existiert, steht in beiden Indizes,
-# ist markiert und verlinkt auf die vorhandene Fassung. Ausblenden hieße, den
-# Besucher vor ein leeres Verzeichnis zu setzen.
 translationOnly      = "nur {{ . }}"
-translationOnlyTitle = "Dieses Dokument ist nicht übersetzt. Der Link öffnet die Fassung auf {{ . }}."
+translationOnlyTitle = "Noch nicht übersetzt. Der Link öffnet die Fassung auf {{ . }}."
 
-# Kontakt
 contactTitle   = "Kontakt"
-contactPending = "Die Adresse ist jetzt nicht verfügbar."
+contactPending = "Die Adresse ist gerade nicht verfügbar."
 contactUnset   = "Nicht gesetzt. {{ . }} ergänzen."
 
-# Abbildungen
 figureLabel = "Abbildung"
+codeCopy    = "Kopieren"
+codeCopied  = "Kopiert"
 
-# Intro-Sequenz. Das Zitat bleibt in jeder Sprache englisch.
-introQuote       = "That's one small step for [a] man, one giant leap for mankind."
-introAttribution = "Neil A. Armstrong, Apollo 11, 20. Juli 1969"
-introDialogLabel = "Intro-Sequenz"
-introStart       = "Intro-Sequenz abspielen"
-introArm         = "[ Übertragung starten ]"
-introSkip        = "Überspringen ››"
+termsLede = "Alle Schlagwörter im Logbuch, das häufigste zuerst."
+termCount = "{{ .count }} Eintr{{ if eq .count 1 }}ag{{ else }}äge{{ end }}"
+termLede  = "{{ .count }} Eintr{{ if eq .count 1 }}ag{{ else }}äge{{ end }} mit {{ .term }}."
 
-notFoundCode     = "Fehler 404"
-notFoundTitle    = "Signal verloren"
-notFoundLede     = "Dieses Blatt ist nicht im Dokumentensatz."
+notFoundTitle = "Signal verloren"
+notFoundLede  = "Diese Seite steht nicht im Logbuch."
+notFoundHome  = "Zurück zum Anfang"
 
-navTags          = "Schlagwörter"
-termsLede        = "Alle Schlagwörter im Dokumentensatz, das häufigste zuerst."
-termCount        = "{{ .count }} Blatt{{ if ne .count 1 }}\u00a0(er){{ end }}"
-termLede         = "{{ .count }} Dokument{{ if ne .count 1 }}e{{ end }} mit {{ .term }}."
-
-codeCopy         = "Kopieren"
-codeCopied       = "Kopiert"
-
-searchLabel      = "Suche"
-searchPlaceholder = "Titel, Schlagwort oder Text"
-searchEmpty      = "Kein Blatt passt."
+footerSource = "Quelle dieser Seite"
+footerNote   = "Handgeschrieben, ohne Tracker."

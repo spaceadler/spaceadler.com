@@ -1,91 +1,43 @@
-# ---------------------------------------------------------------------------
-# en.toml — every string the templates print that is not page content.
-#
-# Keep this file and de.toml key-for-key identical. A key missing from a
-# translation falls back to the default language silently, which is exactly
-# the kind of gap that survives for months.
-# ---------------------------------------------------------------------------
+# Every string the templates print that is not page content.
+# Keep this file and de.toml key-for-key identical: a key missing from one
+# falls back to English with no warning.
 
-# Navigation
-navHome           = "Home"
-# Missions, RFCs and notes share one feed; the first tag on each entry says
-# which kind it is. Hardware moved into /about/, under the Operating Envelope.
-navLog            = "Log"
-navStatus         = "Status"
-navAbout          = "About"
+navLog          = "Log"
+navAbout        = "About"
+navTags         = "Tags"
+navPrimaryLabel = "Primary"
+langSwitchTo    = "Switch to {{ . }}"
 
-navPrimaryLabel  = "Primary"
-navLanguageLabel = "Language"
-
-# COMM toggle
-commOff  = "[Comm: Off]"
-commLive = "[Comm: Live]"
+themeSystem      = "System"
 themeLight       = "Light"
 themeDark        = "Dark"
 themeToggleLabel = "Colour scheme"
-progressDone     = "{{ . }}% done"
-langSwitchTo     = "Switch to {{ . }}"
 
-# Document control footer
-docDocument = "Document"
-docSheet    = "Sheet"
-docIssued   = "Build date"
-docOrigin   = "Origin"
-docSheetIndex = "Index"
+latestLog    = "Log"
+emptySection = "Nothing here yet."
+emptyLog     = "The log has no entries yet."
+readingTime  = "{{ . }} min read"
 
-# Specification box
-specTitle   = "Specification"
-specStatus  = "Status"
-specCurrentFocus = "Current focus"
-specDate    = "Issue date"
-specSection = "Section"
-specLanguage = "Language"
-specTags    = "Tags"
-specReading = "Reading"
-specExtent  = "{{ .words }} words · {{ .minutes }} min"
-
-# Page furniture
-eyebrowIndex    = "Index"
-eyebrowDocument = "Document"
-latestLog       = "Latest Log Entries"
-
-emptySection   = "This section has no documents."
-emptyLog       = "The log has no entries."
-
-# A document that exists in one language only is listed in both, marked, and
-# linked to the version that does exist. Hiding it would leave a visitor
-# staring at an empty index; falling back silently would look broken.
+# An entry that exists in one language only is listed in both, marked, and
+# linked to the version that does exist.
 translationOnly      = "{{ . }} only"
-translationOnlyTitle = "This document is not translated. The link opens the {{ . }} version."
+translationOnlyTitle = "Not translated yet. The link opens the {{ . }} version."
 
-# Contact
 contactTitle   = "Contact"
-contactPending = "The address is not available now."
+contactPending = "The address isn't available right now."
 contactUnset   = "Not set. Add {{ . }}."
 
-# Figures
 figureLabel = "Figure"
+codeCopy    = "Copy"
+codeCopied  = "Copied"
 
-# Intro sequence. The quote is deliberately identical in every language.
-introQuote       = "That's one small step for [a] man, one giant leap for mankind."
-introAttribution = "Neil A. Armstrong, Apollo 11, 20 July 1969"
-introDialogLabel = "Intro sequence"
-introStart       = "Play the intro sequence"
-introArm         = "[ Start the transmission ]"
-introSkip        = "Skip ››"
+termsLede = "Every tag in the log, the most used first."
+termCount = "{{ .count }} entr{{ if eq .count 1 }}y{{ else }}ies{{ end }}"
+termLede  = "{{ .count }} entr{{ if eq .count 1 }}y{{ else }}ies{{ end }} tagged {{ .term }}."
 
-notFoundCode     = "Err 404"
-notFoundTitle    = "Signal lost"
-notFoundLede     = "This sheet is not in the document set."
+notFoundTitle = "Signal lost"
+notFoundLede  = "This page isn't in the log."
+notFoundHome  = "Back to the start"
 
-navTags          = "Tags"
-termsLede        = "Every tag in the document set, heaviest first."
-termCount        = "{{ .count }} sheet{{ if ne .count 1 }}s{{ end }}"
-termLede         = "{{ .count }} document{{ if ne .count 1 }}s{{ end }} tagged {{ .term }}."
-
-codeCopy         = "Copy"
-codeCopied       = "Copied"
-
-searchLabel      = "Search"
-searchPlaceholder = "Title, tag or text"
-searchEmpty      = "No sheet matches."
+footerSource = "Source of this page"
+footerNote   = "Hand-written, no trackers."

@@ -15,9 +15,8 @@
 # by accident.
 static/**/*.pdf
 
-# 68 MB of Apollo air-to-ground audio. Too large to belong in git history —
-# every clone would pay for it forever, and it cannot be removed later without
-# rewriting history. See scripts/fetch-media.sh.
+# The old COMM loop's 71 MB of Apollo audio. The feature is gone; the line
+# stays so a leftover copy can never be committed by accident.
 static/media/apollo-comms.mp3
 
 # Build output and Hugo scratch
