@@ -7,7 +7,7 @@ aliases = ["/missions/spacetetris/"]
 tags = ["Mission", "C", "MISRA"]
 +++
 
-Erinnerst du dich an das Tetris aus [Hello World]({{< relref "/log/hello-world" >}}), das ich nach meiner Kehrtwende zurück zu C gebaut habe, struct-gepackt, mit Header-Dateien und Zustandsautomaten? Das war v1, fertig im August. Es lief, es war ihm egal, auf welcher Hardware, und die alte Version dieser Seite hat stolz behauptet, dass es die Power-of-10-Regeln von NASA JPL und MISRA C:2012 einhält.
+Die erste Version dieses Tetris habe ich geschrieben, nachdem ich von HDL zurück zu C gegangen bin: struct-gepackt, mit Header-Dateien und Zustandsautomaten. Das war v1, fertig im August. Es lief, es war ihm egal, auf welcher Hardware, und die alte Version dieser Seite hat stolz behauptet, dass es die Power-of-10-Regeln von NASA JPL und MISRA C:2012 einhält.
 
 Tat es nicht. Im November bin ich v1 dann wirklich Regel für Regel gegen beide durchgegangen, habe die Prüfung in [REFACTOR-GOALS.md](https://github.com/spaceadler/spacetetris/blob/main/REFACTOR-GOALS.md) aufgeschrieben, und v2 wurde auf dieser Grundlage neu gebaut (fertig am 2026-11-15). Zwei Schleifen in v1 hatten zum Beispiel überhaupt keine Grenze. In diesem Eintrag geht es um v2, und wenn du die lange, langweilige und vollständige Version willst (jede Regel, jedes Werkzeugergebnis und die vier Stellen, an denen ich bewusst von einer Regel abweiche), dann ist das [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md).
 

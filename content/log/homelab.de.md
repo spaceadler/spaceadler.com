@@ -5,7 +5,7 @@ summary = "Wie ein einziges Skript aus einem Raspberry Pi meine eigene private C
 tags = ["Mission", "Linux", "Docker", "IaC"]
 +++
 
-Wenn du [Hello World]({{< relref "/log/hello-world" >}}) gelesen hast, weißt du, wie das hier anfängt. Kurz vor der Uni habe ich mir den Raspberry Pi gekauft, von dem ich im Internet so viel gehört hatte, um die Abstraktionsbarriere zu durchbrechen und endlich mal Hardware anzufassen. Passiert ist dann, dass ich tagtäglich mit Linux und SSH zu tun hatte und am Ende bei DevOps- und Sysadmin-Fähigkeiten gelandet bin statt bei Embedded. In diesem Beitrag geht es darum, was aus diesen Fähigkeiten geworden ist.
+Kurz vor der Uni habe ich mir den Raspberry Pi gekauft, von dem ich im Internet so viel gehört hatte, um die Abstraktionsbarriere zu durchbrechen und endlich mal Hardware anzufassen. Passiert ist dann, dass ich tagtäglich mit Linux und SSH zu tun hatte und am Ende bei DevOps- und Sysadmin-Fähigkeiten gelandet bin statt bei Embedded. In diesem Beitrag geht es darum, was aus diesen Fähigkeiten geworden ist.
 
 Der Pi kam im September 2025, im Oktober habe ich Debian, Docker Compose und Tailscale draufgepackt und mit dem Self-Hosting angefangen, und inzwischen laufen darauf ein paar Dutzend Apps. Bei so vielen ist die einzige echte Dokumentation eines von Hand eingerichteten Servers das eigene Gedächtnis, und das ist ein schlechter Ort für einen Server: Wenn die Platte stirbt, ist alles weg, mitsamt jedem Passwort, das du dafür erzeugt hast.
 
@@ -78,4 +78,4 @@ Perfekt ist es nicht, und die Doku sagt das auch. Glance, Cup und der Beszel-Age
 
 Genau eine Sache auf dem Pi ist aus dem Internet erreichbar, und die liest du gerade. spaceadler.com geht über einen Cloudflare Tunnel raus, der auch nur nach außen wählt, also ist immer noch kein Port weitergeleitet, und keine Adresse zeigt auf mein Zuhause. Das nginx der Seite sitzt in einem Docker-Netz, das nirgendwohin eine Route hat außer zum Tunnel.
 
-Das Lustige daran ist, dass das derselbe Pi aus Hello World ist, der, den ich gekauft habe, um näher an die Hardware zu kommen. Das hat er nie wirklich geschafft, aber er betreibt meine Fotos, meine Musik, meine Passwörter und diese Website, und jedes Stück davon ist aufgeschrieben.
+Das Lustige daran ist, dass das derselbe Pi ist, den ich gekauft habe, um näher an die Hardware zu kommen. Das hat er nie wirklich geschafft, aber er betreibt meine Fotos, meine Musik, meine Passwörter und diese Website, und jedes Stück davon ist aufgeschrieben.

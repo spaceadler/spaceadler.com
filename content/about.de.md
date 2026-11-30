@@ -99,18 +99,6 @@ rows = [
 | Tools & Frameworks | Quartus, GHDL, gcc/clang, Cppcheck, Git, Linux, ROS 2 |
 | Sprachkenntnisse | Arabisch (C2), Englisch (C2), Deutsch (C1) |
 
-### Auszeichnungen und Ehrungen
-
-<div class="tabular-list">
-{{< cv-entry title="Studentischer Gutachter, ASIIN-Akkreditierungsverfahren" note="ASIIN e.V." >}}
-- Zusammen mit Professoren die Informatik-Bachelor- und Masterstudiengänge einer Universität in Gesprächen vor Ort begutachtet.
-{{< /cv-entry >}}
-
-{{< cv-entry date="Sep. 2026" title="Goldmedaille, Collegiate Programming Contest der Universität" >}}
-- Gold auf Universitätsebene gewonnen; unser Team hat sich für den nationalen Wettbewerb qualifiziert.
-{{< /cv-entry >}}
-</div>
-
 ### Ehrenamt
 
 <div class="tabular-list">
@@ -120,14 +108,5 @@ rows = [
 
 {{< cv-entry date="Seit Sep. 2026" title="Study Buddy" note="International Office" >}}
 - Ich helfe Austauschstudierenden von deutschen und Schweizer Hochschulen bei Hürden im Studium und auf dem Campus.
-{{< /cv-entry >}}
-</div>
-
-### Zertifizierungen
-
-<div class="tabular-list">
-{{< cv-entry date="Aug. 2023" title="Rat Tickling (Rattenkitzeln)" >}}
-- Zertifiziert in heterospezifischen Spieltechniken zur Stressreduktion bei Labortieren (Purdue University).
-- Ja, dies ist eine echte Zertifizierung. Meine Problemlösungsfähigkeiten erstrecken sich auch auf das psychische Wohlbefinden von Nagetieren.
 {{< /cv-entry >}}
 </div>

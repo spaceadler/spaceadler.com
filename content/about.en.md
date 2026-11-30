@@ -99,18 +99,6 @@ rows = [
 | Tools & Frameworks | Quartus, GHDL, gcc/clang, Cppcheck, Git, Linux, ROS 2 |
 | Spoken | Arabic (C2), English (C2), German (C1) |
 
-### Honours and Awards
-
-<div class="tabular-list">
-{{< cv-entry title="Student Expert, ASIIN Accreditation Panel" note="ASIIN e.V." >}}
-- Audited a university's CS B.Sc./M.Sc. programmes alongside professors via on-site interviews.
-{{< /cv-entry >}}
-
-{{< cv-entry date="Sep 2026" title="Gold Medal, University Collegiate Programming Contest" >}}
-- Won gold at the university level, and our team qualified for the national contest.
-{{< /cv-entry >}}
-</div>
-
 ### Volunteering
 
 <div class="tabular-list">
@@ -120,14 +108,5 @@ rows = [
 
 {{< cv-entry date="Since Sep 2026" title="Study Buddy" note="International Office" >}}
 - Helping exchange students from German and Swiss universities with academic or campus hurdles.
-{{< /cv-entry >}}
-</div>
-
-### Certifications
-
-<div class="tabular-list">
-{{< cv-entry date="Aug 2023" title="Rat Tickling" >}}
-- Certified in heterospecific play techniques to reduce stress in laboratory animals from Purdue University.
-- Yes, this is a real certification. My troubleshooting also extends to the psychological well-being of rodents.
 {{< /cv-entry >}}
 </div>

@@ -143,8 +143,8 @@ the argument.
 The words were written to ASD-STE100 (the controlled English of aerospace
 maintenance manuals) until 2026-11-24, to match a layout that follows a 1975
 standards manual and a page structure that follows a datasheet. It held together
-visually, but it made every page read like a datasheet too, and Hello World, the
-one page written in my own voice, was the only one that sounded like me. So the
+visually, but it made every page read like a datasheet too, and the one page
+written in my own voice was the only one that sounded like me. So the
 rule flipped: the prose is in my own voice everywhere now, and the datasheet
 stays in the furniture (the spec boxes, the masthead, the document-control
 footer).

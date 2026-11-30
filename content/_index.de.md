@@ -17,7 +17,7 @@ Diese Seite behandelt Projekte und Ideen rund um echtzeitfähige Embedded-Archit
 
 Eine kleine Führung, damit du dich hier zurechtfindest:
 
-[Logbuch]({{< relref "/log" >}}) ist im Grunde mein technisches Notizbuch. Das erste Tag jedes Eintrags sagt dir, was er ist: Eine Mission ist ein fertiges Projekt, aufgeschrieben mit allem, wie es funktioniert, wo seine Grenzen sind und welche Kompromisse ich dafür eingehen musste, ein RFC ist ein Entwurf, bei dem ich mich noch nicht entschieden habe, und eine Note ist alles andere (wie [Hello World]({{< relref "/log/hello-world" >}}), also wie ich überhaupt hier gelandet bin).
+[Logbuch]({{< relref "/log" >}}) ist im Grunde mein technisches Notizbuch. Das erste Tag jedes Eintrags sagt dir, was er ist: Eine Mission ist ein fertiges Projekt, aufgeschrieben mit allem, wie es funktioniert, wo seine Grenzen sind und welche Kompromisse ich dafür eingehen musste, ein RFC ist ein Entwurf, bei dem ich mich noch nicht entschieden habe, und eine Note ist alles andere.
 
 [Status]({{< relref "/status" >}}) ist das, woran ich gerade arbeite, plus eine datierte Liste von allem, was ich bisher fertig gemacht habe.
 

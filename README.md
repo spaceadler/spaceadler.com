@@ -63,12 +63,12 @@ Both start as `draft = true` with `tags = ["Note"]` (from `archetypes/log.md`). 
 |---|---|
 | Translations pair by filename | `spacetetris.en.md` and `spacetetris.de.md` are one document. `ls content/log/` shows what isn't translated yet. |
 | An untranslated entry still shows up | It is listed in both languages with an `EN only` badge, linking to the version that exists (`partials/crosslang-pages.html`). |
-| Entry numbers are by age | Hello World is `01` everywhere; the number is the entry's place in its section, oldest first, counted across languages. |
+| Entry numbers are by age | The oldest entry is `01` everywhere; the number is the entry's place in its section, oldest first, counted across languages. |
 | URLs are the same in both languages | `/en/log/` and `/de/log/`, so the language switch always has somewhere to land. `/` redirects to `/en/`. |
 | Standing pages are edited in place | `_index`, `about` and `status`. Old URLs (`/missions/`, `/telemetry/`, `/hardware/`) redirect through `aliases`. |
 | `i18n/en.toml` and `de.toml` stay key-for-key | A missing key falls back to English with no warning. |
 
-The prose on every page is written in my own voice, the one in `content/log/hello-world.en.md`. The CV on `/about/` is the exception and copies the CV's own wording. Whatever the voice: claims match the code they describe, numbers are measured or absent, `space*` names are never capitalized, and there are no em dashes in anything a visitor reads.
+The prose on every page is written in my own voice, the one in `content/log/homelab.en.md`. The CV on `/about/` is the exception and copies the CV's own wording. Whatever the voice: claims match the code they describe, numbers are measured or absent, `space*` names are never capitalized, and there are no em dashes in anything a visitor reads.
 
 ## Front matter
 

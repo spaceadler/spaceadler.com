@@ -7,7 +7,7 @@ aliases = ["/missions/spacetetris/"]
 tags = ["Mission", "C", "MISRA"]
 +++
 
-Remember the Tetris from [Hello World]({{< relref "/log/hello-world" >}}), the one I made after my U-turn back to C, struct-packed, with header files and state machines? That was v1, and I finished it in August. It worked, it didn't care what it ran on, and the old version of this page proudly said it obeyed NASA JPL's Power of 10 rules and MISRA C:2012.
+The first version of this Tetris is the one I wrote after going from HDL back to C: struct-packed, with header files and state machines. That was v1, and I finished it in August. It worked, it didn't care what it ran on, and the old version of this page proudly said it obeyed NASA JPL's Power of 10 rules and MISRA C:2012.
 
 It didn't. In November I actually went through v1 rule by rule against both, wrote the audit down in [REFACTOR-GOALS.md](https://github.com/spaceadler/spacetetris/blob/main/REFACTOR-GOALS.md), and v2 was rebuilt against it (finished on 2026-11-15). Two of v1's loops had no bound at all, for a start. This entry is about v2, and if you want the long, boring, complete version (every rule, every tool result, and the four places where I deliberately don't follow a rule), that's [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md).
 

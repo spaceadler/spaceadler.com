@@ -15,7 +15,6 @@ statusLabel = "currentFocus"
 - [x] 2026-11-18: GHDL-Testbenches für das UART-Sendemodul, den Zustandsautomaten-Zähler und den Volladdierer hinzugefügt.
 - [x] 2026-11-15: spacetetris v2 fertig gemacht, neu gebaut nach MISRA C:2012 und den JPL-Power-of-10-Regeln, nachdem ich v1 Regel für Regel dagegen geprüft hatte.
 - [x] 2026-10-17: adlerOS aus dem Homelab in ein eigenes Repo umgezogen, damit es auf jedem Docker-Host läuft.
-- [x] 2026-09-02: Gold beim Collegiate Programming Contest meiner Universität gewonnen, und mein Team hat sich für den nationalen Wettbewerb qualifiziert.
 - [x] 2026-09-01: Einen Job im Vertrieb für ein Schweizer KI-Startup angefangen, mit Kaltakquise bei Unternehmen im DACH-Raum, auf Deutsch.
 - [x] 2026-08-21: Die Dokumentation zu NASA JPLs F-Prime-Framework durchgelesen.
 - [x] 2026-08-16: Angefangen, spaceadler.com auf dem Raspberry Pi zu hosten, als Ort, an dem ich meine technische Arbeit aufschreibe.

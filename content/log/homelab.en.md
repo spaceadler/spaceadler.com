@@ -5,7 +5,7 @@ summary = "How one script turns a Raspberry Pi into my own private cloud of abou
 tags = ["Mission", "Linux", "Docker", "IaC"]
 +++
 
-If you've read [Hello World]({{< relref "/log/hello-world" >}}), you know how this one starts. Right before uni, I bought the Raspberry Pi I'd heard so much about on the internet, as a way to break the abstraction barrier and finally touch some hardware. What actually happened is that I learned how to use Linux and SSH on the daily and ended up with DevOps and sysadmin skills instead of embedded ones. This post is about where those skills went.
+Right before uni, I bought the Raspberry Pi I'd heard so much about on the internet, as a way to break the abstraction barrier and finally touch some hardware. What actually happened is that I learned how to use Linux and SSH on the daily and ended up with DevOps and sysadmin skills instead of embedded ones. This post is about where those skills went.
 
 The Pi arrived in September 2025, in October I put Debian, Docker Compose and Tailscale on it and started self-hosting, and by now it runs a few dozen apps. With that many, the only real documentation of a server you set up by hand is your own memory, and that's a bad place to keep a server: if the disk dies, the whole thing goes with it, and so does every password you generated for it.
 
@@ -78,4 +78,4 @@ It isn't perfect, and the docs say so. Glance, Cup and the Beszel agent mount `/
 
 There's exactly one thing on the Pi that the internet can reach, and you're reading it. spaceadler.com goes out through a Cloudflare Tunnel, which also only dials out, so there's still no port forwarded and no address pointing at my house. The site's own nginx sits on a Docker network with no route anywhere except to the tunnel.
 
-What's funny is that this is the same Pi from Hello World, the one I bought to get closer to hardware. It never really did that, but it runs my photos, my music, my passwords and this website, and every piece of it is written down.
+What's funny is that this is the same Pi I bought to get closer to hardware. It never really did that, but it runs my photos, my music, my passwords and this website, and every piece of it is written down.
