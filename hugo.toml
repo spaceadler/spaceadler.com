@@ -46,7 +46,7 @@ defaultContentLanguageInSubdir = true
   origin       = "https://github.com/spaceadler/spaceadler.com"
   originBranch = "main"
 
-  # Contact block on /about/. `email` stays empty here and is injected at build
+  # Contact block on the home page. `email` stays empty here and is injected at build
   # time from .env (HUGO_PARAMS_SOCIAL_EMAIL), so it never lands in git.
   [params.social]
     github       = "https://github.com/spaceadler"

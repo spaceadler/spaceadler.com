@@ -1,5 +1,5 @@
 +++
-title = "homelab: der ganze Server als Textdateien"
+title = "Mein selbst gehostetes Homelab"
 date = 2026-11-23T19:00:00Z
 summary = "Wie ein einziges Skript aus einem Raspberry Pi meine eigene private Cloud mit etwa 30 Apps macht, erreichbar von meinen Geräten und von niemandem sonst."
 tags = ["Mission", "Linux", "Docker", "IaC"]

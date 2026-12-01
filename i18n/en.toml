@@ -4,7 +4,6 @@
 
 navLog          = "Log"
 navProjects     = "Projects"
-navAbout        = "About"
 navTags         = "Tags"
 navPrimaryLabel = "Primary"
 langSwitchTo    = "Switch to {{ . }}"
@@ -27,7 +26,7 @@ allProjects  = "All projects →"
 translationOnly      = "{{ . }} only"
 translationOnlyTitle = "Not translated yet. The link opens the {{ . }} version."
 
-contactTitle   = "Contact"
+contactEmail   = "Email"
 contactPending = "The address isn't available right now."
 contactUnset   = "Not set. Add {{ . }}."
 

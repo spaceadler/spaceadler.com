@@ -4,7 +4,6 @@
 
 navLog          = "Logbuch"
 navProjects     = "Projekte"
-navAbout        = "Über mich"
 navTags         = "Schlagwörter"
 navPrimaryLabel = "Hauptnavigation"
 langSwitchTo    = "Zu {{ . }} wechseln"
@@ -25,7 +24,7 @@ allProjects  = "Alle Projekte →"
 translationOnly      = "nur {{ . }}"
 translationOnlyTitle = "Noch nicht übersetzt. Der Link öffnet die Fassung auf {{ . }}."
 
-contactTitle   = "Kontakt"
+contactEmail   = "E-Mail"
 contactPending = "Die Adresse ist gerade nicht verfügbar."
 contactUnset   = "Nicht gesetzt. {{ . }} ergänzen."
 

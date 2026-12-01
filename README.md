@@ -28,9 +28,8 @@ The image is the toolchain, not the site: the source is bind-mounted, so a conte
 
 ```text
 content/                 the words, one file per language side by side
-  _index.{en,de}.md      home: the Operating Envelope rows (no intro text)
   projects.{en,de}.md    intro for the Projects page; the cards come from data/
-  about.{en,de}.md       what the site is, how it's built, and the contact block
+  _index.{en,de}.md      the home page: the hello, the contact block and the Operating Envelope
   log/                   the write-ups (Mission, RFC, Note)
 data/projects.json       every project card: en/de title and text, drawing, links
 i18n/{en,de}.toml        every UI string that isn't page content

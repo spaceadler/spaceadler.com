@@ -181,6 +181,8 @@ h1 { font-size: clamp(2rem, 4.5vw, 2.7rem); font-weight: 700; margin: 0 0 .8rem;
 .post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem; font: .8rem/1.5 var(--mono); color: var(--muted); margin: 0; }
 
 .prose > :first-child { margin-top: 0; }
+.home-intro { margin: 0 0 2.5rem; }
+.home-intro p { margin: 0 0 1rem; max-width: 46rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.2rem; }
 .prose li { margin: 0 0 .35rem; }
 .prose h2 { font-size: 1.55rem; margin: 2.8rem 0 1rem; }
@@ -285,16 +287,19 @@ th, td { text-align: left; padding: .55rem .8rem; border-bottom: 1px solid var(-
 thead th { font: 700 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg-soft); }
 tbody tr:last-child td { border-bottom: 0; }
 
-/* ---------- Contact block ---------- */
+/* ---------- Contact buttons ---------- */
 
-.contact { margin: 1.8rem 0; border: 1px solid var(--rule); border-radius: 6px; }
-.contact-title { font: 700 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: .7rem 1rem; border-bottom: 1px solid var(--rule); }
-.contact dl { display: grid; grid-template-columns: 6rem 1fr; margin: 0; }
-.contact dt, .contact dd { margin: 0; padding: .7rem 1rem; border-bottom: 1px solid var(--rule); }
-.contact dt { font: 600 .8rem/1.6 var(--mono); color: var(--muted); }
-.contact dd { font-family: var(--sans); }
-.contact dt:last-of-type, .contact dd:last-of-type { border-bottom: 0; }
-.contact-unset, .contact-pending { color: var(--muted); font-style: italic; }
+.contact-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; }
+.contact-chips .chip {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-size: .82rem; line-height: 1; color: var(--ink-2); text-decoration: none;
+    border: 1px solid var(--rule); border-radius: 5px; padding: .45rem .7rem;
+}
+.contact-chips a.chip:hover { color: var(--accent); border-color: var(--accent); }
+.contact-chips svg { width: 14px; height: 14px; }
+.contact-chips .icon-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.contact-chips .icon-fill { fill: currentColor; }
+.contact-chips .chip-gap { border-style: dashed; color: var(--muted); font-style: italic; }
 
 /* ---------- Small screens ---------- */
 
@@ -354,7 +359,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* ---------- Home: the log beside the Operating Envelope ---------- */
 
-.home { display: grid; grid-template-columns: 1fr 19rem; gap: 3rem; align-items: start; }
+.home { display: grid; grid-template-columns: 1fr 19rem; gap: 3rem; align-items: start; margin-top: 3.5rem; }
 .home .post-item { grid-template-columns: 7rem 1fr; }
 .more { margin: 1.4rem 0 0; font: 600 .9rem/1.4 var(--sans); }
 .more a { text-decoration: none; }

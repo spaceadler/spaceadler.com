@@ -1,6 +1,6 @@
 +++
-title = "spacetetris: A Power of 10 Audit"
-date = 2026-11-23T18:00:00Z
+title = "spacetetris"
+date = 2026-08-14T07:00:00Z
 summary = "My Tetris in C, audited rule by rule against MISRA C:2012 and NASA JPL's Power of 10 and rebuilt to follow them: a deterministic state machine with zero dynamic memory and decoupled I/O."
 # Was /missions/spacetetris/ until the Log replaced Missions and Telemetry.
 aliases = ["/missions/spacetetris/"]

@@ -72,7 +72,7 @@
                 <a href="{{ "" | relLangURL }}">spaceadler</a>
             </div>
             <nav class="nav" aria-label="{{ i18n "navPrimaryLabel" }}">
-                {{- range slice (dict "url" "log/" "key" "navLog") (dict "url" "projects/" "key" "navProjects") (dict "url" "about/" "key" "navAbout") }}
+                {{- range slice (dict "url" "log/" "key" "navLog") (dict "url" "projects/" "key" "navProjects") }}
                 {{- $href := .url | relLangURL }}
                 <a href="{{ $href }}"{{ if hasPrefix $.RelPermalink $href }} aria-current="page"{{ end }}>{{ i18n .key }}</a>
                 {{- end }}
