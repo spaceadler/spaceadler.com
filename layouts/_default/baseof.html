@@ -44,15 +44,33 @@
     </script>
     {{- $style := resources.Get "css/style.css" | fingerprint "sha256" }}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    {{- $intro := resources.Get "css/intro.css" | fingerprint "sha256" }}
+    <link rel="stylesheet" href="{{ $intro.RelPermalink }}">
 </head>
 <body>
+    {{/* The Apollo 11 transmission. Hidden until the patch in the header is
+         clicked; it plays over the page you're on and closes back onto it. */}}
+    <div id="intro-overlay" role="dialog" aria-label="{{ i18n "introDialogLabel" }}" hidden tabindex="-1">
+        <pre id="intro-text" aria-hidden="true"></pre>
+        <button type="button" id="intro-arm">{{ i18n "introArm" }}</button>
+        <div id="intro-clip-stage">
+            <video id="intro-clip" src="{{ "media/intro-clip.mp4" | relURL }}" playsinline preload="none"></video>
+            <p id="intro-caption">
+                &ldquo;{{ i18n "introQuote" }}&rdquo;
+                <span class="attribution">{{ i18n "introAttribution" }}</span>
+            </p>
+        </div>
+        <button type="button" id="intro-skip">{{ i18n "introSkip" }}</button>
+    </div>
     <header class="site-header">
         <div class="bar">
-            <a class="brand" href="{{ "" | relLangURL }}">
+            <div class="brand">
                 {{- $pfp := (resources.Get "img/pfp.png").Resize "96x webp q82" }}
-                <img src="{{ $pfp.RelPermalink }}" width="32" height="32" alt="">
-                <span>spaceadler</span>
-            </a>
+                <button type="button" id="intro-trigger" aria-label="{{ i18n "introStart" }}" title="{{ i18n "introStart" }}">
+                    <img src="{{ $pfp.RelPermalink }}" width="32" height="32" alt="">
+                </button>
+                <a href="{{ "" | relLangURL }}">spaceadler</a>
+            </div>
             <nav class="nav" aria-label="{{ i18n "navPrimaryLabel" }}">
                 {{- range slice (dict "url" "log/" "key" "navLog") (dict "url" "projects/" "key" "navProjects") (dict "url" "about/" "key" "navAbout") }}
                 {{- $href := .url | relLangURL }}
@@ -127,6 +145,79 @@
                 if (next === "system") delete root.dataset.theme;
                 else root.dataset.theme = next;
                 show(next);
+            });
+        }
+
+        /* The transmission: the ASCII wordmark types itself, a button asks
+           for the click browsers need before they play sound, then the clip
+           runs with its caption. Esc or Skip closes it at any point, and
+           clicking the patch again replays it from the start. */
+        var overlay = document.getElementById("intro-overlay");
+        var trigger = document.getElementById("intro-trigger");
+        if (overlay && trigger) {
+            var textEl = document.getElementById("intro-text");
+            var armBtn = document.getElementById("intro-arm");
+            var skipBtn = document.getElementById("intro-skip");
+            var stage = document.getElementById("intro-clip-stage");
+            var clip = document.getElementById("intro-clip");
+            var caption = document.getElementById("intro-caption");
+            var art = [
+"                                                              █████ ████                    ",
+"                                                            ░░███ ░░███                    ",
+"  █████  ████████   ██████    ██████   ██████   ██████    ███████  ░███   ██████  ████████ ",
+" ███░░  ░░███░░███ ░░░░░███  ███░░███ ███░░███ ░░░░░███  ███░░███  ░███  ███░░███░░███░░███",
+"░░█████  ░███ ░███  ███████ ░███ ░░░ ░███████   ███████ ░███ ░███  ░███ ░███████  ░███ ░░░ ",
+" ░░░░███ ░███ ░███ ███░░███ ░███  ███░███░░░   ███░░███ ░███ ░███  ░███ ░███░░░   ░███     ",
+" ██████  ░███████ ░░████████░░██████ ░░██████ ░░████████░░████████ █████░░██████  █████    ",
+"░░░░░░   ░███░░░   ░░░░░░░░  ░░░░░░   ░░░░░░   ░░░░░░░░  ░░░░░░░░ ░░░░░  ░░░░░░  ░░░░░     ",
+"         ░███                                                                              ",
+"         █████                                                                             ",
+"        ░░░░░                                                                              "
+            ];
+            var line = 0, running = false, timers = [];
+            function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+            function reset() {
+                timers.forEach(clearTimeout); timers = [];
+                running = false; line = 0;
+                overlay.style.opacity = "";
+                textEl.textContent = ""; textEl.hidden = false; textEl.classList.remove("cursor");
+                armBtn.hidden = false; armBtn.classList.remove("visible");
+                stage.classList.remove("playing"); caption.classList.remove("visible");
+                clip.pause(); try { clip.currentTime = 0; } catch (e) {}
+            }
+            function close() {
+                if (!running) return;
+                clip.pause();
+                overlay.style.opacity = "0";
+                later(function () { overlay.hidden = true; reset(); trigger.focus({ preventScroll: true }); }, 900);
+            }
+            function type() {
+                if (line < art.length) { textEl.textContent += art[line++] + "\n"; later(type, 75); return; }
+                textEl.classList.add("cursor");
+                later(function () { armBtn.classList.add("visible"); armBtn.focus({ preventScroll: true }); }, 500);
+            }
+            function play() {
+                textEl.hidden = true; armBtn.hidden = true;
+                stage.classList.add("playing");
+                clip.muted = false;
+                var p = clip.play();
+                if (p && p.catch) p.catch(function () { clip.muted = true; clip.play().catch(close); });
+                later(function () { caption.classList.add("visible"); }, 600);
+                var secs = isFinite(clip.duration) && clip.duration > 0 ? clip.duration : 20;
+                later(close, secs * 1000 + 2000);   /* in case "ended" never fires */
+            }
+            armBtn.addEventListener("click", play);
+            skipBtn.addEventListener("click", close);
+            clip.addEventListener("ended", close);
+            clip.addEventListener("error", close);
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+            trigger.addEventListener("click", function () {
+                if (running) return;
+                reset(); running = true;
+                clip.load();               /* preload="none": the typing is the buffer */
+                overlay.hidden = false;
+                overlay.focus({ preventScroll: true });
+                later(type, 300);
             });
         }
 

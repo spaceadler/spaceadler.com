@@ -19,6 +19,8 @@ emptySection = "Hier ist noch nichts."
 emptyLog     = "Das Logbuch hat noch keine Einträge."
 readingTime  = "{{ . }} Min. Lesezeit"
 writeUp      = "Bericht"
+allLog       = "Alle Logbucheinträge →"
+allProjects  = "Alle Projekte →"
 
 translationOnly      = "nur {{ . }}"
 translationOnlyTitle = "Noch nicht übersetzt. Der Link öffnet die Fassung auf {{ . }}."
@@ -41,3 +43,12 @@ notFoundHome  = "Zurück zum Anfang"
 
 footerSource = "Quelle dieser Seite"
 footerNote   = "Handgeschrieben, ohne Tracker."
+
+# Die Apollo-11-Übertragung hinter dem Abzeichen. Das Zitat bleibt in jeder
+# Sprache englisch; nur die Quelle und die Bedienelemente werden übersetzt.
+introQuote       = "That's one small step for [a] man, one giant leap for mankind."
+introAttribution = "Neil A. Armstrong, Apollo 11, 20. Juli 1969"
+introDialogLabel = "Apollo-11-Übertragung"
+introStart       = "Die Apollo-11-Übertragung abspielen"
+introArm         = "[ Übertragung starten ]"
+introSkip        = "Überspringen ››"

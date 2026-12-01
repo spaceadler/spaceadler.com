@@ -1,17 +1,53 @@
 {{ define "main" }}
-{{/* The words come from content/_index.<lang>.md; the list is every log entry,
-     newest first, across both languages. */}}
-<section class="intro">
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
-    <div class="prose">{{ .Content }}</div>
-</section>
+{{/* No introduction: whoever lands here has usually come from the GitHub
+     profile already. The page opens on the log, with the Operating Envelope
+     (from content/_index.<lang>.md) beside it, then a few projects. */}}
+<div class="home">
+    <section class="home-log">
+        <h2 class="index-heading">{{ i18n "latestLog" }}</h2>
+        {{ partial "post-list.html" (dict
+            "ctx"   .
+            "pages" (first 5 (partial "crosslang-pages.html" (dict "ctx" . "section" "log")))
+            "empty" (i18n "emptyLog")) }}
+        <p class="more"><a href="{{ "log/" | relLangURL }}">{{ i18n "allLog" }}</a></p>
+    </section>
 
+    {{- with .Params.spec }}
+    <aside class="envelope">
+        <div class="envelope-title">{{ $.Params.specTitle | default "Operating Envelope" }}</div>
+        <dl>
+            {{- range . }}
+            <dt>{{ index . 0 }}</dt>
+            <dd>{{ index . 1 }}</dd>
+            {{- end }}
+        </dl>
+    </aside>
+    {{- end }}
+</div>
+
+{{- $lang := .Language.Lang }}
+{{- $picked := slice "tetris" "nlz" "homelab" "adleros" "n2t" "uart" }}
 <section class="index">
-    <h2 class="index-heading">{{ i18n "latestLog" }}</h2>
-    {{ partial "post-list.html" (dict
-        "ctx"   .
-        "pages" (partial "crosslang-pages.html" (dict "ctx" . "section" "log"))
-        "empty" (i18n "emptyLog")) }}
+    <h2 class="index-heading">{{ i18n "navProjects" }}</h2>
+    <div class="card-grid">
+        {{- range hugo.Data.projects.groups }}
+        {{- range .items }}
+        {{- if in $picked .key }}
+        <article class="card">
+            <div class="card-art" aria-hidden="true"><svg viewBox="0 0 160 100">{{ .art | safeHTML }}</svg></div>
+            <h3>{{ index .title $lang }}</h3>
+            <p>{{ index .desc $lang }}</p>
+            <p class="card-links">
+                {{- range .links }}
+                {{- with .writeup }}<a href="{{ (printf "log/%s/" .) | relLangURL }}">{{ i18n "writeUp" }}</a>
+                {{- else }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}
+                {{- end }}
+            </p>
+        </article>
+        {{- end }}
+        {{- end }}
+        {{- end }}
+    </div>
+    <p class="more"><a href="{{ "projects/" | relLangURL }}">{{ i18n "allProjects" }}</a></p>
 </section>
 {{ end }}

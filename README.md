@@ -28,9 +28,9 @@ The image is the toolchain, not the site: the source is bind-mounted, so a conte
 
 ```text
 content/                 the words, one file per language side by side
-  _index.{en,de}.md      home: a short intro above the list of entries
+  _index.{en,de}.md      home: the Operating Envelope rows (no intro text)
   projects.{en,de}.md    intro for the Projects page; the cards come from data/
-  about.{en,de}.md       who writes this, and the contact block
+  about.{en,de}.md       what the site is, how it's built, and the contact block
   log/                   the write-ups (Mission, RFC, Note)
 data/projects.json       every project card: en/de title and text, drawing, links
 i18n/{en,de}.toml        every UI string that isn't page content
@@ -42,7 +42,9 @@ layouts/                 all templates, hand-written
   shortcodes/            contact · diagram · figure-spec
   alias.html             redirect template (see Traps)
 assets/css/style.css     the whole stylesheet (fingerprinted at build)
+assets/css/intro.css     the Apollo 11 transmission overlay
 assets/img/pfp.png       the Apollo 11 patch: header logo and every favicon size
+static/media/intro-clip.mp4  the 15-second Apollo 11 clip the transmission plays (592 KB)
 nginx/static.conf        the web container's whole nginx config
 host/                    systemd unit for the tunnel's route
 ```
@@ -79,6 +81,10 @@ The prose is written in my own voice, the one in `content/log/homelab.en.md`. Wh
 | Tables | Get a scroll wrapper, and a header row that is entirely empty is dropped. |
 
 A new project is one entry in `data/projects.json`: a `title` and a `desc` in `en` and `de`, an `art` string of SVG drawn with the same token classes as the diagrams (`ink`, `acc`, `stroke`, `dash`…), and `links`, where `{"writeup": "<slug>"}` points at that log entry in the reader's language.
+
+The home page has no introduction: it opens on the five newest log entries with the **Operating Envelope** beside them (its rows are the `spec` pairs in `content/_index.<lang>.md`), then six projects.
+
+Clicking the patch in the header plays the Apollo 11 transmission over the current page: the wordmark types itself out, a button asks for the click a browser needs before it plays sound, then the clip runs with Armstrong's line as a caption. <kbd>Esc</kbd> or Skip closes it, and nothing navigates.
 
 The header has the three tabs, an `EN`/`DE` switch (plain links to this page's translation, so it works without JavaScript) and a theme button that cycles System, Light and Dark and remembers the choice. The footer links each page to its own source file on GitHub (`origin` in `hugo.toml`; `origin = ""` removes the link) and to the RSS feed.
 
@@ -156,7 +162,7 @@ Each of these has broken the site once, and each one failed with no error.
 | [DESIGN.md](DESIGN.md) | What the site is for, the house rules, the tokens, and the test for anything new |
 | [LICENSE](LICENSE) | BSD-3-Clause, for the code and the writing |
 
-The Apollo 11 mission patch is NASA material and isn't covered by the licence.
+The Apollo 11 mission patch and footage are NASA material and aren't covered by the licence.
 
 ---
 *powered by logic, coffee, and many sleepless nights*

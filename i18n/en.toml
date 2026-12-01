@@ -19,6 +19,8 @@ emptySection = "Nothing here yet."
 emptyLog     = "The log has no entries yet."
 readingTime  = "{{ . }} min read"
 writeUp      = "Write-up"
+allLog       = "All log entries →"
+allProjects  = "All projects →"
 
 # An entry that exists in one language only is listed in both, marked, and
 # linked to the version that does exist.
@@ -43,3 +45,12 @@ notFoundHome  = "Back to the start"
 
 footerSource = "Source of this page"
 footerNote   = "Hand-written, no trackers."
+
+# The Apollo 11 transmission behind the patch. The quote stays in English in
+# every language; only the attribution and the controls translate.
+introQuote       = "That's one small step for [a] man, one giant leap for mankind."
+introAttribution = "Neil A. Armstrong, Apollo 11, 20 July 1969"
+introDialogLabel = "Apollo 11 transmission"
+introStart       = "Play the Apollo 11 transmission"
+introArm         = "[ Start the transmission ]"
+introSkip        = "Skip ››"
