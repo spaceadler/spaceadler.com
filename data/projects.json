@@ -20,6 +20,9 @@
      "art": "<path class=\"stroke\" d=\"M30 38 H60 M30 62 H60 M60 26 H82 A24 24 0 0 1 82 74 H60 Z\"/><circle class=\"stroke\" cx=\"111\" cy=\"50\" r=\"5\"/><path class=\"stroke-acc\" d=\"M116 50 H138\"/>",
      "links": [
       {
+       "writeup": "nand2tetris"
+      },
+      {
        "label": "Code",
        "url": "https://github.com/spaceadler/nand2tetris"
       }
@@ -334,6 +337,9 @@
      },
      "art": "<g class=\"ink\"><rect x=\"44\" y=\"50\" width=\"16\" height=\"34\"/><rect x=\"66\" y=\"36\" width=\"16\" height=\"48\"/><rect x=\"110\" y=\"58\" width=\"16\" height=\"26\"/></g><rect class=\"acc\" x=\"88\" y=\"24\" width=\"16\" height=\"60\"/><path class=\"stroke\" d=\"M38 84 H132\"/>",
      "links": [
+      {
+       "writeup": "spacebudget"
+      },
       {
        "label": "Code",
        "url": "https://github.com/spaceadler/spacebudget"
