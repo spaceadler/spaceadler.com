@@ -44,7 +44,6 @@ notFoundLede  = "This page isn't in the log."
 notFoundHome  = "Back to the start"
 
 footerSource = "Source of this page"
-footerNote   = "Hand-written, no trackers."
 
 # The Apollo 11 transmission behind the patch. The quote stays in English in
 # every language; only the attribution and the controls translate.

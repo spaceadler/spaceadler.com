@@ -42,7 +42,6 @@ notFoundLede  = "Diese Seite steht nicht im Logbuch."
 notFoundHome  = "Zurück zum Anfang"
 
 footerSource = "Quelle dieser Seite"
-footerNote   = "Handgeschrieben, ohne Tracker."
 
 # Die Apollo-11-Übertragung hinter dem Abzeichen. Das Zitat bleibt in jeder
 # Sprache englisch; nur die Quelle und die Bedienelemente werden übersetzt.

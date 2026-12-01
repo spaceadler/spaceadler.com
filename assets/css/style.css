@@ -7,8 +7,7 @@
    ========================================================================== */
 
 :root {
-    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Nimbus Sans", sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 
     --wide: 60rem;      /* header, footer, home page, lists */
@@ -61,7 +60,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: 1.0625rem/1.7 var(--serif);
+    font: 1.0625rem/1.7 var(--sans);
 }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }

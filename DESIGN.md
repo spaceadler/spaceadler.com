@@ -32,13 +32,12 @@ best at. Nothing sits beside it. The header, the footer and the lists of
 entries are wider (60rem), so a list can show the date, the title, the summary
 and the tags on one row.
 
-### Three registers, each with one job
+### Two typefaces, each with one job
 
-- **Serif** (Charter, or the closest system serif) for prose: posts, summaries, the lede.
-- **The system sans** for the interface: the header, headings, tables, captions.
+- **Helvetica** (or Arial, Liberation Sans, Nimbus Sans, whichever the system has) for everything people read: posts, summaries, the header, headings, tables, captions.
 - **Mono** for anything that is data: dates, tags, code, figure labels, diagram text.
 
-A word in the wrong register is the easiest way to break the look.
+A word in the wrong typeface is the easiest way to break the look.
 
 ### Red is a signal
 
@@ -100,7 +99,7 @@ mode (media query and `[data-theme="dark"]`). Change them there, never inline.
 ## 6. Applying this to something new
 
 1. **Does it need a dependency?** If yes, it probably doesn't belong.
-2. **Which register is it?** Prose, interface or data picks the typeface.
+2. **Is it data?** Then it's mono; everything else is Helvetica.
 3. **Does it need colour?** Almost certainly not.
 4. **If it prints a value, is the value true?**
 5. **Does it help someone read a long post?** If it's furniture, leave it out.
