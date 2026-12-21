@@ -9,6 +9,9 @@
         {{- if eq .Section "log" }}
         <p class="post-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            {{- with .Params.updated }}
+            <span>{{ i18n "updated" (time . | time.Format "2006-01-02") }}</span>
+            {{- end }}
             <span>{{ i18n "readingTime" .ReadingTime }}</span>
             {{- with .Params.tags }}
             <span class="tags">{{ range . }}<a href="{{ (printf "tags/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>{{ end }}</span>
