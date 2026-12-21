@@ -1,21 +1,30 @@
 +++
 title = "spacetetris"
 date = 2026-08-14T07:00:00Z
-summary = "My Tetris in C, audited rule by rule against MISRA C:2012 and NASA JPL's Power of 10 and rebuilt to follow them: a deterministic state machine with zero dynamic memory and decoupled I/O."
+updated = 2026-12-21
+summary = "How I built Tetris in C from a drawing, released a version nobody could play, and then found out what it takes to follow the rules NASA's JPL has for code that can't fail."
 # Was /missions/spacetetris/ until the Log replaced Missions and Telemetry.
 aliases = ["/missions/spacetetris/"]
 tags = ["Mission", "C", "MISRA"]
 +++
 
-The first version of this Tetris is the one I wrote after going from HDL back to C: struct-packed, with header files and state machines. That was v1, and I finished it in August. It worked, it didn't care what it ran on, and the old version of this page proudly said it obeyed NASA JPL's Power of 10 rules and MISRA C:2012.
+I want my Tetris to run in an arcade cabinet on the International Space Station. That's where this whole project started, and it explains most of the strange decisions in it, like why a game about falling blocks has 69 safety checks and switches itself off after ten hours.
 
-It didn't. In November I actually went through v1 rule by rule against both, wrote the audit down in [REFACTOR-GOALS.md](https://github.com/spaceadler/spacetetris/blob/main/REFACTOR-GOALS.md), and v2 was rebuilt against it (finished on 2026-11-15). Two of v1's loops had no bound at all, for a start. This entry is about v2, and if you want the long, boring, complete version (every rule, every tool result, and the four places where I deliberately don't follow a rule), that's [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md).
+## Why Tetris
 
-## The state machine
+I thought about making Pac-Man or Pong first, but Tetris looked like the one that would teach me the most. It isn't very hard, it just takes a ton of thinking about what happens when. The name was probably stuck in my head too, because I'd done the hardware half of [nand2tetris](/en/log/nand2tetris/) in January, where you build a computer out of a single logic gate, and I'd stopped before the part that gets you to Tetris. The second half has you write your own Java-like language, and I don't like object-oriented languages, so I decided to get to Tetris my own way.
 
-The game runs as what flight software people call a cyclic executive, which is a fancy name for a loop that does the same five things every frame: read a key, move the state machine one step, check the engine's memory, draw the board, then wait out whatever's left of the frame, 60 times a second. The state machine itself is one `switch` over seven states:
+My own way was C. Once you've built a computer yourself, you see that it really is zeros and ones organized in neat ways, so that we can put abstractions on top of them. The first one is assembly, and the next layer up is C. It's also a good place to be if you don't want to learn a new web framework every year. And a lot of flight software is written in C or C++, and how are you supposed to know C++ if you don't really understand C first?
 
-{{< diagram viewbox="0 0 760 330" caption="The engine's state machine, one transition per tick at most." alt="State machine with seven states. menu goes to game_start on the key 1. game_start shuffles the bag, spawns a piece and goes to block_fall, which moves the piece down every 30 frames and goes to block_stop when the piece is blocked below. block_stop locks the piece into the grid and goes to line_check, which sets a 15-frame lock delay and goes to tetriswait, or goes to game_over if the top row is still filled. tetriswait spawns the next piece and goes back to block_fall, or goes to game_over if the spawn is blocked. game_over goes back to game_start on the key y." >}}
+Before I got to it, though, I spent the early summer on an old Cyclone II, which is an FPGA, a chip you can rewire into your own circuit. I made a full adder, two counters that hand over to each other on three LEDs, and a UART transmitter, which sends bytes down a wire one bit at a time. I'll write about those properly at some point. What matters here is that hardware gets you used to thinking in states, where the circuit is always in exactly one of them and something specific has to happen before it moves to the next.
+
+## I smelled a state machine
+
+If you google "tetris in c", you mostly find Windows programs built around `conio.h`. I wanted the most powered-up, buffed version of Tetris there is, and nand2tetris had taught me that you want the template first and the implementation after. So before writing any code I put on a YouTube video of someone playing Tetris, opened the drawing app on [my own server](/en/log/homelab/), and tried to work out what I was looking at.
+
+I could smell a state machine in there (you can turn anything into one, of course, but this one was barely hiding). There's a menu. A piece falls, and at some point it can't fall any further. You lock it in place, you check for full lines, you wait a moment, and the next one falls. In VHDL I'd have made each of those a state, and in C it's a `switch` with a few cases, or in this case (ha, case) seven.
+
+{{< diagram viewbox="0 0 760 330" caption="The seven states, as they are in version 2." alt="State machine with seven states. menu goes to game_start on the key 1. game_start shuffles the bag, spawns a piece and goes to block_fall, which moves the piece down every 30 frames and goes to block_stop when the piece is blocked below. block_stop locks the piece into the grid and goes to line_check, which sets a 15-frame lock delay and goes to tetriswait, or goes to game_over if the top row is still filled. tetriswait spawns the next piece and goes back to block_fall, or goes to game_over if the spawn is blocked. game_over goes back to game_start on the key y." >}}
 <defs><marker id="st-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <circle class="arrow" cx="80" cy="28" r="6"/>
 <line x1="80" y1="34" x2="80" y2="58" marker-end="url(#st-arrow)"/>
@@ -48,57 +57,90 @@ The game runs as what flight software people call a cyclic executive, which is a
 <text class="label" x="256" y="158">'y'</text>
 {{< /diagram >}}
 
-Nothing in the engine ever sleeps or blocks. Gravity pulls the piece down once every 30 frames (about half a second), a piece that lands waits a 15-frame lock delay before the next one spawns, and the game ends when the top row is still full after the line clears, or when a new piece spawns straight into the blocks. Since time is just a frame counter, the same seed and the same keys always give you the exact same game, tick for tick, and `tools/check.sh` actually checks that: 500,000 scripted ticks through v1 and v2 come out with identical traces.
+It didn't come out like that the first time. I redrew it a lot, because it would be slightly off, or go around in circles forever, or just be plain wrong. But once the drawing was right, the code turned out to be a lot easier than I thought. Even the boring questions, like what goes in a header file, mostly answered themselves, because I could look at the drawing, see what I needed and go and write that part.
 
-Even the randomness had to change, because MISRA bans `rand()` (rule 21.24). So now the pieces come out of a 7-bag shuffled with Fisher-Yates on a xorshift32 generator, and the engine carries the generator's state around itself.
+## Turning a block
 
-## I/O without a single malloc
+You'd think rotating a piece is the easy bit. In my first attempt, by the time a piece had gone through all four turns, it had moved one block to the right. (That version never made it into git, so you'll have to trust me on this.) It looks insignificant, but turning a piece without it wandering off is pretty fundamental to Tetris.
 
-The engine (`tetris.c` and `prng.c`) has no idea what it's being drawn on. It decides *what* happens, like `io_show(IO_SCREEN_GUIDE)`, and the port decides what that looks like. Calls only ever go one way, engine to port, through the eight functions in `io.h`, and exactly one `io_*.c` file defines them. Which one you get depends on whichever file you hand the compiler:
+I wanted to understand it properly before copying anybody's method, so I drew blocks and tried to come up with an algorithm in my head. What I ended up with is a table that has every piece in all four positions, drawn out in ones and zeros. This is the T:
 
-```bash
-gcc @gcc-strict.flags tetris.c prng.c assert_handler.c io_unix.c main.c -o spacetetris
+```c {file="tetris.c"}
+{// TANGO
+ {{0, 1, 0, 0}, {1, 1, 1, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}},
+ {{0, 1, 0, 0}, {0, 1, 1, 0}, {0, 1, 0, 0}, {0, 0, 0, 0}},
+ {{0, 0, 0, 0}, {1, 1, 1, 0}, {0, 1, 0, 0}, {0, 0, 0, 0}},
+ {{0, 1, 0, 0}, {1, 1, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 0}}}
 ```
 
-Funnily enough, this part wasn't really my call, Power of 10 made it for me. Rule 8 keeps the preprocessor down to includes and simple macros, so `#ifdef _WIN32` was out, and rule 9 bans function pointers, so a table of I/O callbacks was out too. Picking the port at link time is basically what's left, and it turned out to be the simplest of the three anyway: there isn't a single `#if` in any `.c` file. So far only the Linux port runs and is tested; the Windows one is only syntax-checked, and the RTOS one is a headless stub.
+Rotating is now just looking at the next row of the table, and since nothing gets calculated, nothing can drift.
 
-All of the game's state lives in one `tetris_engine_t`: the 20x10 grid of `int8_t`, the falling piece, the bag, the frame counters, the PRNG state and two CRC-8 checksums. The whole thing is 260 bytes and sits on `main`'s stack. No object file imports `malloc`, `calloc`, `realloc`, `free` or `alloca` (`tools/callgraph.py` scans the symbols to make sure), and with no VLAs every stack frame has a fixed size. And since the call graph has no cycles (Power of 10 rule 1), you can literally add up the deepest stack: 560 bytes at `-O2`, along `main` → `state_machine` → `physics_get` → `assert_record`. The checksums get recomputed every tick too, so if a grid cell or the score changes behind the engine's back, the game stops in safe mode before it ever draws the broken state.
+And yes, it's called TANGO. Naming the pieces `i`, `j` and `l` looked weird and disorganized, so I looked up the NATO alphabet, and now they're India, Juliett, Lima, Oscar, Sierra, Zulu and Tango. It also happens to sound like something you'd hear over a radio at NASA.
 
-## The rule that changed the program the most
+## Version 1.0, which nobody could play
 
-Power of 10 rule 2 wants a fixed upper bound on every single loop, one a tool can prove just by reading the code. v1 had two loops with no bound at all, plus one that messed with its own counter:
+I released version 1.0 on 8 August. It doesn't build. If you check out that commit and run the command from its own README, the linker complains that the shape table is defined twice and gives up.
+
+Version 1.1 came about 40 minutes later, and that one builds. It shows you a nice menu, you press 1 for a new game, and it quits. You press 4 to exit and it quits as well, so I guess one of the options worked. Here's why:
 
 ```c
-while (1) { ... break; ... }                         // main.c: the game loop
-while ((clock() - start_time) < target_ticks) { }    // main.c: delay_ms()
-
-for (int8_t row = TETRIS_ROWS - 1; row >= 0; row--) {  // tetris.c: line_checker()
-  ...
-        row++; // Re-check this row
+switch (selection) {
+case 1:      // what I wrote
+case '1':    // what I needed
 ```
 
-The delay was easy: the spin now gives up after 10^8 iterations. `line_checker` needed a small argument. Each pass either clears the current row and stays on it (because the row above just fell into it) or moves up one, and there are at most 20 of each, so 40 passes always reach the top. The loop counts passes now, and a check after it makes sure every row got looked at.
+Your keyboard doesn't send the number one, it sends the character `'1'`, which is stored as the number 49. So the menu was waiting for a 1, got a 49, decided it had no idea what that was, and left. The fix was two quote marks, on a key right next to Enter. gcc with `-Wall -Wextra` doesn't say a word about it, because comparing a number with a number is perfectly fine C.
 
-The game loop was the weird one. A game you can play forever is an unbounded loop by definition, so the only way to bound it was to give it a time limit:
+And if you fix only the menu, exactly one piece falls. My comment above that part says to call `spawn_piece()` when you're done checking the lines, and then the code never calls it.
 
-```c
-static const uint32_t MAX_GAME_TICKS = (uint32_t)TARGET_FPS * 3600U * 10U;
+I don't really remember that evening anymore, but the commits do. Version 1.2 went up 91 minutes after 1.0, and that one you could actually play. Its message says "logic was correct, issue was display". The logic was not correct.
 
-for (uint32_t tick = 0U; (tick < MAX_GAME_TICKS) && (running != 0); tick++) {
-  running = run_tick(&engine);
+## The machine obeys
+
+So now I had a Tetris that worked, and I had this website, where the first version of this very page said: "The machine obeys the NASA Power of 10 rules and MISRA C:2012."
+
+It did not. The repo even had a file in it, [REFACTOR-GOALS.md](https://github.com/spaceadler/spacetetris/blob/main/REFACTOR-GOALS.md), that went through both sets of rules and listed what the game was breaking.
+
+The Power of 10 is ten rules that Gerard Holzmann at NASA's Jet Propulsion Laboratory published in 2006, for code where a crash is a much bigger deal than losing your high score. No recursion, no loop without a limit, no function longer than a sheet of paper. My game passed three of them. They were the ones about recursion, memory allocation and pointers, where you pass by not using something, and I hadn't used it.
+
+MISRA is a separate set of rules that comes from the car industry, because you don't want your brakes to crash either. A checker found 67 problems with that one. In Tetris.
+
+Some of them I could have seen coming. JPL wants a function to fit in about 60 lines, and my `state_machine` had 75. When I started, every state in there was a skeleton that I thought would stay short. Then the physics grew so much that I had to move it into its own function, and after that I pretty much cut my losses and left the rest where it was.
+
+## What happens on a bad day
+
+The rewrite, version 2, was finished on 15 November, and the rule that changed the most is the one about loops. Every loop needs a limit that you can prove just by reading the code. This is how version 1 waited for the next frame:
+
+```c {file="main.c"}
+while ((clock() - start_time) < target_ticks) {
+  // Do nothing
 }
 ```
 
-That's 2,160,000 ticks, which means that after ten hours spacetetris just quits on its own. The headless RTOS build shows that it actually works: with no input, it plays one game, runs out all 2,160,000 ticks and exits with 0. Building a time limit into Tetris is a strange thing to do, but it's exactly what turns "this program terminates" into something a tool can check.
+It keeps looking at the clock until enough time has passed, which is fine for as long as the clock works. If the clock ever stops, the game sits there forever without crashing or telling you anything. In version 2 it gives up after a hundred million looks and says so.
 
-## Build and checks
+Then there's the game itself. A game you can play for as long as you want is an endless loop by definition, so it needed a limit too, and that's why spacetetris quits after ten hours. (If you ever get that far, please go outside.)
 
-There's no build system at all, just one compiler call that reads its options from a file (`gcc @gcc-strict.flags`). For clang that's easy, because clang has `-Weverything`, which turns on literally every warning it has. gcc doesn't have a switch like that, so `gcc-strict.flags` does it the long way: it turns on every C warning that gcc 12 itself reports as off under `-Wall -Wextra` (64 of them, according to `gcc -Q --help=warnings`), cranks every leveled warning up to its maximum, and puts `-std=c99 -pedantic-errors -Werror -O2` on top. I also borrowed two budgets from flight software while I was at it: no stack frame bigger than 512 bytes (`-Wstack-usage=512`), and no object bigger than 1 KB. With all of that on, both compilers build the Linux and RTOS versions with zero warnings, at `-O2` and at `-O0` (the Windows one is only syntax-checked so far).
+The menu had a problem like that as well. C tells you whether it managed to read a key, and version 1 never looked. Take the keyboard away and it asks for a key, gets nothing, and asks again until you kill it. Version 2 notices that nobody is there and quits.
 
-A few warnings are switched off on purpose, and each one is written out as an explicit `-Wno-...` so nobody (me included) mistakes it for one I forgot. My favourite is clang's `-Wcovered-switch-default`: MISRA 16.4 wants a `default` in every `switch`, gcc's `-Wswitch-default` wants the same thing, and clang's warning wants the exact opposite, so no code on earth satisfies all three. `-Wswitch-enum` stays on in both compilers and still catches a forgotten enum case.
+None of this shows up when you're playing.
 
-cppcheck 2.10 with its MISRA addon finds nothing in the engine, the fault handler or `main.c`. All it reports is rules 21.6 and 21.10 in the two terminal ports (standard I/O and `<time.h>`), and those are deviations D1 and D2, because talking to a terminal is literally those files' whole job. gcc `-fanalyzer` and clang `--analyze` both come back with zero findings, and Cobra checks the Power of 10 rules. Neither cppcheck nor Cobra is a certified MISRA checker, though, which is why the repo says the code *follows* MISRA C:2012 and never calls it compliant. `tools/check.sh` runs all of it, 44 checks in about five minutes on the Pi.
+## That would never happen
 
-## Where it stands
+There's a story about Margaret Hamilton, who led the team that wrote the Apollo flight software. She sometimes brought her little daughter Lauren to work, and one day Lauren was playing with the simulator and crashed it by starting the prelaunch program in the middle of a flight. Hamilton wanted a check against that and was told it would never happen, because astronauts are trained too well. Then on Apollo 8, Jim Lovell did exactly that, and it wiped out his navigation data.
 
-The Linux port is done. The Windows port still hasn't met a real MinGW, and the RTOS port is a stub with no timer, buttons or display. A real RTOS port is next, and the TODOs in `io_rtos.c` already name the calls it'll make (`vTaskDelay`, GPIO, UART), so at least past me left future me a map.
+Version 1 has one check that's there because of her kid. When a piece lands, the game makes sure it isn't about to write a block outside the board. As far as I could tell that was impossible, but I remembered the story and put it in anyway.
+
+That's a nice story until you count the assertions, which are the checks that JPL's rules actually ask for. Version 1 had 15 functions and zero of them. Version 2 has 69. If one of them fails, the game stops and tells you which line it was, and it also checks the board and the score every single frame in case something changed them behind its back.
+
+## A compliance engine that happens to run Tetris
+
+On paper it now follows all ten of JPL's rules, and of the 67 MISRA findings there are two left, both on purpose. They're about printing to a terminal and reading the clock, and a terminal game has to do both. I say "follows" and not "compliant", because the tools I can run at home aren't certified checkers. Every rule, result and exception is in [COMPLIANCE.md](https://github.com/spaceadler/spacetetris/blob/main/COMPLIANCE.md), if you're into that.
+
+The funny part is that you can't tell. Both versions got the same pieces and the same key presses for 500,000 frames and did exactly the same thing on every one of them, except that version 1 is 617 lines long and version 2 is 1,807. At this point it's a compliance engine that happens to run Tetris.
+
+Making sure it complies takes more time and effort than the game ever did, and catching each problem is kinda the fun part.
+
+So can it go to the ISS? I mean, technically it could run in a makeshift arcade up there. I doubt anyone at NASA would let me plug it in, because following ten rules is a long way from being flight software, and so far it only really runs on Linux. The Windows version has never met a real Windows machine, and the version for a small embedded board is an empty shell that plays one silent game and exits.
+
+If any of this sounds fun, pick a game and do the same to it. Snake would work, or the Pong I didn't make. The rules fit on [a few pages](https://www.eecs.umich.edu/~imarkov/10rules.pdf), and [my code](https://github.com/spaceadler/spacetetris) is there if you want to see what you're getting into.
