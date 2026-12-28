@@ -116,6 +116,7 @@
             <a href="{{ .RelPermalink }}">RSS</a>
             {{- end }}
             {{- /* Plain text until studioURL is set in hugo.toml, then a link. */}}
+            <span>&copy; 2026 spaceadler</span>
             <span class="studio">{{ with site.Params.studioURL }}<a href="{{ . }}" rel="noopener">{{ i18n "footerStudio" }}</a>{{ else }}{{ i18n "footerStudio" }}{{ end }}</span>
         </div>
     </footer>
