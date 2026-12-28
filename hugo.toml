@@ -53,6 +53,7 @@ defaultContentLanguageInSubdir = true
   # time from .env (HUGO_PARAMS_SOCIAL_EMAIL), so it never lands in git.
   [params.social]
     github       = "https://github.com/spaceadler"
+    youtube      = "https://www.youtube.com/@spaceadler"
     email        = ""
     emailPending = false
 
