@@ -8,9 +8,9 @@ aliases = ["/about/", "/hardware/", "/flight-hardware/"]
 specTitle = "Operating Envelope"
 spec = [
   ["Discipline",  "Computer Engineering"],
-  ["Focus",       "FSW · FPGA"],
-  ["Languages",   "C · VHDL · Python · Bash · RISC-V assembly (RV32I) · C++ (basics)"],
-  ["Toolchain",   "Quartus · GHDL · gcc/clang · Cppcheck · ROS 2"],
+  ["Focus",       "FSW, FPGA"],
+  ["Languages",   "C, VHDL, Python, Bash, RISC-V assembly (RV32I), C++ (basics)"],
+  ["Toolchain",   "Quartus, GHDL, gcc/clang, Cppcheck, ROS 2"],
 ]
 +++
 
