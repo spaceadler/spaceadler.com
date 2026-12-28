@@ -12,7 +12,7 @@ spec = [
 ]
 +++
 
-Ich studiere Technische Informatik und arbeite als wissenschaftliche Hilfskraft in einem Robotiklabor an meiner Hochschule. Das meiste, was ich baue, dreht sich um Flugsoftware, Avionik und FPGAs, also um Systeme, bei denen Hardware und Software zusammen entworfen werden müssen.
+Hi! Ich studiere Technische Informatik. Das meiste, woran ich arbeite, liegt irgendwo zwischen FPGAs, FSW und Avionik :)
 
 Diese Seite hält diese Arbeit fest. Jedes Projekt steht auf der Seite [Projekte](/de/projects/), und die größeren haben einen ausführlichen Bericht im [Logbuch](/de/log/).
 

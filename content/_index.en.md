@@ -14,7 +14,7 @@ spec = [
 ]
 +++
 
-I'm a computer engineering student and a research assistant in a university robotics lab. Most of what I build sits around flight software, avionics and FPGAs, where hardware and software have to be designed together.
+Hi! I'm a computer engineering student. Most of what I work on sits between FPGAs, FSW, and avionics :)
 
 This site is a record of that work. Every project is on the [Projects](/en/projects/) page, and the bigger ones have a full write-up in the [Log](/en/log/).
 
