@@ -1,35 +1,49 @@
 +++
 title = "Mein selbst gehostetes Homelab"
 date = 2026-11-23T19:00:00Z
-summary = "Wie ein einziges Skript aus einem Raspberry Pi meine eigene private Cloud mit etwa 30 Apps macht, erreichbar von meinen Geräten und von niemandem sonst."
+updated = 2026-12-29
+summary = "Ich habe mir einen Raspberry Pi gekauft, um zu lernen, wie Hardware funktioniert, und daraus ist meine eigene private Cloud geworden. So ist sie gewachsen, von einem leeren Ordner bis zu etwa 30 Apps mit einem einzigen Bildschirm obendrauf."
 tags = ["Mission", "Linux", "Docker", "IaC"]
 +++
 
-Kurz vor der Uni habe ich mir den Raspberry Pi gekauft, von dem ich im Internet so viel gehört hatte, um die Abstraktionsbarriere zu durchbrechen und endlich mal Hardware anzufassen. Passiert ist dann, dass ich tagtäglich mit Linux und SSH zu tun hatte und am Ende bei DevOps- und Sysadmin-Fähigkeiten gelandet bin statt bei Embedded. In diesem Beitrag geht es darum, was aus diesen Fähigkeiten geworden ist.
+Eigentlich wusste ich gar nicht, dass ich eine Cloud haben will. Im September 2025 war mein Sommerjob gerade vorbei, bis zur Uni war es noch ungefähr ein Monat, und mein letztes Gehalt hatte ich zur Seite gelegt, um zu lernen, wie Hardware funktioniert. Also habe ich überlegt, was so ziemlich das Bekannteste an Hardware ist, was man kaufen kann. Es wurden ein Raspberry Pi 4 und eine SSD mit einem Terabyte für ungefähr 190 € (220 $), und erst danach habe ich gefragt, was man damit eigentlich macht. (Das ist die falsche Reihenfolge, ich weiß. Aber wenn ich das Ding habe, finde ich es schon raus, und wenn ich es erst planen muss, fange ich nie an.)
 
-Der Pi kam im September 2025, im Oktober habe ich Debian, Docker Compose und Tailscale draufgepackt und mit dem Self-Hosting angefangen, und inzwischen laufen darauf ein paar Dutzend Apps. Bei so vielen ist die einzige echte Dokumentation eines von Hand eingerichteten Servers das eigene Gedächtnis, und das ist ein schlechter Ort für einen Server: Wenn die Platte stirbt, ist alles weg, mitsamt jedem Passwort, das du dafür erzeugt hast.
+Eine der Antworten war ein Homelab, also im Grunde ein Server zu Hause, auf dem die eigenen Apps laufen. Mir sind diese Videos eingefallen, in denen jemand seine eigene Wikipedia hostet, falls das Internet mal ausfällt, und ich dachte, verdammt, okay, damit wäre wenigstens das Terabyte gerechtfertigt.
 
-Deshalb schreibt das [homelab-Repo](https://github.com/spaceadler/homelab) den ganzen Server als Infrastructure as Code auf: ein Ordner voller Textdateien und ein einziges Skript, `install.sh`, das einen frischen 64-Bit-Rechner mit Debian oder Ubuntu (der Referenzaufbau ist ein Pi 4) in eine private Cloud mit etwa 30 Apps verwandelt. Der Test, den ich dabei im Kopf habe, ist ein Brand. Wenn der Pi abfackelt, kaufe ich einen neuen, klone das Repo, spiele das Backup zurück, starte das Skript, und alles ist wieder so wie vorher. Mein eigenes `~/homelab` hat dieselbe Struktur wie das Repo: `containers/` mit einem Ordner pro App, `storage/` mit meinen Dateien als ganz normale Ordner, `backup/`, `dev/` für meine Repos und `mailbox/` als Eingang für unsortierte Dateien.
+## Am Anfang war ein Ordner
 
-## Wozu das Ganze
+Man würde denken, ein Server fängt mit einem Server an, aber meiner hat mit einem leeren Ordner namens `homelab` angefangen, den ich an dem Tag angelegt habe, an dem ich den Pi gekauft habe. Darin sind zwei Ordner wichtig. In `containers/` liegen die Apps und in `storage/` meine Dateien, als ganz normale Ordner, die man einfach aufmachen kann.
 
-Für mich läuft es darauf hinaus, dass ich meine Dateien lieber besitze als miete. Fotos, Musik, Notizen, Dokumente, Kalender und Passwörter liegen auf einer Platte bei mir zu Hause, in ganz normalen Ordnern, und reinkommen kann man nur über meine eigenen Geräte. Die lange Version dieses Arguments steht im [TL;DR](https://github.com/spaceadler/homelab/blob/main/abstract.md) des Repos (auf Englisch); hier geht es darum, wie es funktioniert.
+Es gibt eine Regel, und die lautet, dass alles, worum es mir leidtun würde, irgendwo in diesem einen Ordner liegt. Meine Fotos sind also einfach Fotos in einem Ordner, und wenn ich mit meiner ganzen Cloud auf einen anderen Computer umziehen will, ziehe ich mit einem Ordner um. Das klingt zu einfach, um viel Zeit hineinzustecken, und ich habe viel Zeit hineingesteckt.
 
-## Was das Skript macht
+## Eine App ist eine Textdatei
 
-`install.sh` geht jedes Mal dieselben Schritte durch. Zuerst der Host: Docker, Tailscale und die Firewall (dazu gleich mehr). Dann die Apps, die du aus `containers/catalog.tsv` auswählst, einer tabulatorgetrennten Datei mit einer Zeile pro App (Ordner, Subdomain, Port, Icon, Name und eine Kurzbeschreibung); die Kern-Apps werden immer installiert, und das sind nginx, Pi-hole, Vaultwarden und der Startbildschirm. Dann die Secrets, bei denen jedes Passwort und jeder Schlüssel direkt auf dem Rechner mit `openssl` erzeugt wird. Dann die Konfiguration, also bekommt jede App ihre `.env` und ihre nginx-Route, und Pi-hole bekommt einen einzigen Wildcard-DNS-Eintrag, der alle abdeckt. Und zum Schluss fahren die Apps hoch, nginx lädt neu, und der Startbildschirm verbindet sich.
+Jede App bekommt ihren eigenen Ordner in `containers/`, und darin liegt eine Textdatei, in der steht, wie man sie startet. Das hier ist eine komplette, für eine Notiz-App namens Memos:
 
-Das Beste daran ist, dass du es jederzeit nochmal laufen lassen kannst. So fügst du eine App hinzu, änderst eine Einstellung oder machst ein Update, und es stoppt oder löscht dabei nie etwas.
+```yaml {file="docker-compose.yml"}
+services:
+  memos:
+    image: neosmemo/memos:stable
+    container_name: memos
+    restart: unless-stopped
+    ports:
+      - "5230:5230"
+    volumes:
+      - ./memos:/var/opt/memos
+    environment:
+      MEMOS_MODE: prod
+      MEMOS_PORT: 5230
+```
 
-Die Secrets waren der fummelige Teil. Jeder App-Ordner hat eine `.env.example` mit Platzhaltern wie `__PASS__` (32 Buchstaben und Ziffern) oder `__HEX64__`, und das Skript füllt jeden davon genau einmal aus. Danach bleibt der App-Teil ihrer `.env` unangetastet, denn das Datenbankpasswort einer App neu zu erzeugen, die schon eine Datenbank hat, ist eine super Methode, sich selbst auszusperren. Bekommt eine App später eine neue Einstellung, wird nur dieser neue Schlüssel angehängt. Die `.env`-Dateien sind `chmod 600` und landen nie in einem Commit, und wo eine Upstream-Compose-Datei einen öffentlichen Standardwert mitbringt (zum Beispiel Dawarichs `SECRET_KEY_BASE=CHANGE_ME`), macht das Repo den Wert zur Pflicht und erzeugt ihn.
+`image` sagt, was laufen soll, `ports`, an welcher Tür es lauscht, `volumes`, wo es seine Sachen aufhebt (genau hier, im selben Ordner), und `restart` heißt, dass es wieder aufstehen soll, wenn es umfällt, außer ich habe es selbst angehalten. Ein Befehl liest die Datei, lädt herunter, was drinsteht, und startet es.
 
-Jeder App-Ordner folgt demselben Vertrag: `docker-compose.yml` (das Rezept), `.env.example` (die Einstellungen) und `nginx.conf.template` (die Route, zum Beispiel `gallery.*` zum Port von Immich). Alles, was Pflicht ist, steht als `${VAR:?run ./install.sh}` da, sodass ein fehlender Wert laut scheitert, statt still zu einem leeren String zu werden. Apps, die mehr brauchen, bekommen Hooks: `configure.sh` läuft bei jeder Installation, `post-start.sh` läuft, sobald die App oben ist (Vaultwarden richtet damit `tailscale serve` ein), und `pre-start.sh` kann eine App zurückhalten. Mein Liebling ist Kiwix: Sein `pre-start.sh` endet mit 10, was "starte mich noch nicht" heißt, bis du ihm tatsächlich eine `.zim`-Datei gegeben hast.
+Das nennt sich Infrastructure as Code, was klingt, als bräuchte man dafür ein Zertifikat, und es ist eine Textdatei. Mir gefällt daran, dass nichts an meinem Server nur in meinem Kopf ist. Wenn man einen Server von Hand einrichtet, ist die einzige Dokumentation das eigene Gedächtnis, und das ist ein schlechter Ort für einen Server.
 
-Für den Speicher gibt es eine Regel, und die hält die Backups vernünftig. Alles, was du verlieren würdest, kommt in einen normalen `./ordner`, den die Backups kopieren und den du auf einen neuen Rechner mitnehmen kannst. Alles, was die App selbst wieder aufbauen kann (Caches, Job-Queues, Suchindizes, heruntergeladene Modelle), kommt in ein Docker-Volume, damit es die Backups nicht aufbläht. Deine Fotos sind also einfach Fotos in einem Ordner, und wenn alles kaputtgeht, steckst du die Platte an irgendeinen Computer und ziehst sie raus.
+## Die Rohre
 
-## Wie alles verbunden ist
+Das war der schwerste Teil, weil alles neu für mich war. Linux, SSH, Docker, ein Computer ohne Bildschirm. Also habe ich nicht gleich Apps gesammelt, sondern erst mal versucht zu verstehen, was passiert, wenn ich auf eine tippe.
 
-Das Ziel ist schnell gesagt: Nichts im Homelab antwortet dem Internet oder meinem WLAN zu Hause, nur Geräten in meinem Tailnet. Der Router leitet überhaupt keine Ports weiter, weil Tailscale nur ausgehende Verbindungen aufbaut und sich selbst durch das NAT schlägt.
+Sagen wir, ich bin unterwegs und mache meine Fotos auf. Zuerst geht das durch Tailscale, einen privaten Tunnel, den nur die Geräte benutzen können, die ich hineingelassen habe. Dann muss jemand wissen, wo "Fotos" ist, und das ist Pi-hole, ein Telefonbuch für mein Netzwerk, das nebenbei die Nummern von Werbefirmen verliert. Und dann bin ich beim Pi, aber der hat viele Türen, eine pro App, und nginx steht im Flur und sagt, Fotos, dritte Tür links.
 
 {{< diagram viewbox="0 0 760 300" caption="Von einem Gerät im Tailnet bis zu einer App. Das Heimnetz bekommt nichts." alt="Geräte im Tailnet erreichen den Homelab-Host über Tailscale. Pi-hole löst jeden Namen unter homelab.local auf die Tailscale-IP des Hosts auf, nginx auf Port 80 leitet jeden Namen an seine App weiter, und Vaultwarden ist nur über HTTPS mit tailscale serve erreichbar. Verbindungen aus dem Heimnetz verwirft die Firewall." >}}
 <defs><marker id="hl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
@@ -58,24 +72,56 @@ Das Ziel ist schnell gesagt: Nichts im Homelab antwortet dem Internet oder meine
 <text class="label" x="250" y="242">von der Firewall verworfen</text>
 {{< /diagram >}}
 
-Vom Handy bis zu einer App sind es drei Schritte. Pi-hole hat einen Wildcard-Eintrag, der jeden Namen unter `*.homelab.local` auf die Tailscale-IP des Rechners schickt. nginx auf Port 80 sucht die App anhand des Namens aus (das ist zwar einfaches HTTP, aber es läuft nur innerhalb des WireGuard-Tunnels) und leitet an den Port der App weiter. Vaultwarden ist die Ausnahme: Es hängt an 127.0.0.1 und ist nur über echtes HTTPS mit `tailscale serve` erreichbar, denn ein Passwortmanager hat auf einfachem HTTP nichts verloren.
+Mein Router leitet dafür keinen einzigen Port weiter, weil Tailscale immer nur nach außen wählt. Eine Sonderbehandlung bekommt nur Vaultwarden, weil da meine Passwörter drin sind. Es hört nur auf die Maschine selbst, und Tailscale setzt echtes HTTPS davor.
 
-Die Firewall hat den Haken, vor dem ich jeden warnen würde. ufw blockt alles, was über die physischen Netzwerkkarten reinkommt, und das deckt alles ab, was direkt auf dem Host läuft. Ports, die Docker veröffentlicht, laufen aber gar nicht erst durch die Regeln von ufw: Docker leitet sie per DNAT um und schickt sie durch seine eigene FORWARD-Chain. Deshalb schreibt `install.sh` zusätzlich eine Regel in `DOCKER-USER`, die eine Chain, die Docker dir überlässt, und die verwirft neue Verbindungen von genau diesen Karten. Antworten auf Verbindungen, die die Container selbst aufgemacht haben, kommen weiter durch, und `tailscale0` bleibt unberührt. Aus dem Heimnetz antwortet nichts, über Tailscale alles. (Pi-hole musste auch noch einen kleinen Kampf gewinnen: Auf Systemen mit systemd-resolved, etwa Ubuntu, ist Port 53 schon belegt, also schiebt das Skript systemd-resolved vorher von dort weg.)
+Am ersten Abend liefen genau zwei Dinge, nginx und ein Dashboard, auf dem nichts zu sehen war. Das hat ein paar Stunden gedauert, und dann habe ich aufgehört, weil ich sicher sein wollte, dass ich Docker richtig verstanden habe, bevor ich mich übernehme. Eine große Katastrophe gab es hier übrigens nicht. Ich habe vorher viel gelesen, und danach war es vor allem Gewöhnung.
 
-## Der Startbildschirm
+## Noch ein Ordner, und noch einer
 
-`http://homelab.local` öffnet [adlerOS](https://github.com/spaceadler/adleros), einen Startbildschirm mit App Store im Stil von umbrelOS. Er hat in diesem Repo angefangen, ist am 2026-10-17 in ein eigenes umgezogen und hat am 2026-11-20 Version 1.0 erreicht. Spannend ist vor allem, was er nicht darf. adlerOS bekommt keinen Docker-Zugriff und kein Root. Wenn du auf "Update" oder "Backup" drückst, schreibt es eine Anfrage in eine Warteschlange, und ein kleiner Helfer (ein systemd-Dienst, der unter meinem Benutzer läuft) führt nur die Aktionen aus, die in `scripts/agent/actions.json` stehen. Das Schlimmste, was ein kompromittierter Startbildschirm also tun könnte, ist, um eine davon zu bitten: eine App stoppen oder löschen (die Daten bleiben), eine aus dem Katalog installieren oder eine Compose-Datei starten, die schon da ist. Neustart, Herunterfahren und Löschen brauchen zusätzlich den Admin-Modus, und der will mein Passwort.
+Wenn die Rohre liegen, ist eine App nur noch ein neuer Ordner mit einer Textdatei drin, also habe ich in den nächsten Wochen welche gesammelt. In Vikunja sind meine Aufgaben, in Immich meine Fotos (die neuen schickt mein Handy von selbst dorthin), in Vaultwarden die Passwörter, Navidrome ist meine Musik, Paperless liest meine Dokumente, damit ich darin suchen kann, und in Gitea liegt mein ganzer Code. Inzwischen sind es ungefähr 30, und bei jeder einzelnen dachte ich, wie habe ich bloß ohne gelebt?
 
-## Backups
+Die beste ist Dawarich, das aufschreibt, wo ich war. Ich habe es einmal eingerichtet und dann vergessen, und Monate später konnte ich nachschauen, wo ich an irgendeinem Dienstag war. Und dann gibt es noch Kiwix mit der Offline-Wikipedia, einem der Gründe, warum ich mit dem Ganzen angefangen habe, und ich mache es kaum auf. Ich meine, wer will schon jeden Tag Wikipedia lesen?
 
-Die Backups folgen 3-2-1: drei Kopien auf zwei verschiedenen Rechnern, eine davon außer Haus, gebaut aus Syncthing und einer verschlüsselten Cloud, sodass kein Anbieter jemals eine lesbare Kopie hat. `backup.sh` stoppt jeden laufenden Stack, kopiert `containers/` (Konfigurationen, Secrets und App-Datenbanken) mit exakten Rechten in einen datierten Ordner und startet alles wieder. Das Stoppen ist genau der Punkt, denn die Dateien einer laufenden Datenbank ändern sich mitten im Kopieren und kommen kaputt an, während eine gestoppte ein konsistenter Schnappschuss ist. Deshalb wird `containers/` selbst auch nirgendwohin synchronisiert.
+Alle haben mir auch gesagt, dass ich das jetzt ewig warten muss. Ehrlich gesagt richte ich es meistens ein und denke nicht mehr daran. Lange gedauert hat das Einrichten, das waren Wochen und viel mehr, als ich dachte.
 
-## Wovor ich einen Freund warnen würde
+## Wenn es brennt
 
-Perfekt ist es nicht, und die Doku sagt das auch. Glance, Cup und der Beszel-Agent hängen `/var/run/docker.sock` ein, um deine Container anzuzeigen, und Dockers API hat keinen Nur-Lese-Modus, also könnte jeder von ihnen Docker steuern, wenn er kompromittiert wäre. Syncthing und File Browser sehen den ganzen Homelab-Ordner, `.env`-Dateien inklusive, also würde eine Syncthing-Freigabe des Repo-Wurzelordners deine Secrets gleich mitschicken. Und `backup.sh` kopiert die Secrets auch, also hält jeder Ort, an dem die Backups landen, die Schlüssel zum ganzen Lab.
+Im selben September wurden in einem Rechenzentrum der Regierung in Südkorea [Batterien aus einem Serverraum geräumt](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156722004), und eine davon hat Feuer gefangen. Verbrannt ist unter anderem ein Cloud-Laufwerk, auf dem Beamte ihre Arbeitsdateien hatten. Darauf lagen [858 Terabyte](https://www.koreajoongangdaily.com/korea/nirs-fire-destroys-governments-cloud-storage-system-no-backups-available/12294122), und es gab kein Backup, weil es dafür zu groß war.
 
-## Der eine öffentliche Teil
+Meins ist ein Terabyte, auf einer SSD, neben einem kleinen Computer, und hat damit genau dasselbe Problem. Dafür gibt es eine Regel, die 3-2-1 heißt, also drei Kopien, auf zwei Arten von Speicher, und eine davon woanders. Meine erste Kopie ist die SSD am Pi. Die zweite ist die Festplatte in meinem PC, und Syncthing hält die beiden so ziemlich seit dem Anfang auf demselben Stand. Die dritte liegt verschlüsselt auf einem Server in irgendeinem Gebäude, das ich nie gesehen habe, und wenn mein Zimmer abbrennt, ist sie die, die zählt.
 
-Genau eine Sache auf dem Pi ist aus dem Internet erreichbar, und die liest du gerade. spaceadler.com geht über einen Cloudflare Tunnel raus, der auch nur nach außen wählt, also ist immer noch kein Port weitergeleitet, und keine Adresse zeigt auf mein Zuhause. Das nginx der Seite sitzt in einem Docker-Netz, das nirgendwohin eine Route hat außer zum Tunnel.
+Eine Datenbank kann man allerdings nicht einfach kopieren, während eine App hineinschreibt. Das ist, als würde man eine Seite fotografieren, auf der gerade noch jemand schreibt. Deshalb wird `containers/` nie direkt synchronisiert. Die Apps werden kurz angehalten, eingepackt und wieder gestartet, und auf die Reise geht die Kopie davon.
 
-Das Lustige daran ist, dass das derselbe Pi ist, den ich gekauft habe, um näher an die Hardware zu kommen. Das hat er nie wirklich geschafft, aber er betreibt meine Fotos, meine Musik, meine Passwörter und diese Website, und jedes Stück davon ist aufgeschrieben.
+Und ein Backup, das man nie ausprobiert hat, ist nur eine Hoffnung. Also habe ich meine Aufgaben-App mit nichts als ihrer Textdatei gestartet, und da waren null Aufgaben drin. Dann habe ich ihr die Daten aus dem Backup gegeben, und alle 491 waren wieder da.
+
+## Aufschreiben
+
+Im Januar 2026 habe ich die ganze Idee auf GitHub gestellt und die README in fünf Tagen ungefähr 50 Mal umgeschrieben. Das Lustige ist, dass sich die Worte ständig geändert haben und die Ordner so ziemlich gleich geblieben sind.
+
+Im August ist diese Website eingezogen, und anders als alles andere in diesem Beitrag kann man sie aus dem Internet erreichen. Sie geht über einen Cloudflare Tunnel raus, der auch nur nach außen wählt, also gibt es immer noch keinen offenen Port und keine Adresse, die auf mein Zuhause zeigt. Ihr nginx sitzt in einem eigenen Netz, das nirgendwohin führt außer zu diesem Tunnel.
+
+Im Oktober hat [das Repo](https://github.com/spaceadler/homelab) dann ein Skript bekommen, `install.sh`, das all das auf einem frischen Debian oder Ubuntu einrichtet. Mein eigenes Homelab habe ich von Hand gebaut, das Skript hat eine KI geschrieben. Es installiert Docker und Tailscale, lässt einen die Apps aussuchen, denkt sich für alles, was eins braucht, ein neues Passwort aus und startet sie. Man kann es jederzeit nochmal laufen lassen, wenn man etwas dazuhaben will, und es löscht dabei nichts.
+
+Falls du das stattdessen von Hand machst, würde ich dich vor einer Sache warnen. Die übliche Firewall auf diesen Systemen ist ufw, und Docker läuft einfach an ihr vorbei. Man sagt ufw, es soll alles blockieren, es behauptet, dass es das tut, und jeder Port, den Docker aufgemacht hat, antwortet trotzdem dem ganzen WLAN. Die Regeln müssen in eine Chain namens `DOCKER-USER`, das ist der eine Platz, den Docker einem lässt, und auch das macht das Skript.
+
+Perfekt ist es nicht. Drei der Überwachungstools dürfen den Socket von Docker lesen, damit sie anzeigen können, was läuft, und wer mit diesem Socket reden kann, kann Docker auch steuern. Im Repo gibt es [eine Seite dazu](https://github.com/spaceadler/homelab/blob/main/docs/security.md) (auf Englisch).
+
+## Ich war so neidisch
+
+Nach einem Jahr hatte ich also 30 Apps, und 30 Apps sehen aus wie 30 verschiedene Websites. Und dann empfiehlt mir YouTube umbrelOS, eine Cloud für zu Hause mit einem einzigen schönen Bildschirm für alles. Es ist fertig, jeder kann es installieren, und ich hatte die ganze Zeit in etwas gesteckt, das es schon gibt. Ich war so neidisch.
+
+Aber es ist ein ganzes Betriebssystem. Ich hätte da einziehen müssen, und ich hatte schon ein Haus. Also wollte ich diesen Bildschirm auf dem, was ich gebaut hatte.
+
+Das ist [adlerOS](https://github.com/spaceadler/adleros). Es hat im Oktober im Homelab-Repo angefangen, bald darauf sein eigenes bekommen und am 20. November Version 1.0 erreicht. Mir ist wichtig, wer hier was gemacht hat. Die Ordner, die Dateien und die Rohre sind von mir, und das habe ich auf die langsame Art gelernt. adlerOS hat Claude geschrieben, und zwar komplett. Ich habe gesagt, was es sein soll und was es nicht darf.
+
+Es läuft in einem Browser-Tab und sieht aus wie ein einziger Computer. Die Fotos darin kommen aus Immich, die Dokumente aus Paperless und die Musik aus Navidrome, und eine Notiz ist eine Datei in einem Ordner in `storage/`, womit wir wieder bei dem wären, was ich als Erstes angelegt habe. Ich schreibe am PC etwas auf, und beim Einkaufen ist es auf meinem Handy, und deshalb ist dieser Tab auf meinem zweiten Bildschirm so gut wie immer offen.
+
+Meine eine Regel war, dass es immer nur obendrauf sitzt. Wenn ich adlerOS anhalte, ist es weg, und alles darunter läuft weiter. Es kommt auch nicht an Docker ran und hat kein Root. Wenn man auf Update drückt, schreibt es eine Anfrage in eine Warteschlange, und ein kleiner Helfer außerhalb davon macht nur das, was auf [einer kurzen Liste](https://github.com/spaceadler/homelab/blob/main/scripts/agent/actions.json) steht.
+
+## Es sind nur Ordner
+
+Ich habe das alles jemandem aus meinem Freundeskreis in einem Café gezeigt, mit einem übrigen PC zu Hause und der Frage, wie man damit anfängt. Also habe ich den Code aufgemacht, weil da, glaube ich, alle etwas Kompliziertes erwarten, und es sind Ordner und Textdateien.
+
+Wenn du das auch willst, lern zuerst, was vier Wörter bedeuten, Docker, Tailscale, Pi-hole und nginx, und fang dann mit zwei Apps an. Nicht mit dreißig.
+
+Und gekauft habe ich das Ding ja, um zu lernen, wie Hardware funktioniert. Es betreibt meine Fotos, meine Musik, meine Passwörter und die Seite, die du gerade liest, und über Hardware hat es mir nichts beigebracht. Also habe ich mir [einen Chip gekauft, der nicht mal ein Programm ausführen kann](https://github.com/spaceadler/UART_TX).
