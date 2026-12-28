@@ -116,7 +116,7 @@
             <a href="{{ .RelPermalink }}">RSS</a>
             {{- end }}
             {{- /* Plain text until studioURL is set in hugo.toml, then a link. */}}
-            <span>&copy; 2026 spaceadler</span>
+            <span>&copy; <span id="year">{{ now.Year }}</span> spaceadler</span>
             <span class="studio">{{ with site.Params.studioURL }}<a href="{{ . }}" rel="noopener">{{ i18n "footerStudio" }}</a>{{ else }}{{ i18n "footerStudio" }}{{ end }}</span>
         </div>
     </footer>
@@ -124,6 +124,9 @@
     <script>
     (function () {
         "use strict";
+
+        /* The copyright year is always the current one, also between builds. */
+        document.getElementById("year").textContent = new Date().getFullYear();
 
         /* Colour scheme: system -> light -> dark, remembered across visits. */
         var btn = document.getElementById("theme-toggle");
