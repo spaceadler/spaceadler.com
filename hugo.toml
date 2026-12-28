@@ -46,8 +46,8 @@ defaultContentLanguageInSubdir = true
   origin       = "https://github.com/spaceadler/spaceadler.com"
   originBranch = "main"
 
-  # The studio line in the footer. "" prints it as plain text, without a link.
-  studioURL    = ""
+  # The studio line in the footer, where the word "kinohalle" links here. "" prints it as plain text.
+  studioURL    = "https://kinohalle.ch/"
 
   # Contact block on the home page. `email` stays empty here and is injected at build
   # time from .env (HUGO_PARAMS_SOCIAL_EMAIL), so it never lands in git.

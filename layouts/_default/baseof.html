@@ -115,9 +115,9 @@
             {{- with site.Home.OutputFormats.Get "rss" }}
             <a href="{{ .RelPermalink }}">RSS</a>
             {{- end }}
-            {{- /* Plain text until studioURL is set in hugo.toml, then a link. */}}
+            {{- /* Only the word "kinohalle" is the link. Plain text if studioURL in hugo.toml is empty. */}}
             <span>&copy; <span id="year">{{ now.Year }}</span> spaceadler</span>
-            <span class="studio">{{ with site.Params.studioURL }}<a href="{{ . }}" rel="noopener">{{ i18n "footerStudio" }}</a>{{ else }}{{ i18n "footerStudio" }}{{ end }}</span>
+            <span class="studio">{{ with site.Params.studioURL }}{{ replace (i18n "footerStudio") "kinohalle" (printf `<a href="%s" rel="noopener">kinohalle</a>` .) | safeHTML }}{{ else }}{{ i18n "footerStudio" }}{{ end }}</span>
         </div>
     </footer>
 
