@@ -85,7 +85,7 @@ The home page has no introduction: it opens on the five newest log entries with 
 
 Clicking the patch in the header plays the Apollo 11 transmission over the current page: the wordmark types itself out, a button asks for the click a browser needs before it plays sound, then the clip runs with Armstrong's line as a caption. <kbd>Esc</kbd> or Skip closes it, and nothing navigates.
 
-The header has the three tabs, an `EN`/`DE` switch (plain links to this page's translation, so it works without JavaScript) and a theme button that cycles System, Light and Dark and remembers the choice. The footer links each page to its own source file on GitHub (`origin` in `hugo.toml`; `origin = ""` removes the link) and to the RSS feed.
+The header has the three tabs, an `EN`/`DE` switch (plain links to this page's translation, so it works without JavaScript) and a theme button that cycles System, Light and Dark and remembers the choice. The footer links each page to its own source file on GitHub (`origin` in `hugo.toml`; `origin = ""` removes the link) and to the RSS feed, and names the studio (`studioURL` turns that line into a link).
 
 ## What a clone doesn't contain
 
